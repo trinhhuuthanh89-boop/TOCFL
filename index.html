@@ -11,9 +11,8 @@
     <title>TOCFL B2 Master — Phồn Thể Đài Loan</title>
     <link id="apple-icon-link" rel="apple-touch-icon" sizes="180x180" href="">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='38' fill='%2314532d'/%3E%3Ctext x='90' y='108' text-anchor='middle' font-size='88' font-weight='700' fill='%23fef3c7' font-family='PingFang TC,sans-serif'%3E%E7%B9%81%3C/text%3E%3Crect x='55' y='128' width='70' height='26' rx='13' fill='%23b45309'/%3E%3Ctext x='90' y='147' text-anchor='middle' font-size='16' font-weight='800' fill='%23ffffff' font-family='sans-serif'%3EB2%3C/text%3E%3C/svg%3E">
-    <link id="pwa-manifest" rel="manifest" href="">
     <script>
-        // Generate crisp 180x180 PNG App Icon for iOS Home Screen & Inline Web App Manifest
+        // Generate crisp 180x180 PNG App Icon for iOS Home Screen (no data: manifest so iOS Safari honors standalone mode)
         (function initPWA() {
             try {
                 var c = document.createElement('canvas');
@@ -43,17 +42,6 @@
                 var pngUrl = c.toDataURL('image/png');
                 var appleLink = document.getElementById('apple-icon-link');
                 if (appleLink) appleLink.href = pngUrl;
-                var manifest = {
-                    name: 'TOCFL B2 Master',
-                    short_name: 'TOCFL B2',
-                    start_url: '.',
-                    display: 'standalone',
-                    background_color: '#F8F7F4',
-                    theme_color: '#14532d',
-                    icons: [{ src: pngUrl, sizes: '180x180', type: 'image/png' }]
-                };
-                var mLink = document.getElementById('pwa-manifest');
-                if (mLink) mLink.href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest));
             } catch (e) {}
         })();
     </script>
@@ -90,7 +78,7 @@
             overflow-x: hidden;
             line-height: 1.5;
         }
-        body { min-height: 100vh; padding-bottom: calc(82px + env(safe-area-inset-bottom)); }
+        body { min-height: 100vh; padding-bottom: calc(108px + env(safe-area-inset-bottom)); }
         @media (min-width: 768px) { body { padding-bottom: 40px; } }
         input, textarea, select {
             font-size: 16px !important; /* Prevents iOS Safari auto-zoom */
@@ -1026,10 +1014,10 @@ function renderDashboard(container) {
                 <div class="card stack-sm">
                     <h3 class="h3">🎯 Top Cặp Chữ Dễ Nhầm Cần Vá</h3>
                     ${topConfused.map(lk => `
-                        <div class="box-amber row-between" style="flex-wrap:nowrap;">
-                            <div style="min-width:0;">
+                        <div class="box-amber row-between" style="flex-wrap:nowrap;align-items:flex-start;">
+                            <div style="min-width:0;flex:1;">
                                 <div class="zh" style="font-weight:800;font-size:16px;color:#0f172a;">${lk.chars.join(' / ')}</div>
-                                <div class="xxs" style="color:#78350f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(lk.diff)}</div>
+                                <div class="xxs" style="color:#78350f;line-height:1.45;margin-top:2px;word-break:break-word;">${escapeHtml(lk.diff)}</div>
                             </div>
                             <span class="badge b-confused" style="flex-shrink:0;">Sai ${lk.errors || 0}</span>
                         </div>
@@ -1038,10 +1026,10 @@ function renderDashboard(container) {
                 <div class="card stack-sm">
                     <h3 class="h3">🚨 Từ Hay Quên Trong Ngữ Cảnh</h3>
                     ${topForgotten.map(v => `
-                        <div class="box-rose row-between" style="flex-wrap:nowrap;">
-                            <div style="min-width:0;">
+                        <div class="box-rose row-between" style="flex-wrap:nowrap;align-items:flex-start;">
+                            <div style="min-width:0;flex:1;">
                                 <div><span class="zh" style="font-weight:800;font-size:16px;color:#0f172a;">${escapeHtml(v.word)}</span> <span class="xs" style="color:var(--primary);font-weight:700;">${escapeHtml(v.pinyin)}</span></div>
-                                <div class="xs" style="color:#475569;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(v.meaning)}</div>
+                                <div class="xs" style="color:#475569;line-height:1.45;margin-top:2px;word-break:break-word;">${escapeHtml(v.meaning)}</div>
                             </div>
                             <button onclick="speakText('${escapeHtml(v.word)}')" class="btn btn-sm btn-outline" style="flex-shrink:0;">🔊</button>
                         </div>
@@ -1057,11 +1045,18 @@ function buildProgressSVG() {
     const lHist = appState.history.listening.slice(-7);
     const lkHist = appState.history.lookalike.slice(-7);
     const w = 560, h = 140, pad = 22;
-    const toPts = (arr, fn, maxV) => arr.map((it, i) => {
-        const x = pad + (i / Math.max(1, arr.length - 1)) * (w - pad * 2);
+    const toCoords = (arr, fn, maxV) => arr.map((it, i) => {
+        const x = arr.length === 1 ? w / 2 : pad + (i / (arr.length - 1)) * (w - pad * 2);
         const y = h - pad - (Math.min(maxV, fn(it)) / maxV) * (h - pad * 2);
-        return `${x.toFixed(1)},${y.toFixed(1)}`;
-    }).join(' ');
+        return { x: x.toFixed(1), y: y.toFixed(1) };
+    });
+    const renderSeries = (arr, fn, maxV, color) => {
+        if (!arr.length) return '';
+        const coords = toCoords(arr, fn, maxV);
+        const line = coords.length > 1 ? `<polyline fill="none" stroke="${color}" stroke-width="2.5" points="${coords.map(c => `${c.x},${c.y}`).join(' ')}"/>` : '';
+        const dots = coords.map(c => `<circle cx="${c.x}" cy="${c.y}" r="4.5" fill="${color}" stroke="#fff" stroke-width="1.5"/>`).join('');
+        return line + dots;
+    };
     const lastCpm = rHist.length ? rHist[rHist.length - 1].cpm : 0;
     const lastList = lHist.length ? lHist[lHist.length - 1].acc : 0;
     const lastLk = lkHist.length ? lkHist[lkHist.length - 1].acc : 0;
@@ -1070,14 +1065,14 @@ function buildProgressSVG() {
             <svg viewBox="0 0 ${w} ${h}" style="width:100%;height:140px;background:#fafaf9;border-radius:12px;border:1px solid var(--border);display:block;">
                 <line x1="${pad}" y1="${h-pad}" x2="${w-pad}" y2="${h-pad}" stroke="#e2e8f0"/>
                 <line x1="${pad}" y1="${h/2}" x2="${w-pad}" y2="${h/2}" stroke="#e2e8f0" stroke-dasharray="4 4"/>
-                ${rHist.length ? `<polyline fill="none" stroke="#14532d" stroke-width="2.5" points="${toPts(rHist, x => x.cpm || 0, 300)}"/>` : ''}
-                ${lHist.length ? `<polyline fill="none" stroke="#b45309" stroke-width="2.5" points="${toPts(lHist, x => x.acc || 0, 100)}"/>` : ''}
-                ${lkHist.length ? `<polyline fill="none" stroke="#0369a1" stroke-width="2.5" points="${toPts(lkHist, x => x.acc || 0, 100)}"/>` : ''}
+                ${renderSeries(rHist, x => x.cpm || 0, 300, '#14532d')}
+                ${renderSeries(lHist, x => x.acc || 0, 100, '#b45309')}
+                ${renderSeries(lkHist, x => x.acc || 0, 100, '#0369a1')}
             </svg>
             <div class="grid-3" style="margin-top:10px;text-align:center;">
-                <div class="box-green" style="padding:8px;"><div class="xxs">CPM gần nhất</div><strong>${lastCpm} chữ/phút</strong></div>
-                <div class="box-amber" style="padding:8px;"><div class="xxs">Nghe gần nhất</div><strong>${lastList}%</strong></div>
-                <div class="box-soft" style="padding:8px;color:var(--sky);"><div class="xxs">Soi nét gần nhất</div><strong>${lastLk}%</strong></div>
+                <div class="box-green" style="padding:8px 4px;"><div class="xxs">CPM gần nhất</div><strong style="font-size:13px;">${lastCpm} chữ/phút</strong></div>
+                <div class="box-amber" style="padding:8px 4px;"><div class="xxs">Nghe gần nhất</div><strong style="font-size:13px;">${lastList}%</strong></div>
+                <div class="box-soft" style="padding:8px 4px;color:var(--sky);"><div class="xxs">Soi nét gần nhất</div><strong style="font-size:13px;">${lastLk}%</strong></div>
             </div>
         </div>
     `;
