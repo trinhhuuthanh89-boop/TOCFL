@@ -287,16 +287,44 @@
         }
         .pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-        /* Option Buttons */
+        /* Option Buttons (High-Contrast, iOS Sticky-Hover Safe) */
         .opt-btn {
             width: 100%; text-align: left; padding: 12px 14px; border-radius: 12px;
             border: 1.5px solid var(--border); background: #fafaf9; color: var(--text);
             font-size: 15px; font-weight: 600;
         }
-        .opt-btn:hover:not(:disabled) { background: var(--primary-soft); border-color: var(--primary-border); }
-        .opt-btn.selected { background: var(--primary); color: #fff; border-color: var(--primary); }
-        .opt-btn.correct { background: #15803d; color: #fff; border-color: #15803d; }
-        .opt-btn.wrong { background: var(--danger); color: #fff; border-color: var(--danger); }
+        @media (hover: hover) {
+            .opt-btn:hover:not(:disabled):not(.selected):not(.correct):not(.wrong) {
+                background: var(--primary-soft); border-color: var(--primary-border); color: var(--primary);
+            }
+        }
+        .opt-btn.selected, .opt-btn.selected:hover {
+            background: #14532d !important; color: #ffffff !important; border-color: #0f3f22 !important; opacity: 1 !important;
+        }
+        .opt-btn.correct, .opt-btn.correct:disabled, .opt-btn.correct:hover {
+            background: #15803d !important; color: #ffffff !important; border-color: #166534 !important; opacity: 1 !important;
+        }
+        .opt-btn.wrong, .opt-btn.wrong:disabled, .opt-btn.wrong:hover {
+            background: #be123c !important; color: #ffffff !important; border-color: #9f1239 !important; opacity: 1 !important;
+        }
+        .opt-btn:disabled:not(.correct):not(.wrong):not(.selected) {
+            opacity: 0.72; color: #334155; background: #f8fafc;
+        }
+
+        /* Grammar Error Spotting Sentence Segments */
+        .err-sentence { font-size: 19px; line-height: 2.05; color: #0f172a; }
+        .err-seg {
+            display: inline; padding: 2px 4px; border-radius: 7px;
+            border-bottom: 2px dashed #94a3b8; margin: 0 2px;
+        }
+        .err-seg-lbl {
+            display: inline-block; font-size: 10.5px; font-weight: 800;
+            background: #e2e8f0; color: #334155; border-radius: 5px;
+            padding: 0 4px; margin-right: 3px; vertical-align: 2px; font-family: var(--font-sans);
+        }
+        .err-seg.is-bug { background: #ffe4e6; border-bottom: 2.5px solid #be123c; color: #9f1239; font-weight: 800; }
+        .err-seg.is-bug .err-seg-lbl { background: #be123c; color: #fff; }
+        .err-seg.is-ok { background: #ecfdf5; border-bottom-color: #15803d; }
 
         /* Badges & Status */
         .badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; }
@@ -3467,129 +3495,312 @@ const STARTER_GRAMMAR_DRILLS = [
         "type": "order",
         "cat": "de",
         "grammarId": "gr_de1",
-        "promptVi": "Những tài liệu chuyên môn mà anh ấy chuẩn bị cả đêm qua đều rất đầy đủ.",
-        "hint": "Đẩy nguyên mệnh đề 'anh ấy chuẩn bị cả đêm qua' ra TRƯỚC 的, rồi mới tới 'tài liệu chuyên môn'!",
+        "promptVi": "Những tài liệu chuyên môn mà anh ấy thức đêm chuẩn bị hôm qua đều đã bị để quên ở nhà.",
+        "hint": "Đẩy cả cụm 'anh ấy hôm qua thức đêm chuẩn bị' ra trước 的, rồi mới tới danh từ chính '專業資料'.",
         "chunks": [
-            "他昨天熬夜準備",
+            "他",
+            "昨天",
+            "熬夜準備",
             "的",
             "專業資料",
-            "都非常齊全。"
+            "全都",
+            "忘在",
+            "家裡了"
         ],
-        "targetPinyin": "Tā zuótiān áoyè zhǔnbèi de zhuānyè zīliào dōu fēicháng qíquán.",
-        "explanation": "Tiếng Trung đặt toàn bộ định ngữ (他昨天熬夜準備) trước 的, sau 的 là danh từ chính (專業資料), cuối cùng mới tới vị ngữ (都非常齊全)."
+        "fullSentence": "他昨天熬夜準備的專業資料全都忘在家裡了。",
+        "targetPinyin": "Tā zuótiān áoyè zhǔnbèi de zhuānyè zīliào quándōu wàng zài jiālǐ le.",
+        "explanation": "Khung định ngữ dài: [他昨天熬夜準備] + 的 + [專業資料] + [全都忘在家裡了]. Không có dấu câu nên phải tự nhận diện '的' là ranh giới giữa phần mô tả và danh từ chính."
     },
     {
         "id": "gd_o2",
         "type": "order",
         "cat": "de",
         "grammarId": "gr_de2",
-        "promptVi": "Các biện pháp hạn chế nhựa do chính phủ thúc đẩy gần đây đã có hiệu quả rõ rệt.",
-        "hint": "Khung văn viết: [Chủ thể + Thời gian] + 所推動 + 的 + [Danh từ chính] + Vị ngữ.",
+        "promptVi": "Các biện pháp hạn chế nhựa do chính phủ thúc đẩy những năm gần đây đã có hiệu quả rõ rệt.",
+        "hint": "Khung văn viết: Chủ thể + Thời gian + 所推動 + 的 + Danh từ chính + Đã có + Kết quả.",
         "chunks": [
-            "政府近年來",
-            "所推動的",
+            "政府",
+            "近年來",
+            "所推動",
+            "的",
             "限塑措施",
-            "已經有了顯著成效。"
+            "已經",
+            "有了",
+            "顯著成效"
         ],
+        "fullSentence": "政府近年來所推動的限塑措施已經有了顯著成效。",
         "targetPinyin": "Zhèngfǔ jìnnián lái suǒ tuīdòng de xiànsù cuòshī yǐjīng yǒu le xiǎnzhù chéngxiào.",
-        "explanation": "Cụm 所推動的 đứng ngay trước danh từ chính 限塑措施 (biện pháp hạn chế nhựa), sau đó mới nối vị ngữ 已經有了顯著成效."
+        "explanation": "Khung [政府近年來所推動] + 的 + [限塑措施] (chủ ngữ) + [已經有了顯著成效] (vị ngữ)."
     },
     {
         "id": "gd_o3",
         "type": "order",
         "cat": "verb",
         "grammarId": "gr_vb1",
-        "promptVi": "Hãy đem những từ dễ nhầm ghi chép vào trong sổ tay để tiện ôn tập.",
-        "hint": "Cấu trúc câu chữ 把: 請把 + [Đối tượng] + V vào đâu + 以便 + mục đích.",
+        "promptVi": "Bạn nhất định phải ghi chép những từ dễ nhầm vào trong sổ tay để tiện ôn tập sau này.",
+        "hint": "Câu chữ 把 kết hợp 以便: 你務必 + 把 + [định ngữ 的 N] + 記錄在 + nơi chốn + 以便 + mục đích.",
         "chunks": [
-            "請把",
-            "容易混淆的詞語",
-            "記錄在筆記本裡，",
-            "以便日後複習。"
+            "你務必",
+            "把",
+            "容易混淆",
+            "的",
+            "詞語",
+            "記錄在",
+            "筆記本裡",
+            "以便",
+            "日後複習"
         ],
-        "targetPinyin": "Qǐng bǎ róngyì hùnxiáo de cíyǔ jìlù zài bǐjìběn lǐ, yǐbiàn rìhòu fùxí.",
-        "explanation": "Câu chữ 把 đặt đối tượng (容易混淆的詞語) trước động từ + kết quả (記錄在筆記本裡), cuối cùng nối mục đích tốt bằng 以便."
+        "fullSentence": "你務必把容易混淆的詞語記錄在筆記本裡，以便日後複習。",
+        "targetPinyin": "Nǐ wùbì bǎ róngyì hùnxiáo de cíyǔ jìlù zài bǐjìběn lǐ, yǐbiàn rìhòu fùxí.",
+        "explanation": "Ghép 2 lớp ngữ pháp: trong câu chữ 把 có lồng định ngữ (容易混淆的詞語), sau động từ có bổ ngữ kết quả (記錄在筆記本裡), cuối câu nối mục đích bằng 以便."
     },
     {
         "id": "gd_o4",
         "type": "order",
         "cat": "verb",
         "grammarId": "gr_vb2",
-        "promptVi": "Thông tin cá nhân trên bức ảnh này có thể bị kẻ xấu lợi dụng.",
-        "hint": "Chủ ngữ (Thông tin cá nhân trên ảnh) + có thể + 遭 + kẻ xấu + lợi dụng.",
+        "promptVi": "Những thông tin cá nhân đăng tải tùy tiện trên mạng rất có khả năng bị kẻ xấu lợi dụng.",
+        "hint": "Định ngữ dài trước 的 + Danh từ chính (個人資料) + 極有可能 + 遭 + Tác nhân + Động từ.",
         "chunks": [
-            "照片上的個人資料",
-            "有可能",
-            "遭有心人士",
-            "惡意利用。"
+            "在網路上",
+            "隨意公開",
+            "的",
+            "個人資料",
+            "極有可能",
+            "遭",
+            "有心人士",
+            "惡意利用"
         ],
-        "targetPinyin": "Zhàopiàn shàng de gèrén zīliào yǒu kěnéng zāo yǒuxīn rénshì èyì lìyòng.",
-        "explanation": "Trật tự câu bị động văn viết: Chủ ngữ (照片上的個人資料) + Phó từ (有可能) + 遭 + Tác nhân (有心人士) + Động từ (惡意利用)."
+        "fullSentence": "在網路上隨意公開的個人資料極有可能遭有心人士惡意利用。",
+        "targetPinyin": "Zài wǎnglù shàng suíyì gōngkāi de gèrén zīliào jí yǒu kěnéng zāo yǒuxīn rénshì èyì lìyòng.",
+        "explanation": "Lồng ghép định ngữ dài ([在網路上隨意公開]的[個人資料]) làm chủ ngữ cho câu bị động văn viết [極有可能遭有心人士惡意利用]."
     },
     {
         "id": "gd_o5",
         "type": "order",
         "cat": "clause",
         "grammarId": "gr_cl1",
-        "promptVi": "Cho dù ngày mai không có ai đi cùng, tôi cũng sẽ tự hoàn thành chuyến đi này.",
-        "hint": "Khung giả thiết: 即使 + [Giả thiết], Chủ ngữ + 也 + [Hành động].",
+        "promptVi": "Mặc dù dự án này gặp rất nhiều khó khăn, nhưng cả nhóm lại chưa từng nghĩ tới việc bỏ cuộc.",
+        "hint": "Chú ý vị trí 卻: 儘管 + mệnh đề 1, Chủ ngữ (整個團隊) + 卻 + 從未 + Động từ.",
         "chunks": [
-            "即使",
-            "明天沒有人陪我去，",
-            "我也要",
-            "獨自完成這趟旅行。"
+            "儘管",
+            "這項專案",
+            "遇到",
+            "重重困難",
+            "整個團隊",
+            "卻",
+            "從未",
+            "想過放棄"
         ],
-        "targetPinyin": "Jíshǐ míngtiān méiyǒu rén péi wǒ qù, wǒ yě yào dúzì wánchéng zhè tàng lǚxíng.",
-        "explanation": "即使 mở đầu giả thiết, vế sau bắt buộc dùng 也 đứng sau chủ ngữ 我 (我也要…)."
+        "fullSentence": "儘管這項專案遇到重重困難，整個團隊卻從未想過放棄。",
+        "targetPinyin": "Jǐnguǎn zhè xiàng zhuān'àn yùdào chóngchóng kùnnán, zhěnggè tuánduì què cóngwèi xiǎngguò fàngqì.",
+        "explanation": "Bẫy kinh điển B2: 卻 là phó từ nên BẮT BUỘC đứng SAU chủ ngữ 整個團隊 (整個團隊卻從未…), tuyệt đối không đứng trước chủ ngữ!"
     },
     {
         "id": "gd_o6",
         "type": "order",
         "cat": "formal",
-        "grammarId": "gr_fm1",
-        "promptVi": "Cùng với sự phát triển của công nghệ, làm việc từ xa đã trở thành xu hướng mới.",
-        "hint": "Bối cảnh mở đầu 隨著… đứng trước dấu phẩy, rồi mới tới Chủ ngữ + Động từ chính.",
+        "grammarId": "gr_fm3",
+        "promptVi": "Nguyên nhân khiến anh ấy từ chối cơ hội này không phải vì lương thấp, mà là vì thời gian đi lại quá dài.",
+        "hint": "Định ngữ + 的 + 原因 + 並非 + A + 而是 + B.",
         "chunks": [
-            "隨著",
-            "網路科技的發展，",
-            "遠距辦公",
-            "已成為職場新趨勢。"
+            "他拒絕",
+            "這份工作",
+            "的",
+            "原因",
+            "並非",
+            "薪水太低",
+            "而是",
+            "通勤時間太長"
         ],
-        "targetPinyin": "Suízhe wǎnglù kējì de fāzhǎn, yuǎnjù bàngōng yǐ chéngwéi zhíchǎng xīn qūshì.",
-        "explanation": "Cụm giới từ bối cảnh 隨著網路科技的發展 đặt đầu câu trước dấu phẩy, sau đó là nòng cốt 遠距辦公 已成為職場新趨勢."
+        "fullSentence": "他拒絕這份工作的原因並非薪水太低，而是通勤時間太長。",
+        "targetPinyin": "Tā jùjué zhè fèn gōngzuò de yuányīn bìngfēi xīnshuǐ tài dī, érshì tōngqín shíjiān tài cháng.",
+        "explanation": "Chủ ngữ là cụm định ngữ [他拒絕這份工作的原因], nối trực tiếp với khung văn viết [並非 A，而是 B]."
     },
     {
         "id": "gd_o7",
         "type": "order",
         "cat": "order",
         "grammarId": "gr_or1",
-        "promptVi": "Chiều hôm qua tôi đã thảo luận chi tiết kế hoạch với khách hàng tại công ty.",
-        "hint": "Trật tự vàng: Chủ ngữ + Thời gian + Địa điểm (在…) + Đối tượng (跟…) + Động từ + Tân ngữ.",
+        "promptVi": "Chiều hôm qua tôi đã nghiêm túc thảo luận chi tiết bản kế hoạch với khách hàng tại phòng họp công ty.",
+        "hint": "Trật tự vàng: Chủ ngữ + Thời gian + Địa điểm (在…) + Đối tượng (跟…) + Cách thức (認真地) + Động từ + Tân ngữ.",
         "chunks": [
             "我",
             "昨天下午",
-            "在公司",
+            "在公司會議室",
             "跟客戶",
-            "討論企劃細節。"
+            "認真地",
+            "討論了",
+            "企劃細節"
         ],
-        "targetPinyin": "Wǒ zuótiān xiàwǔ zài gōngsī gēn kèhù tǎolùn qìhuà xìjié.",
-        "explanation": "Đúng chuẩn trật tự tiếng Trung: 我 (S) → 昨天下午 (Thời gian) → 在公司 (Địa điểm) → 跟客戶 (Cùng ai) → 討論企劃細節 (V+O)."
+        "fullSentence": "我昨天下午在公司會議室跟客戶認真地討論了企劃細節。",
+        "targetPinyin": "Wǒ zuótiān xiàwǔ zài gōngsī huìyìshì gēn kèhù rènzhēn de tǎolùn le qìhuà xìjié.",
+        "explanation": "Đúng chuẩn trật tự tiếng Trung (ngược hẳn tiếng Việt): S (我) → Thời gian (昨天下午) → Địa điểm (在公司會議室) → Đối tượng (跟客戶) → Cách thức (認真地) → V+O (討論了企劃細節)."
     },
     {
         "id": "gd_o8",
         "type": "order",
         "cat": "order",
         "grammarId": "gr_or3",
-        "promptVi": "So với cách học thuộc rời rạc, đặt từ vào ngữ cảnh để luyện hiệu quả hơn nhiều.",
-        "hint": "Khung so sánh: 與…相比，[Chủ ngữ B] + 有效率得多。",
+        "promptVi": "So với việc thức khuya nhồi nhét từ vựng, duy trì giờ giấc điều độ rõ ràng hiệu quả hơn nhiều.",
+        "hint": "Khung so sánh 與…相比 đặt đầu câu + Chủ ngữ B + 顯然 + 有效率 + 得多.",
         "chunks": [
-            "與孤立背誦相比，",
-            "把單字放回語境中練習",
+            "與",
+            "熬夜硬背單字",
+            "相比",
+            "維持",
+            "規律作息",
             "顯然",
-            "有效率得多。"
+            "有效率",
+            "得多"
         ],
-        "targetPinyin": "Yǔ gūlì bèisòng xiāngbǐ, bǎ dānzì fànghuí yǔjìng zhōng liànxí xiǎnrán yǒu xiàolǜ de duō.",
-        "explanation": "Mở bằng khung so sánh 與…相比, sau đó nêu chủ ngữ chính (把單字放回語境中練習) + phó từ 顯然 + kết quả 有效率得多 (hiệu quả hơn nhiều)."
+        "fullSentence": "與熬夜硬背單字相比，維持規律作息顯然有效率得多。",
+        "targetPinyin": "Yǔ áoyè yìngbèi dānzì xiāngbǐ, wéichí guīlǜ zuòxī xiǎnrán yǒu xiàolǜ de duō.",
+        "explanation": "Khung [與 A 相比] mở đầu câu so sánh, tiếp theo là chủ ngữ cụm động từ [維持規律作息] + phó từ [顯然] + mức độ [有效率得多] (hơn rất nhiều)."
+    },
+    {
+        "id": "gd_e1",
+        "type": "error",
+        "cat": "clause",
+        "grammarId": "gr_cl1",
+        "segments": [
+            "雖然這家餐廳的位置非常偏僻，",
+            "卻每天晚上",
+            "門外都排滿了",
+            "專程前來用餐的顧客。"
+        ],
+        "errorIdx": 1,
+        "correction": "卻 phải đặt SAU chủ ngữ, hoặc chuyển chủ ngữ 門外 lên trước: 「每天晚上門外卻都排滿了…」 (hoặc đổi 卻 thành 但是).",
+        "correctedFull": "雖然這家餐廳的位置非常偏僻，但每天晚上門外卻都排滿了專程前來用餐的顧客。",
+        "correctedPinyin": "Suīrán zhè jiā cāntīng de wèizhì fēicháng piānpì, dàn měitiān wǎnshang ménwài què dōu páimǎn le zhuānchéng qiánlái yòngcān de gùkè.",
+        "translation": "Tuy vị trí nhà hàng này rất hẻo lánh, nhưng tối nào bên ngoài cũng xếp kín thực khách cất công tìm đến.",
+        "explanation": "卻 là PHÓ TỪ (không phải liên từ như 但是), nên KHÔNG được đứng đầu vế trước chủ ngữ/trạng ngữ thời gian — bắt buộc đứng sau chủ ngữ và trước động từ/phó từ 都."
+    },
+    {
+        "id": "gd_e2",
+        "type": "error",
+        "cat": "clause",
+        "grammarId": "gr_cl1",
+        "segments": [
+            "儘管工作再怎麼忙碌，",
+            "我們都應該",
+            "每天固定抽出時間",
+            "陪伴年邁的父母。"
+        ],
+        "errorIdx": 0,
+        "correction": "Đổi 「儘管」 thành 「不管」 → 「不管工作再怎麼忙碌，」",
+        "correctedFull": "不管工作再怎麼忙碌，我們都應該每天固定抽出時間陪伴年邁的父母。",
+        "correctedPinyin": "Bùguǎn gōngzuò zài zěnme mánglù, wǒmen dōu yīnggāi měitiān gùdìng chōuchū shíjiān péibàn niánmài de fùmǔ.",
+        "translation": "Bất kể công việc có bận rộn đến đâu, chúng ta đều nên dành thời gian cố định mỗi ngày bên cha mẹ già.",
+        "explanation": "Phía sau có từ nghi vấn 「怎麼」 (mọi mức độ) và vế sau có 「都」 → bắt buộc dùng 「不管」. 「儘管」 chỉ đi với 1 sự thật xác định, không đi với 怎麼…都."
+    },
+    {
+        "id": "gd_e3",
+        "type": "error",
+        "cat": "clause",
+        "grammarId": "gr_cl2",
+        "segments": [
+            "專家指出，",
+            "只要每天堅持閱讀並累積語感，",
+            "幾個月後你的閱讀速度",
+            "才會出現顯著的提升。"
+        ],
+        "errorIdx": 3,
+        "correction": "Đổi 「才會」 thành 「就會」 (vì vế đầu dùng 只要), hoặc đổi vế đầu 「只要」 thành 「只有」.",
+        "correctedFull": "專家指出，只要每天堅持閱讀並累積語感，幾個月後你的閱讀速度就會出現顯著的提升。",
+        "correctedPinyin": "Zhuānjiā zhǐchū, zhǐyào měitiān jiānchí yuèdú bìng lěijī yǔgǎn, jǐ gè yuè hòu nǐ de yuèdú sùdù jiù huì chūxiàn xiǎnzhù de tíshēng.",
+        "translation": "Chuyên gia chỉ ra rằng chỉ cần mỗi ngày kiên trì đọc và tích lũy cảm giác ngôn ngữ, vài tháng sau tốc độ đọc sẽ tăng rõ rệt.",
+        "explanation": "Lỗi lệch cặp cực hay gặp ở B2: 「只要」 (điều kiện đủ) luôn đi với 「就」; chỉ khi dùng 「只有」 (điều kiện duy nhất) mới đi với 「才」."
+    },
+    {
+        "id": "gd_e4",
+        "type": "error",
+        "cat": "clause",
+        "grammarId": "gr_cl3",
+        "segments": [
+            "出門旅遊前，",
+            "請務必檢查瓦斯開關與門窗",
+            "是否都已經確實上鎖，",
+            "以便發生竊盜或火災意外。"
+        ],
+        "errorIdx": 3,
+        "correction": "Đổi 「以便」 thành 「以免」 → 「以免發生竊盜或火災意外。」",
+        "correctedFull": "出門旅遊前，請務必檢查瓦斯開關與門窗是否都已經確實上鎖，以免發生竊盜或火災意外。",
+        "correctedPinyin": "Chūmén lǚyóu qián, qǐng wùbì jiǎnchá wǎsī kāiguān yǔ ménchuāng shìfǒu dōu yǐjīng quèshí shàngsuǒ, yǐmiǎn fāshēng qièdào huò huǒzāi yìwài.",
+        "translation": "Trước khi đi du lịch, nhớ kiểm tra van gas và cửa nẻo đã khóa chắc chắn chưa để tránh xảy ra trộm cắp hoặc hỏa hoạn.",
+        "explanation": "「以便」 dùng trước MỤC ĐÍCH TỐT; nếu viết 「以便發生火災」 thì thành 'để tiện cho việc xảy ra cháy'! Trước hậu quả xấu bắt buộc dùng 「以免」 (để tránh)."
+    },
+    {
+        "id": "gd_e5",
+        "type": "error",
+        "cat": "order",
+        "grammarId": "gr_or3",
+        "segments": [
+            "自從公司引進新的管理系統後，",
+            "部門整體的工作效率",
+            "比過去",
+            "很明顯高。"
+        ],
+        "errorIdx": 3,
+        "correction": "Bỏ 「很」, đổi thành 「高得多 / 高了不少 / 明顯高出許多」.",
+        "correctedFull": "自從公司引進新的管理系統後，部門整體的工作效率比過去明顯高了不少。",
+        "correctedPinyin": "Zìcóng gōngsī yǐnjìn xīn de guǎnlǐ xìtǒng hòu, bùmén zhěngtǐ de gōngzuò xiàolǜ bǐ guòqù míngxiǎn gāo le bùshǎo.",
+        "translation": "Từ khi công ty đưa vào hệ thống quản lý mới, hiệu suất làm việc chung của bộ phận cao hơn trước rõ rệt.",
+        "explanation": "Luật sắt của câu chữ 比: KHÔNG được dùng 「很 / 非常」 trước tính từ trong câu so sánh 比; muốn nhấn mạnh mức độ nhiều hơn phải đặt 「得多 / 多了 / 不少」 ở sau tính từ."
+    },
+    {
+        "id": "gd_e6",
+        "type": "error",
+        "cat": "verb",
+        "grammarId": "gr_vb1",
+        "segments": [
+            "老師提醒大家，",
+            "千萬別把",
+            "網路上未經查證的謠言",
+            "隨便轉發。"
+        ],
+        "errorIdx": 3,
+        "correction": "Câu chữ 把 cần có bổ ngữ kết quả/xu hướng sau động từ → 「隨便轉發出去 / 轉發給別人」.",
+        "correctedFull": "老師提醒大家，千萬別把網路上未經查證的謠言隨便轉發出去。",
+        "correctedPinyin": "Lǎoshī tíxǐng dàjiā, qiānwàn bié bǎ wǎnglù shàng wèijīng cházhèng de yáoyán suíbiàn zhuǎnfā chūqù.",
+        "translation": "Thầy nhắc mọi người tuyệt đối đừng đem những tin đồn chưa kiểm chứng trên mạng tùy tiện chia sẻ ra ngoài.",
+        "explanation": "Trong câu chữ 把, sau động từ chính (轉發) không được để trơ trụi một mình mà phải có kết quả/xu hướng hoặc tân ngữ đích đi kèm (轉發出去 / 轉發給別人)."
+    },
+    {
+        "id": "gd_e7",
+        "type": "error",
+        "cat": "de",
+        "grammarId": "gr_de3",
+        "segments": [
+            "為了能順利通過檢定，",
+            "她每天都非常有規律的",
+            "練習聽力與閱讀，",
+            "進步得讓同學們都很佩服。"
+        ],
+        "errorIdx": 1,
+        "correction": "Đổi 「的」 thành 「地」 → 「她每天都非常有規律地」",
+        "correctedFull": "為了能順利通過檢定，她每天都非常有規律地練習聽力與閱讀，進步得讓同學們都很佩服。",
+        "correctedPinyin": "Wèile néng shùnlì tōngguò jiǎndìng, tā měitiān dōu fēicháng yǒu guīlǜ de liànxí tīnglì yǔ yuèdú, jìnbù de ràng tóngxuémen dōu hěn pèifú.",
+        "translation": "Để thi đậu thuận lợi, mỗi ngày cô ấy đều luyện nghe đọc rất đều đặn, tiến bộ đến mức bạn học đều khâm phục.",
+        "explanation": "Từ đứng ngay phía sau là động từ 「練習」 (luyện tập), phía trước mô tả cách thức thực hiện hành động (rất có quy luật) → văn viết chuẩn phải dùng 「地」 (không dùng 的)."
+    },
+    {
+        "id": "gd_e8",
+        "type": "error",
+        "cat": "order",
+        "grammarId": "gr_or1",
+        "segments": [
+            "為了討論下季度的行銷方案，",
+            "主管決定明天上午",
+            "召開緊急會議",
+            "在三樓的簡報室。"
+        ],
+        "errorIdx": 3,
+        "correction": "Đưa cụm địa điểm 「在三樓的簡報室」 lên TRƯỚC động từ 「召開」!",
+        "correctedFull": "為了討論下季度的行銷方案，主管決定明天上午在三樓的簡報室召開緊急會議。",
+        "correctedPinyin": "Wèile tǎolùn xià jìdù de xíngxiāo fāng'àn, zhǔguǎn juédìng míngtiān shàngwǔ zài sānlóu de jiǎnbàoshì zhàokāi jǐnjí huìyì.",
+        "translation": "Để thảo luận phương án marketing quý tới, cấp trên quyết định sáng mai tổ chức họp khẩn tại phòng thuyết trình tầng 3.",
+        "explanation": "Lỗi ảnh hưởng tiếng Việt kinh điển ('tổ chức họp ở tầng 3')! Trong tiếng Trung, cụm địa điểm 「在 + Nơi chốn」 làm trạng ngữ chỉ nơi diễn ra hành động phải đặt TRƯỚC động từ 「召開」."
     }
 ];
 
@@ -3666,6 +3877,186 @@ const STARTER_READINGS = [
 ];
 
 const STARTER_LISTENINGS = [
+    {
+        "id": "lh1",
+        "level": "🔥 B2 Nâng cao",
+        "title": "會話：新方案預算與反轉決議",
+        "type": "dialogue",
+        "lines": [
+            {
+                "speaker": "A",
+                "zh": "林經理，上週我們針對年輕族群所提出的社群行銷方案，財務部剛剛回覆說預算超支了將近三成。",
+                "pinyin": "Lín jīnglǐ, shàngzhōu wǒmen zhēnduì niánqīng zúqún suǒ tíchū de shèqún xíngxiāo fāng'àn, cáiwùbù gānggāng huífù shuō yùsuàn chāozhī le jiāngjìn sānchéng.",
+                "vi": "Giám đốc Lâm, phương án marketing mạng xã hội tuần trước ta đề xuất nhắm vào giới trẻ, phòng tài chính vừa báo vượt ngân sách gần 30%."
+            },
+            {
+                "speaker": "B",
+                "zh": "三成？我記得我們已經把原本打算請知名網紅代言的費用刪掉一半了，怎麼還會超支？",
+                "pinyin": "Sānchéng? Wǒ jìde wǒmen yǐjīng bǎ yuánběn dǎsuàn qǐng zhīmíng wǎnghóng dàiyán de fèiyòng shāndiào yībàn le, zěnme hái huì chāozhī?",
+                "vi": "30%? Tôi nhớ mình đã cắt một nửa chi phí định thuê KOL nổi tiếng đại diện rồi mà, sao vẫn vượt chi?"
+            },
+            {
+                "speaker": "A",
+                "zh": "問題並非出在代言費，而是因為最近廣告平台的點擊單價大幅上漲，加上我們規劃的線下體驗活動場地租金比預估高出不少。",
+                "pinyin": "Wèntí bìngfēi chū zài dàiyánfèi, érshì yīnwèi zuìjìn guǎnggào píngtái de diǎnjī dānjià dàfú shàngzhǎng, jiāshàng wǒmen guīhuà de xiànxià tǐyàn huódòng chǎngdì zūjīn bǐ yùgū gāochū bùshǎo.",
+                "vi": "Vấn đề không phải ở phí đại diện, mà vì gần đây đơn giá click quảng cáo tăng vọt, cộng thêm tiền thuê mặt bằng sự kiện trải nghiệm trực tiếp cao hơn dự tính nhiều."
+            },
+            {
+                "speaker": "B",
+                "zh": "原來如此。與其倉促縮減廣告投放而影響曝光率，不如先把線下活動延到下一季，等評估完線上成效再決定要不要辦。",
+                "pinyin": "Yuánlái rúcǐ. Yǔqí cāngcù suōjiǎn guǎnggào tóufàng ér yǐngxiǎng pùguānglǜ, bùrú xiān bǎ xiànxià huódòng yán dào xià yī jì, děng pínggū wán xiànshàng chéngxiào zài juédìng yàobuyào bàn.",
+                "vi": "Ra là vậy. Thay vì vội vã cắt quảng cáo làm giảm độ phủ, chi bằng dời sự kiện trực tiếp sang quý sau, đánh giá xong hiệu quả online rồi mới quyết có làm hay không."
+            }
+        ],
+        "question": "根據對話，林經理最後決定採取什麼做法來解決預算超支的問題？",
+        "questionPinyin": "Gēnjù duìhuà, Lín jīnglǐ zuìhòu juédìng cǎiqǔ shénme zuòfǎ lái jiějué yùsuàn chāozhī de wèntí?",
+        "options": [
+            "全面取消邀請網紅代言",
+            "縮減線上廣告的投放預算",
+            "先延後線下活動，視線上成效再決定",
+            "向財務部申請追加三成預算"
+        ],
+        "optionPinyins": [
+            "Quánmiàn qǔxiāo yāoqǐng wǎnghóng dàiyán",
+            "Suōjiǎn xiànshàng guǎnggào de tóufàng yùsuàn",
+            "Xiān yánhòu xiànxià huódòng, shì xiànshàng chéngxiào zài juédìng",
+            "Xiàng cáiwùbù shēnqǐng zhuījiā sānchéng yùsuàn"
+        ],
+        "answer": 2,
+        "explanation": "Bẫy TOCFL điển hình: có nhắc đến 網紅代言 và 廣告投放, nhưng câu chốt dùng khung 與其…不如… (thay vì cắt quảng cáo, chi bằng dời sự kiện trực tiếp sang quý sau, xem hiệu quả online rồi quyết định) -> C."
+    },
+    {
+        "id": "lh2",
+        "level": "🔥 B2 Nâng cao",
+        "title": "獨白：社區圖書館夜間開放試辦",
+        "type": "monologue",
+        "lines": [
+            {
+                "speaker": "A",
+                "zh": "為了滿足白天忙於工作、下班後卻找不到安靜空間自修的上班族需求，本市市立圖書館將自下個月起，試辦為期三個月的夜間延長開放計畫。",
+                "pinyin": "Wèile mǎnzú báitiān mángyú gōngzuò, xiàbān hòu què zhǎobudào ānjìng kōngjiān zìxiū de shàngbānzú xūqiú, běnshì shìlì túshūguǎn jiāng zì xià gè yuè qǐ, shìbàn wéiqī sān gè yuè de yèjiān yáncháng kāifàng jìhuà.",
+                "vi": "Để đáp ứng nhu cầu của nhân viên văn phòng ban ngày bận làm việc, tan làm lại không tìm được chỗ yên tĩnh tự học, thư viện thành phố sẽ thí điểm mở cửa kéo dài buổi tối trong 3 tháng từ tháng sau."
+            },
+            {
+                "speaker": "A",
+                "zh": "試辦期間，館內一樓的自修室與數位閱覽區將開放至深夜十二點；不過考量到夜間人力有限，借還書櫃檯仍維持晚上九點關閉，民眾若需還書可多加利用館外的二十四小時自動還書箱。",
+                "pinyin": "Shìbàn qījiān, guǎnnèi yīlóu de zìxiūshì yǔ shùwèi yuèlǎnqū jiāng kāifàng zhì shēnyè shí'èr diǎn; bùguò kǎoliáng dào yèjiān rénlì yǒuxiàn, jièhuánshū guìtái réng wéichí wǎnshang jiǔ diǎn guānbì, mínzhòng ruò xū huánshū kě duōjiā lìyòng guǎnwài de èrshísì xiǎoshí zìdòng huánshūxiāng.",
+                "vi": "Trong thời gian thí điểm, phòng tự học và khu đọc số tầng 1 mở tới 12 giờ đêm; tuy nhiên do nhân lực ban đêm hạn chế, quầy mượn trả sách vẫn đóng lúc 9 giờ tối, người dân cần trả sách có thể dùng thùng trả sách tự động 24h bên ngoài."
+            },
+            {
+                "speaker": "A",
+                "zh": "此外，夜間入館全面採線上預約制，未事先預約者恕無法入場，以免座位不足造成困擾。",
+                "pinyin": "Cǐwài, yèjiān rùguǎn quánmiàn cǎi xiànshàng yùyuēzhì, wèi shìxiān yùyuē zhě shù wúfǎ rùchǎng, yǐmiǎn zuòwèi bùzú zàochéng kùnrǎo.",
+                "vi": "Ngoài ra, vào thư viện ban đêm áp dụng hoàn toàn đặt lịch online, người chưa đặt trước không thể vào nhằm tránh thiếu chỗ gây phiền phức."
+            }
+        ],
+        "question": "關於這項夜間延長開放計畫，下面哪一個說法是正確的？",
+        "questionPinyin": "Guānyú zhè xiàng yèjiān yáncháng kāifàng jìhuà, xiàmiàn nǎ yīgè shuōfǎ shì zhèngquè de?",
+        "options": [
+            "晚上十一點仍可到櫃檯辦理借書手續",
+            "只要現場排隊就能免費進入一樓自修室",
+            "晚上九點以後可透過館外自動還書箱還書",
+            "全館所有樓層都會開放到深夜十二點"
+        ],
+        "optionPinyins": [
+            "Wǎnshang shíyī diǎn réng kě dào guìtái bànlǐ jièshū shǒuxù",
+            "Zhǐyào xiànchǎng páiduì jiù néng miǎnfèi jìnrù yīlóu zìxiūshì",
+            "Wǎnshang jiǔ diǎn yǐhòu kě tòuguò guǎnwài zìdòng huánshūxiāng huánshū",
+            "Quánguǎn suǒyǒu lóucéng dōu huì kāifàng dào shēnyè shí'èr diǎn"
+        ],
+        "answer": 2,
+        "explanation": "Loại trừ từng bẫy: (A) sai vì quầy đóng lúc 9h tối; (B) sai vì bắt buộc đặt online trước (未預約無法入場); (D) sai vì chỉ mở tầng 1. Chỉ có (C) đúng (có thùng trả sách tự động 24h bên ngoài)."
+    },
+    {
+        "id": "lh3",
+        "level": "🔥 B2 Nâng cao",
+        "title": "會話：該不該接受外派機會",
+        "type": "dialogue",
+        "lines": [
+            {
+                "speaker": "A",
+                "zh": "聽說總公司打算派你去東南亞負責新廠的籌建，這可是很多人夢寐以求的升遷機會，你怎麼看起來一點也不興奮？",
+                "pinyin": "Tīngshuō zǒnggōngsī dǎsuàn pài nǐ qù Dōngnányà fùzé xīnchǎng de chóujiàn, zhè kěshì hěnduō rén mèngmèiyǐqiú de shēngqiān jīhuì, nǐ zěnme kàn qǐlái yīdiǎn yě bù xīngfèn?",
+                "vi": "Nghe nói tổng công ty định cử bạn sang Đông Nam Á phụ trách xây dựng nhà máy mới, đó là cơ hội thăng chức nhiều người mơ ước, sao trông bạn chẳng hứng thú chút nào?"
+            },
+            {
+                "speaker": "B",
+                "zh": "待遇和歷練確實很誘人，只是這項任務至少得待滿三年，我爸媽年紀大了，加上剛買的房子還在裝潢，實在很難說走就走。",
+                "pinyin": "Dàiyù hé lìliàn quèshí hěn yòurén, zhǐshì zhè xiàng rènwù zhìshǎo děi dāimǎn sānnián, wǒ bàmā niánjì dà le, jiāshàng gāng mǎi de fángzi hái zài zhuānghuáng, shízài hěn nán shuōzǒujiùzǒu.",
+                "vi": "Đãi ngộ và kinh nghiệm đúng là hấp dẫn, chỉ là nhiệm vụ này phải ở ít nhất đủ 3 năm, bố mẹ tôi lớn tuổi rồi, thêm căn nhà mới mua vẫn đang sửa sang, thật khó nói đi là đi."
+            },
+            {
+                "speaker": "A",
+                "zh": "話是沒錯，不過你弟弟不是剛調回高雄工作嗎？家裡的事或許可以請他多照應一下。至於裝潢，找個信譽好的統包團隊定期回報進度就行了。",
+                "pinyin": "Huà shì méicuò, bùguò nǐ dìdi bùshì gāng diàohuí Gāoxióng gōngzuò ma? Jiālǐ de shì huòxǔ kěyǐ qǐng tā duō zhàoyìng yīxià. Zhìyú zhuānghuáng, zhǎo gè xìnyù hǎo de tǒngbāo tuánduì dìngqí huíbào jìndù jiù xíng le.",
+                "vi": "Nói cũng đúng, nhưng em trai bạn chẳng phải mới chuyển về Cao Hùng làm sao? Việc nhà có thể nhờ em để ý thêm. Còn sửa nhà thì tìm đội thầu uy tín báo tiến độ định kỳ là ổn."
+            },
+            {
+                "speaker": "B",
+                "zh": "被你這麼一提醒，好像也沒我想得那麼無解。我今晚先跟家人開個家庭會議，問問他們的意見再給公司答覆。",
+                "pinyin": "Bèi nǐ zhème yī tíxǐng, hǎoxiàng yě méi wǒ xiǎng de nàme wújiě. Wǒ jīnwǎn xiān gēn jiārén kāi gè jiātíng huìyì, wènwen tāmen de yìjiàn zài gěi gōngsī dáfù.",
+                "vi": "Bạn nhắc vậy nghe cũng không bế tắc như tôi nghĩ. Tối nay tôi họp gia đình hỏi ý kiến mọi người trước rồi mới trả lời công ty."
+            }
+        ],
+        "question": "關於外派的機會，說話者 B 的態度最後有什麼轉變？",
+        "questionPinyin": "Guānyú wàipài de jīhuà, shuōhuàzhě B de tàidù zuìhòu yǒu shénme zhuǎnbiàn?",
+        "options": [
+            "決定立刻向總公司婉拒外派",
+            "打算直接答應外派，明天就出發",
+            "覺得原本擔心的問題並非無解，決定先跟家人討論",
+            "要求公司把外派期限縮短為一年"
+        ],
+        "optionPinyins": [
+            "Juédìng lìkè xiàng zǒnggōngsī wǎnjù wàipài",
+            "Dǎsuàn zhíjiē dāyìng wàipài, míngtiān jiù chūfā",
+            "Juéde yuánběn dānxīn de wèntí bìngfēi wújiě, juédìng xiān gēn jiārén tǎolùn",
+            "Yāoqiú gōngsī bǎ wàipài qīxiàn suōduǎn wéi yī nián"
+        ],
+        "answer": 2,
+        "explanation": "Bẫy chuyển biến thái độ: ban đầu B rất do dự, nhưng sau khi A gợi ý dùng 至於… giải quyết từng việc, B thấy '沒我想得那麼無解' và quyết định tối nay họp gia đình rồi mới trả lời công ty -> C."
+    },
+    {
+        "id": "lh4",
+        "level": "🔥 B2 Nâng cao",
+        "title": "獨白：人工智慧時代的職場競爭力",
+        "type": "monologue",
+        "lines": [
+            {
+                "speaker": "A",
+                "zh": "隨著生成式人工智慧迅速普及，許多人擔心自己辛苦累積多年的專業技能很快就會被演算法徹底取代。",
+                "pinyin": "Suízhe shēngchéngshì réngōng zhìhuì xùnsù pǔjí, xǔduō rén dānxīn zìjǐ xīnkǔ lěijī duōnián de zhuānyè jìnéng hěn kuài jiù huì bèi yǎnsuànfǎ chèdǐ qǔdài.",
+                "vi": "Cùng với sự phổ cập nhanh chóng của AI tạo sinh, nhiều người lo lắng kỹ năng chuyên môn họ vất vả tích lũy nhiều năm sẽ nhanh chóng bị thuật toán thay thế hoàn toàn."
+            },
+            {
+                "speaker": "A",
+                "zh": "然而，多項國際勞動市場調查顯示，真正容易遭淘汰的，並非不懂寫程式的一般員工，而是那些只會重複執行標準化流程、卻拒絕學習如何與新工具協作的人。",
+                "pinyin": "Rán'ér, duōxiàng guójì láodòng shìchǎng diàochá xiǎnshì, zhēnzhèng róngyì zāo táotài de, bìngfēi bù dǒng xiě chéngshì de yībān yuángōng, érshì nàxiē zhǐ huì chóngfù zhíxíng biāozhǔnhuà liúchéng, què jùjué xuéxí rúhé yǔ xīn gōngjù xiézuò de rén.",
+                "vi": "Tuy nhiên, nhiều khảo sát thị trường lao động quốc tế cho thấy người thật sự dễ bị đào thải không phải nhân viên bình thường không biết lập trình, mà là những người chỉ biết lặp lại quy trình chuẩn hóa nhưng từ chối học cách phối hợp với công cụ mới."
+            },
+            {
+                "speaker": "A",
+                "zh": "因此，未來職場最看重的核心能力，在於能否提出精準的問題、辨別資訊真偽，並將跨領域的知識整合起來解決複雜挑戰。",
+                "pinyin": "Yīncǐ, wèilái zhíchǎng zuì kànzhòng de héxīn nénglì, zàiyú néngfǒu tíchū jīngzhǔn de wèntí, biànbié zīxùn zhēnwěi, bìng jiāng kuàlǐngyù de zhīshi zhěnghé qǐlái jiějué fùzá tiǎozhàn.",
+                "vi": "Do đó, năng lực cốt lõi công sở tương lai coi trọng nhất nằm ở việc có thể đặt câu hỏi sắc bén, phân biệt tin thật giả và tích hợp kiến thức liên ngành để giải quyết thách thức phức tạp hay không."
+            }
+        ],
+        "question": "根據講者引用的調查，哪一種人在人工智慧時代最容易被淘汰？",
+        "questionPinyin": "Gēnjù jiǎngzhě yǐnyòng de diàochá, nǎ yī zhǒng rén zài réngōng zhìhuì shídài zuì róngyì bèi táotài?",
+        "options": [
+            "完全不懂寫程式語言的一般員工",
+            "只會重複標準流程又不願學習新工具的人",
+            "過度依賴跨領域知識整合的管理者",
+            "沒有念過資訊工程相關科系的畢業生"
+        ],
+        "optionPinyins": [
+            "Wánquán bù dǒng xiě chéngshì yǔyán de yībān yuángōng",
+            "Zhǐ huì chóngfù biāozhǔn liúchéng yòu bù yuàn xuéxí xīn gōngjù de rén",
+            "Guòdù yīlài kuàlǐngyù zhīshi zhěnghé de guǎnlǐzhě",
+            "Méiyǒu niànguò zīxùn gōngchéng xiāngguān kēxì de bìyèshēng"
+        ],
+        "answer": 1,
+        "explanation": "Câu dài dày đặc định ngữ + khung bẫy 並非 A，而是 B: loại ngay A (không biết viết code), chộp đúng phần sau 而是 (người chỉ biết lặp quy trình chuẩn hóa và từ chối học phối hợp công cụ mới) -> B."
+    },
     {
         "id": "l1",
         "title": "會話：專案進度討論",
@@ -4913,14 +5304,17 @@ function loadState() {
         const existingLkIds = new Set(lkList.map(x => x.id));
         STARTER_LOOKALIKES.forEach(st => { if (!existingLkIds.has(st.id)) lkList.push(JSON.parse(JSON.stringify(st))); });
 
-        // Upgrade starter listenings with question/option Pinyin
+        // Upgrade starter listenings with question/option Pinyin + seamlessly add new B2 Hard listening items
         const starterLsMap = new Map(STARTER_LISTENINGS.map(x => [x.id, x]));
         let lsList = Array.isArray(parsed.listenings) && parsed.listenings.length ? parsed.listenings : def.listenings;
         lsList = lsList.map(it => {
             const st = starterLsMap.get(it.id);
             if (!st) return it;
-            return { ...it, questionPinyin: it.questionPinyin || st.questionPinyin, optionPinyins: it.optionPinyins || st.optionPinyins };
+            return { ...st, ...it, level: st.level || it.level, explanation: it.explanation || st.explanation, questionPinyin: it.questionPinyin || st.questionPinyin, optionPinyins: it.optionPinyins || st.optionPinyins };
         });
+        const existingLsIds = new Set(lsList.map(x => x.id));
+        const newStarterLs = STARTER_LISTENINGS.filter(st => !existingLsIds.has(st.id)).map(st => JSON.parse(JSON.stringify(st)));
+        if (newStarterLs.length) lsList = [...newStarterLs, ...lsList];
 
         // Upgrade built-in Unit 1-1 with full Pinyin & 4-option breakdowns while keeping any imported units
         let bkList = Array.isArray(parsed.bookUnits) && parsed.bookUnits.length ? parsed.bookUnits : def.bookUnits;
@@ -4966,7 +5360,11 @@ function saveState() {
 // ============================================================================
 
 let _audioCtx = null;
-function playTapFeedback(kind = 'tap') {
+let _lastTapAt = 0;
+function playTapFeedback(kind = 'tap', force = false) {
+    const nowMs = Date.now();
+    if (!force && kind === 'tap' && (nowMs - _lastTapAt) < 75) return;
+    _lastTapAt = nowMs;
     try { if (navigator.vibrate) navigator.vibrate(kind === 'good' ? 16 : 10); } catch (_) {}
     if (appState.settings.fcTapSound === false) return;
     try {
@@ -5009,6 +5407,16 @@ function playTapFeedback(kind = 'tap') {
         }
     } catch (_) {}
 }
+
+// Global button sound feedback for every button across the entire app
+document.addEventListener('click', (e) => {
+    const el = e.target && e.target.closest ? e.target.closest('button, label.btn, .brand') : null;
+    if (!el || el.disabled) return;
+    const oc = (el.getAttribute('onclick') || '');
+    // Skip generic 'tap' if the button's own handler plays a specialized feedback tone
+    if (/playTapFeedback|rateFlashcard|flipFlashcard|answerGapTest|answerContext|answerLookalike|answerListening|answerGrammarCoreOrChoice|answerAudioCloze|checkGrOrderAnswer|checkBuilderAnswer|toggleGrammarStudied|clickMatchTile/.test(oc)) return;
+    playTapFeedback('tap');
+}, true);
 
 function lookupLocalWordInfo(word) {
     if (!word) return null;
@@ -5566,8 +5974,8 @@ function answerGapTest(opt) {
     const q = st.queue[st.idx];
     const ans = q.kind === 'vocab' ? (q.item.answer || q.item.word) : q.item.answer;
     st.answered = true; st.picked = opt;
-    if (opt === ans) { st.score++; if (q.kind === 'vocab' && q.item.mastery === 'unlearned') q.item.mastery = 'fuzzy'; }
-    else { q.item.errors = (q.item.errors || 0) + 1; }
+    if (opt === ans) { st.score++; playTapFeedback('good', true); if (q.kind === 'vocab' && q.item.mastery === 'unlearned') q.item.mastery = 'fuzzy'; }
+    else { q.item.errors = (q.item.errors || 0) + 1; playTapFeedback('warn', true); }
     saveState(); renderCurrentView();
 }
 
@@ -5705,9 +6113,8 @@ function flipFlashcard() { playTapFeedback('flip'); fcFlipped = !fcFlipped; cons
 function navFlashcard(dir) { if (!fcDeck.length) return; fcIndex = (fcIndex + dir + fcDeck.length) % fcDeck.length; fcFlipped = false; fcShowHint = false; renderCurrentView(); if (appState.settings.fcAutoSpeak && fcDeck[fcIndex]) speakText(fcDeck[fcIndex].word); }
 function rateFlashcard(st) {
     const c = fcDeck[fcIndex]; if (!c) return;
-    playTapFeedback((st === 'mastered' || st === 'fuzzy') ? 'good' : 'warn');
+    playTapFeedback((st === 'mastered' || st === 'fuzzy') ? 'good' : 'warn', true);
     c.mastery = st; saveState();
-    showToast(`"${c.word}" → ${MASTERY_META[st].label}`, (st === 'mastered' || st === 'fuzzy') ? 'success' : 'warning');
     setTimeout(() => navFlashcard(1), 110);
 }
 
@@ -5749,7 +6156,7 @@ function renderMiniGame(container) {
     container.innerHTML = `
         <div class="stack" style="max-width:740px;margin:0 auto;">
             <div class="row-between">
-                <div><h2 class="h2">Sân Chơi Nhớ Sâu</h2><p class="sub">3 mini-game 1–2 phút luyện phản xạ mặt chữ, âm thanh & ngữ pháp B2.</p></div>
+                <div><h2 class="h2">Sân Chơi Nhớ Sâu B2</h2><p class="sub">Ghép cặp nhanh, nghe câu nguyên văn bắt từ B2 & xếp câu nâng cao không dịch gợi ý.</p></div>
                 <select onchange="mgPoolFilter=this.value; resetActiveMiniGame();" style="width:auto;">
                     <option value="all" ${mgPoolFilter === 'all' ? 'selected' : ''}>Nguồn: Tất cả</option>
                     <option value="today" ${mgPoolFilter === 'today' ? 'selected' : ''}>Nguồn: Mới hôm nay</option>
@@ -5757,16 +6164,16 @@ function renderMiniGame(container) {
                 </select>
             </div>
             <div class="grid-3">
-                <button onclick="mgActiveGame='match'; resetActiveMiniGame();" class="btn btn-sm ${mgActiveGame === 'match' ? 'btn-primary' : 'btn-outline'}">⚡ Ghép thẻ</button>
-                <button onclick="mgActiveGame='blitz'; resetActiveMiniGame();" class="btn btn-sm ${mgActiveGame === 'blitz' ? 'btn-primary' : 'btn-outline'}">🎧 Bắn chữ</button>
-                <button onclick="mgActiveGame='builder'; resetActiveMiniGame();" class="btn btn-sm ${mgActiveGame === 'builder' ? 'btn-primary' : 'btn-outline'}">🧱 Ghép câu</button>
+                <button onclick="mgActiveGame='match'; resetActiveMiniGame();" class="btn-3d ${mgActiveGame === 'match' ? 'btn-3d-primary' : 'btn-3d-white'}" style="padding:8px 6px;font-size:12px;">⚡ Ghép thẻ</button>
+                <button onclick="mgActiveGame='blitz'; resetActiveMiniGame();" class="btn-3d ${mgActiveGame === 'blitz' ? 'btn-3d-primary' : 'btn-3d-white'}" style="padding:8px 6px;font-size:12px;">🎧 Nghe câu bắt từ</button>
+                <button onclick="mgActiveGame='builder'; resetActiveMiniGame();" class="btn-3d ${mgActiveGame === 'builder' ? 'btn-3d-primary' : 'btn-3d-white'}" style="padding:8px 6px;font-size:12px;">🧱 Ghép câu B2</button>
             </div>
             <div id="mg-stage" class="card"></div>
         </div>
     `;
     const stage = document.getElementById('mg-stage');
     if (mgActiveGame === 'match') { if (!mgMatch) initSpeedMatch(); renderSpeedMatch(stage); }
-    else if (mgActiveGame === 'blitz') { if (!mgBlitz) initAudioBlitz(); renderAudioBlitz(stage); }
+    else if (mgActiveGame === 'blitz') { if (!mgBlitz) initAudioCloze(); renderAudioCloze(stage); }
     else { if (!mgBuilder) initSentenceBuilder(); renderSentenceBuilder(stage); }
 }
 
@@ -5802,12 +6209,12 @@ function renderSpeedMatch(stage) {
                 <div class="box-green" style="text-align:center;padding:24px;">
                     <div style="font-size:18px;font-weight:800;">🎉 Hoàn thành trong ${st.elapsed}s!</div>
                     <div class="xs" style="margin:6px 0 12px;">Kỷ lục tốt nhất: ${appState.bestMatchTime || st.elapsed}s</div>
-                    <button onclick="initSpeedMatch(); renderCurrentView();" class="btn btn-primary">Chơi ván mới</button>
+                    <button onclick="initSpeedMatch(); renderCurrentView();" class="btn-3d btn-3d-primary">Chơi ván mới</button>
                 </div>
             ` : `
                 <div class="grid-3">
                     ${st.tiles.map(t => `
-                        <button ${t.matched ? 'disabled' : ''} onclick="clickMatchTile('${t.uid}')" class="opt-btn ${t.isZh ? 'zh' : ''} ${st.selected === t.uid ? 'selected' : ''}" style="min-height:68px;text-align:center;padding:8px;font-size:${t.isZh ? '18px' : '12px'};${t.matched ? 'opacity:0.3;' : ''}">${escapeHtml(t.text)}</button>
+                        <button ${t.matched ? 'disabled' : ''} onclick="clickMatchTile('${t.uid}')" class="opt-btn ${t.isZh ? 'zh' : ''} ${st.selected === t.uid ? 'selected' : ''}" style="min-height:68px;text-align:center;padding:8px;font-size:${t.isZh ? '18px' : '12px'};${t.matched ? 'opacity:0.22;' : ''}">${escapeHtml(t.text)}</button>
                     `).join('')}
                 </div>
             `}
@@ -5819,104 +6226,169 @@ function clickMatchTile(uid) {
     const st = mgMatch, tile = st.tiles.find(t => t.uid === uid);
     if (!tile || tile.matched) return;
     if (tile.isZh) speakText(tile.text);
-    if (!st.selected) { st.selected = uid; renderCurrentView(); return; }
-    if (st.selected === uid) { st.selected = null; renderCurrentView(); return; }
+    if (!st.selected) { st.selected = uid; playTapFeedback('tap', true); renderCurrentView(); return; }
+    if (st.selected === uid) { st.selected = null; playTapFeedback('tap', true); renderCurrentView(); return; }
     const first = st.tiles.find(t => t.uid === st.selected);
     if (first.pairId === tile.pairId && first.isZh !== tile.isZh) {
         first.matched = true; tile.matched = true; st.combo++; st.selected = null;
+        playTapFeedback('good', true);
         if (st.tiles.every(t => t.matched)) {
             st.done = true; clearAllTimers();
             const sec = parseFloat(st.elapsed);
             if (!appState.bestMatchTime || sec < appState.bestMatchTime) { appState.bestMatchTime = sec; saveState(); }
         }
-    } else { st.combo = 0; st.selected = null; showToast('Chưa khớp cặp!', 'warning'); }
+    } else { st.combo = 0; st.selected = null; playTapFeedback('warn', true); }
     renderCurrentView();
 }
 
-function initAudioBlitz() {
+// Upgraded Mini-Game #2: Full-Sentence B2 Audio Cloze (replaces trivial single-word Blitz)
+function initAudioCloze() {
     clearAllTimers();
-    mgBlitz = { queue: [...getMgPool()].sort(() => Math.random() - 0.5).slice(0, 8), idx: 0, score: 0, timeLeft: 6, answered: false, picked: null, options: [] };
-    setupBlitzQ();
+    const withSent = getMgPool().filter(v => v.sentence && v.sentence.length >= 10 && v.sentence.includes('___'));
+    const srcPool = withSent.length >= 4 ? withSent : STARTER_VOCAB;
+    mgBlitz = { queue: [...srcPool].sort(() => Math.random() - 0.5).slice(0, 8), idx: 0, score: 0, answered: false, picked: null, options: [], showHintBlank: false };
+    setupAudioClozeQ();
 }
-function setupBlitzQ() {
+function setupAudioClozeQ() {
     clearAllTimers();
     if (!mgBlitz || mgBlitz.idx >= mgBlitz.queue.length) return;
     const t = mgBlitz.queue[mgBlitz.idx];
-    const dist = appState.vocab.filter(v => v.word !== t.word).sort(() => Math.random() - 0.5).slice(0, 3).map(v => v.word);
-    mgBlitz.options = [t.word, ...dist].sort(() => Math.random() - 0.5);
-    mgBlitz.timeLeft = 6; mgBlitz.answered = false; mgBlitz.picked = null;
-    speakText(t.word);
-    activeIntervals.push(setInterval(() => {
-        if (!mgBlitz || mgBlitz.answered) return;
-        mgBlitz.timeLeft--;
-        const el = document.getElementById('blitz-timer'); if (el) el.textContent = mgBlitz.timeLeft + 's';
-        if (mgBlitz.timeLeft <= 0) answerBlitz(null);
-    }, 1000));
+    const ans = t.answer || t.word;
+    let opts = Array.isArray(t.options) && t.options.length >= 4 ? [...t.options] : [ans, ...appState.vocab.filter(v => v.word !== ans).sort(() => Math.random() - 0.5).slice(0, 3).map(v => v.word)];
+    if (!opts.includes(ans)) opts[0] = ans;
+    mgBlitz.options = [...new Set(opts)].slice(0, 4).sort(() => Math.random() - 0.5);
+    mgBlitz.answered = false; mgBlitz.picked = null; mgBlitz.showHintBlank = false;
+    mgBlitz.fullSentence = t.sentence.replace(/___/g, ans);
+    speakText(mgBlitz.fullSentence);
 }
-function renderAudioBlitz(stage) {
+function renderAudioCloze(stage) {
     const st = mgBlitz;
     if (st.idx >= st.queue.length) {
-        stage.innerHTML = `<div style="text-align:center;padding:24px;"><div class="h2" style="color:var(--primary);">🎧 Kết quả: ${st.score}/${st.queue.length}</div><button onclick="initAudioBlitz(); renderCurrentView();" class="btn btn-primary" style="margin-top:12px;">Chơi lượt mới</button></div>`;
+        stage.innerHTML = `<div style="text-align:center;padding:24px;"><div class="h2" style="color:var(--primary);">🎧 Kết quả Nghe Câu Bắt Từ: ${st.score}/${st.queue.length}</div><button onclick="initAudioCloze(); renderCurrentView();" class="btn-3d btn-3d-primary" style="margin-top:12px;">Chơi lượt mới</button></div>`;
         return;
     }
     const t = st.queue[st.idx];
+    const ans = t.answer || t.word;
+    const highlighted = escapeHtml(t.sentence).replace(/___/g, `<span style="color:var(--primary);font-weight:800;text-decoration:underline;">${escapeHtml(ans)}</span>`);
     stage.innerHTML = `
-        <div class="stack" style="text-align:center;">
-            <div class="row-between xs" style="font-weight:700;"><span>Câu ${st.idx + 1}/${st.queue.length} • Điểm: ${st.score}</span><span id="blitz-timer" class="timer-pill">${st.timeLeft}s</span></div>
-            <div style="padding:10px 0;"><button onclick="speakText('${escapeHtml(t.word)}')" style="width:74px;height:74px;border-radius:50%;background:var(--primary);color:#fff;font-size:30px;">🔊</button><p class="xs" style="color:var(--muted);margin-top:8px;">Nghe âm và chọn đúng mặt chữ trong 6 giây</p></div>
+        <div class="stack">
+            <div class="row-between xs" style="font-weight:700;">
+                <span>Câu ${st.idx + 1}/${st.queue.length} • Điểm: <strong style="color:var(--primary);">${st.score}</strong></span>
+                <div class="row" style="gap:4px;">
+                    ${[0.85, 1.0, 1.15, 1.25].map(r => `<button onclick="appState.settings.playbackRate=${r}; saveState(); renderCurrentView();" class="btn btn-sm ${appState.settings.playbackRate === r ? 'btn-amber' : 'btn-soft'}">${r}x</button>`).join('')}
+                </div>
+            </div>
+            <div class="box-soft stack-sm" style="text-align:center;padding:16px;">
+                <div class="row" style="justify-content:center;gap:10px;">
+                    <button onclick="speakText('${escapeHtml(st.fullSentence)}')" class="btn-3d btn-3d-primary" style="padding:12px 22px;font-size:15px;">🔊 Nghe cả câu B2</button>
+                    ${!st.answered ? `<button onclick="mgBlitz.showHintBlank=!mgBlitz.showHintBlank; renderCurrentView();" class="btn-3d btn-3d-white" style="padding:10px 12px;font-size:12px;">${st.showHintBlank ? '🙈 Ẩn câu' : '👁 Hiện câu có ___'}</button>` : ''}
+                </div>
+                <div class="xxs" style="color:var(--muted);">Nghe nguyên câu nói tự nhiên và bắt đúng từ B2 vừa xuất hiện trong câu (không giới hạn thời gian).</div>
+                ${st.showHintBlank && !st.answered ? `<div class="zh" style="font-size:17px;font-weight:700;color:#0f172a;background:#fff;padding:10px;border-radius:10px;border:1px solid var(--border);margin-top:4px;">${escapeHtml(t.sentence)}</div>` : ''}
+            </div>
             <div class="grid-2">
-                ${st.options.map(opt => {
+                ${st.options.map((opt, i) => {
                     let cls = '';
-                    if (st.answered) { if (opt === t.word) cls = 'correct'; else if (opt === st.picked) cls = 'wrong'; }
-                    return `<button ${st.answered ? 'disabled' : ''} onclick="answerBlitz('${escapeHtml(opt)}')" class="opt-btn zh ${cls}" style="text-align:center;font-size:24px;padding:16px;">${escapeHtml(opt)}</button>`;
+                    if (st.answered) { if (opt === ans) cls = 'correct'; else if (opt === st.picked) cls = 'wrong'; }
+                    return `<button ${st.answered ? 'disabled' : ''} onclick="answerAudioCloze('${escapeHtml(opt)}')" class="opt-btn zh ${cls}" style="text-align:center;font-size:19px;padding:14px;">${String.fromCharCode(65 + i)}. ${escapeHtml(opt)}</button>`;
                 }).join('')}
             </div>
-            ${st.answered ? `<div class="box-soft row-between xs"><span><strong>${escapeHtml(t.word)}</strong> (${escapeHtml(t.pinyin)}): ${escapeHtml(t.meaning)}</span><button onclick="mgBlitz.idx++; setupBlitzQ(); renderCurrentView();" class="btn btn-sm btn-primary">Tiếp →</button></div>` : ''}
+            ${st.answered ? `
+                <div class="stack-sm">
+                    <div class="box-green stack-sm xs">
+                        <div class="zh" style="font-size:17px;font-weight:700;color:#0f172a;line-height:1.6;">${highlighted}</div>
+                        ${t.examplePinyin ? `<div style="color:var(--primary);font-weight:600;">${escapeHtml(t.examplePinyin)}</div>` : ''}
+                        <div style="color:#334155;"><strong>Dịch:</strong> ${escapeHtml(t.translation)}</div>
+                    </div>
+                    ${renderOptionBreakdownHTML(st.options, Math.max(0, st.options.indexOf(ans)), t.optionDetails, t.note || `Từ xuất hiện trong câu nghe là "${ans}" (${t.meaning}).`)}
+                    <div style="text-align:right;"><button onclick="mgBlitz.idx++; setupAudioClozeQ(); renderCurrentView();" class="btn-3d btn-3d-primary" style="padding:9px 16px;">Câu tiếp theo →</button></div>
+                </div>
+            ` : ''}
         </div>
     `;
 }
-function answerBlitz(opt) { if (!mgBlitz || mgBlitz.answered) return; clearAllTimers(); mgBlitz.answered = true; mgBlitz.picked = opt; if (opt === mgBlitz.queue[mgBlitz.idx].word) mgBlitz.score++; renderCurrentView(); }
+function answerAudioCloze(opt) {
+    if (!mgBlitz || mgBlitz.answered) return;
+    mgBlitz.answered = true; mgBlitz.picked = opt;
+    const ans = mgBlitz.queue[mgBlitz.idx].answer || mgBlitz.queue[mgBlitz.idx].word;
+    if (opt === ans) { mgBlitz.score++; playTapFeedback('good', true); }
+    else { playTapFeedback('warn', true); }
+    renderCurrentView();
+}
 
+// Upgraded Mini-Game #3: Hard Sentence Builder (7-9 fine chunks, no punctuation, Vietnamese hidden by default)
 function initSentenceBuilder() {
-    mgBuilder = { queue: [...getMgPool()].filter(v => v.sentence && v.sentence.length > 6).sort(() => Math.random() - 0.5).slice(0, 6), idx: 0, picked: [], checked: false, correct: false, chunks: [] };
+    const pool = getMgPool().filter(v => v.sentence && v.sentence.length >= 12);
+    const src = pool.length >= 3 ? pool : STARTER_VOCAB;
+    mgBuilder = { queue: [...src].sort(() => Math.random() - 0.5).slice(0, 6), idx: 0, picked: [], checked: false, correct: false, chunks: [], showVi: false };
     setupBuilderQ();
 }
 function setupBuilderQ() {
     if (!mgBuilder || mgBuilder.idx >= mgBuilder.queue.length) return;
     const v = mgBuilder.queue[mgBuilder.idx];
-    const full = v.sentence.replace(/___/g, v.answer || v.word).replace(/[。！？，、]/g, '');
+    const full = v.sentence.replace(/___/g, v.answer || v.word).replace(/[。！？，、；：（）()「」『』\s]/g, '');
     const segs = segmentChinese(full).filter(s => s.trim());
-    const grouped = [], step = Math.max(1, Math.ceil(segs.length / 6));
+    // Aim for 7 to 9 fine-grained chunks so learners must actually know Chinese syntax
+    const targetChunks = Math.min(9, Math.max(7, Math.floor(segs.length * 0.75)));
+    const grouped = [];
+    const step = Math.max(1, Math.ceil(segs.length / targetChunks));
     for (let i = 0; i < segs.length; i += step) grouped.push(segs.slice(i, i + step).join(''));
     mgBuilder.targetStr = grouped.join('');
-    mgBuilder.chunks = grouped.map((text, i) => ({ id: i, text, used: false })).sort(() => Math.random() - 0.5);
-    mgBuilder.picked = []; mgBuilder.checked = false;
+    const shuffled = grouped.map((text, i) => ({ id: i, text, used: false })).sort(() => Math.random() - 0.5);
+    if (shuffled.map(x => x.text).join('') === mgBuilder.targetStr && shuffled.length > 1) {
+        const tmp = shuffled[0]; shuffled[0] = shuffled[shuffled.length - 1]; shuffled[shuffled.length - 1] = tmp;
+    }
+    mgBuilder.chunks = shuffled;
+    mgBuilder.picked = []; mgBuilder.checked = false; mgBuilder.showVi = false;
 }
 function renderSentenceBuilder(stage) {
     const st = mgBuilder;
     if (!st.queue.length || st.idx >= st.queue.length) {
-        stage.innerHTML = `<div style="text-align:center;padding:24px;"><div class="h3" style="color:var(--primary);">🎉 Hoàn thành lượt ghép câu!</div><button onclick="initSentenceBuilder(); renderCurrentView();" class="btn btn-primary" style="margin-top:12px;">Lượt mới</button></div>`;
+        stage.innerHTML = `<div style="text-align:center;padding:24px;"><div class="h3" style="color:var(--primary);">🎉 Hoàn thành lượt ghép câu nâng cao!</div><button onclick="initSentenceBuilder(); renderCurrentView();" class="btn-3d btn-3d-primary" style="margin-top:12px;">Lượt mới</button></div>`;
         return;
     }
     const v = st.queue[st.idx];
     stage.innerHTML = `
         <div class="stack">
-            <div class="row-between xs" style="font-weight:700;"><span>Câu ${st.idx + 1}/${st.queue.length} • Từ: <strong class="zh" style="color:var(--primary);font-size:15px;">${escapeHtml(v.word)}</strong></span><button onclick="speakText('${escapeHtml(st.targetStr)}')" class="btn btn-sm btn-soft-green">🔊 Nghe mẫu</button></div>
-            <div class="box-soft xs"><strong>Nghĩa:</strong> ${escapeHtml(v.translation)}</div>
-            <div style="min-height:60px;padding:10px;border-radius:12px;border:2px dashed ${st.checked ? (st.correct ? '#15803d' : '#be123c') : '#cbd5e1'};display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
-                ${st.picked.length ? st.picked.map((c, i) => `<button onclick="unpickBuilderChunk(${i})" class="btn btn-sm btn-primary zh" style="font-size:16px;">${escapeHtml(c.text)}</button>`).join('') : '<span class="xs" style="color:var(--muted);">Bấm các mảnh bên dưới theo đúng trật tự...</span>'}
+            <div class="row-between xs" style="font-weight:700;">
+                <span>Câu ${st.idx + 1}/${st.queue.length} • ${st.chunks.length} mảnh (Không dấu câu)</span>
+                <div class="row" style="gap:5px;">
+                    <button onclick="mgBuilder.showVi=!mgBuilder.showVi; renderCurrentView();" class="btn btn-sm btn-outline">${st.showVi ? '🙈 Ẩn dịch' : '🇻🇳 Xem nghĩa'}</button>
+                    <button onclick="speakText('${escapeHtml(st.targetStr)}')" class="btn btn-sm btn-soft-green">🔊 Nghe</button>
+                </div>
             </div>
-            <div class="row">${st.chunks.map(c => `<button ${c.used ? 'disabled' : ''} onclick="pickBuilderChunk(${c.id})" class="btn btn-sm btn-outline zh" style="font-size:16px;${c.used ? 'opacity:0.25;' : ''}">${escapeHtml(c.text)}</button>`).join('')}</div>
+            ${st.showVi ? `<div class="box-soft xs"><strong>🇻🇳 Nghĩa câu:</strong> ${escapeHtml(v.translation)}</div>` : '<div class="xxs" style="color:var(--muted);">💡 Đã ẩn nghĩa tiếng Việt và dấu câu — tự suy luận trật tự ngữ pháp tiếng Trung!</div>'}
+            <div style="min-height:66px;padding:10px;border-radius:12px;border:2px dashed ${st.checked ? (st.correct ? '#15803d' : '#be123c') : '#cbd5e1'};background:#fafaf9;display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+                ${st.picked.length ? st.picked.map((c, i) => `<button ${st.checked ? 'disabled' : ''} onclick="unpickBuilderChunk(${i})" class="btn-3d btn-3d-primary zh" style="padding:6px 10px;font-size:15px;">${escapeHtml(c.text)}</button>`).join('') : '<span class="xs" style="color:var(--muted);">Chạm từng mảnh bên dưới để ghép thành câu hoàn chỉnh...</span>'}
+            </div>
+            <div class="row" style="gap:7px;">${st.chunks.map(c => `<button ${c.used || st.checked ? 'disabled' : ''} onclick="pickBuilderChunk(${c.id})" class="btn-3d btn-3d-white zh" style="padding:7px 11px;font-size:15px;${c.used ? 'opacity:0.22;' : ''}">${escapeHtml(c.text)}</button>`).join('')}</div>
+            ${st.checked ? `
+                <div class="${st.correct ? 'box-green' : 'box-rose'} stack-sm xs">
+                    <strong>${st.correct ? '✅ Chính xác tuyệt đối!' : '❌ Chưa đúng trật tự chuẩn!'}</strong>
+                    <div class="zh" style="font-size:16.5px;font-weight:800;color:#0f172a;">${escapeHtml(v.sentence.replace(/___/g, v.answer || v.word))}</div>
+                    ${v.examplePinyin ? `<div style="color:var(--primary);font-weight:600;">${escapeHtml(v.examplePinyin)}</div>` : ''}
+                    <div style="color:#334155;">${escapeHtml(v.translation)}</div>
+                </div>
+            ` : ''}
             <div class="row-between">
-                <button onclick="setupBuilderQ(); renderCurrentView();" class="btn btn-sm btn-soft">Xếp lại</button>
-                ${!st.checked ? `<button onclick="checkBuilderAnswer()" class="btn btn-sm btn-primary">Kiểm tra</button>` : `<div class="row"><span class="xs" style="font-weight:700;color:${st.correct ? '#15803d' : '#be123c'};">${st.correct ? '✅ Chính xác!' : '❌ ' + escapeHtml(st.targetStr)}</span><button onclick="mgBuilder.idx++; setupBuilderQ(); renderCurrentView();" class="btn btn-sm btn-primary">Tiếp →</button></div>`}
+                <button onclick="setupBuilderQ(); renderCurrentView();" class="btn btn-sm btn-soft">↺ Xếp lại</button>
+                ${!st.checked
+                    ? `<button onclick="checkBuilderAnswer()" ${st.picked.length === 0 ? 'disabled' : ''} class="btn-3d btn-3d-primary" style="padding:9px 18px;">Kiểm tra ✓</button>`
+                    : `<button onclick="mgBuilder.idx++; setupBuilderQ(); renderCurrentView();" class="btn-3d btn-3d-primary" style="padding:9px 18px;">Câu tiếp theo →</button>`
+                }
             </div>
         </div>
     `;
 }
 function pickBuilderChunk(id) { if (mgBuilder.checked) return; const c = mgBuilder.chunks.find(x => x.id === id); if (!c || c.used) return; c.used = true; mgBuilder.picked.push(c); renderCurrentView(); }
 function unpickBuilderChunk(i) { if (mgBuilder.checked) return; const [r] = mgBuilder.picked.splice(i, 1); if (r) r.used = false; renderCurrentView(); }
-function checkBuilderAnswer() { mgBuilder.checked = true; mgBuilder.correct = mgBuilder.picked.map(c => c.text).join('') === mgBuilder.targetStr; if (mgBuilder.correct) speakText(mgBuilder.targetStr); renderCurrentView(); }
+function checkBuilderAnswer() {
+    mgBuilder.checked = true;
+    mgBuilder.correct = mgBuilder.picked.map(c => c.text).join('') === mgBuilder.targetStr;
+    playTapFeedback(mgBuilder.correct ? 'good' : 'warn', true);
+    if (mgBuilder.correct) speakText(mgBuilder.targetStr);
+    renderCurrentView();
+}
 
 // ============================================================================
 // 9. MODULE 4: CONTEXT & GRAMMAR SRS DRILL
@@ -5990,9 +6462,10 @@ function answerContext(opt) {
     ctxAnswered = true; ctxPicked = opt;
     const ans = ctxCurrentItem.answer || ctxCurrentItem.word;
     if (opt === ans) {
+        playTapFeedback('good', true);
         if (ctxCurrentItem.mastery === 'unlearned' || ctxCurrentItem.mastery === 'confused') ctxCurrentItem.mastery = 'fuzzy';
         else if (ctxCurrentItem.mastery === 'fuzzy') ctxCurrentItem.mastery = 'mastered';
-    } else { ctxCurrentItem.errors = (ctxCurrentItem.errors || 0) + 1; ctxCurrentItem.mastery = 'confused'; }
+    } else { playTapFeedback('warn', true); ctxCurrentItem.errors = (ctxCurrentItem.errors || 0) + 1; ctxCurrentItem.mastery = 'confused'; }
     saveState(); renderCurrentView();
 }
 
@@ -6271,8 +6744,9 @@ const GR_CATS = [
 const GR_DRILL_TYPES = [
     { id: 'all', label: 'Tất cả dạng', icon: '🎲' },
     { id: 'core', label: 'Bắt cốt lõi câu dài', icon: '✂️' },
+    { id: 'error', label: 'Soi lỗi sai B2', icon: '🛠️' },
     { id: 'choice', label: 'Điền cấu trúc (1/4)', icon: '🧩' },
-    { id: 'order', label: 'Xếp trật tự câu', icon: '🧱' }
+    { id: 'order', label: 'Xếp câu nâng cao', icon: '🧱' }
 ];
 
 let grMode = 'study'; // 'study' | 'practice'
@@ -6558,6 +7032,7 @@ function renderGrammarPracticeView(stage, showPy) {
     const safeIdx = grDrillIdx % drills.length;
     const d = drills[safeIdx];
     if (d.type === 'core') renderGrammarCoreDrill(cardEl, d, safeIdx, drills.length, showPy);
+    else if (d.type === 'error') renderGrammarErrorDrill(cardEl, d, safeIdx, drills.length, showPy);
     else if (d.type === 'choice') renderGrammarChoiceDrill(cardEl, d, safeIdx, drills.length, showPy);
     else renderGrammarOrderDrill(cardEl, d, safeIdx, drills.length, showPy);
 }
@@ -6652,12 +7127,64 @@ function renderGrammarChoiceDrill(el, d, idx, total, showPy) {
     `;
 }
 
+function renderGrammarErrorDrill(el, d, idx, total, showPy) {
+    const gp = STARTER_GRAMMAR_POINTS.find(x => x.id === d.grammarId);
+    const letters = ['A', 'B', 'C', 'D'];
+    el.innerHTML = `
+        <div class="card stack">
+            <div class="row-between">
+                <div class="row" style="gap:6px;">
+                    <span class="badge b-unlearned">🛠️ Soi lỗi sai ngữ pháp B2</span>
+                    <span class="xs" style="color:var(--muted);font-weight:700;">Câu ${idx + 1}/${total}</span>
+                </div>
+                ${grAnswered ? `<button onclick="speakText('${escapeHtml(d.correctedFull)}')" class="btn btn-sm btn-primary">🔊 Nghe câu chuẩn</button>` : ''}
+            </div>
+
+            <div class="box-soft err-sentence zh">
+                ${(d.segments || []).map((seg, i) => {
+                    let cls = '';
+                    if (grAnswered) { if (i === d.errorIdx) cls = 'is-bug'; else cls = 'is-ok'; }
+                    return `<span class="err-seg ${cls}"><span class="err-seg-lbl">${letters[i]}</span>${escapeHtml(seg)}</span>`;
+                }).join(' ')}
+            </div>
+
+            <div style="font-size:14.5px;font-weight:800;color:#0f172a;">❓ Đoạn nào trong câu trên SAI NGỮ PHÁP B2?</div>
+
+            <div class="grid-2">
+                ${(d.segments || []).map((seg, i) => {
+                    let cls = '';
+                    if (grAnswered) { if (i === d.errorIdx) cls = 'correct'; else if (i === grPicked) cls = 'wrong'; }
+                    return `<button ${grAnswered ? 'disabled' : ''} onclick="answerGrammarCoreOrChoice(${i},${d.errorIdx})" class="opt-btn zh xs ${cls}" style="padding:11px 12px;"><strong>${letters[i]}.</strong> ${escapeHtml(seg)}</button>`;
+                }).join('')}
+            </div>
+
+            ${grAnswered ? `
+                <div class="stack-sm">
+                    <div class="${grPicked === d.errorIdx ? 'box-green' : 'box-rose'} stack-sm xs">
+                        <strong>${grPicked === d.errorIdx ? '✅ Bắt đúng lỗi sai!' : '❌ Chưa đúng chỗ sai rồi!'} — Lỗi nằm ở đoạn ${letters[d.errorIdx]}</strong>
+                        <div style="color:#0f172a;"><strong>🔧 Cách sửa:</strong> ${escapeHtml(d.correction)}</div>
+                        <div class="zh" style="font-size:16px;font-weight:800;color:var(--primary);background:#fff;padding:7px 10px;border-radius:8px;border:1px solid var(--primary-border);">✓ ${escapeHtml(d.correctedFull)}</div>
+                        ${showPy && d.correctedPinyin ? `<div style="color:var(--primary);font-weight:600;">${escapeHtml(d.correctedPinyin)}</div>` : ''}
+                        <div style="color:#334155;"><strong>Dịch:</strong> ${escapeHtml(d.translation)}</div>
+                    </div>
+                    <div class="box-amber xs"><strong>💡 Vì sao sai:</strong> ${escapeHtml(d.explanation)}</div>
+                    <div class="row-between">
+                        ${gp ? `<button onclick="grMode='study'; grExpanded.add('${gp.id}'); grCategory='${gp.cat}'; renderCurrentView();" class="btn btn-sm btn-outline">📖 Ôn lại cấu trúc</button>` : '<span></span>'}
+                        <button onclick="nextGrammarDrill(${total})" class="btn-3d btn-3d-primary" style="padding:9px 16px;">Câu tiếp theo →</button>
+                    </div>
+                </div>
+            ` : ''}
+        </div>
+    `;
+}
+
 function initGrammarOrderState(d) {
-    const shuffled = d.chunks.map((text, i) => ({ id: i, text, used: false })).sort(() => Math.random() - 0.5);
-    if (shuffled.map(x => x.text).join('') === d.chunks.join('') && shuffled.length > 1) {
+    const cleaned = d.chunks.map(t => t.replace(/[。！？，、；：]/g, '').trim()).filter(Boolean);
+    const shuffled = cleaned.map((text, i) => ({ id: i, text, used: false })).sort(() => Math.random() - 0.5);
+    if (shuffled.map(x => x.text).join('') === cleaned.join('') && shuffled.length > 1) {
         const tmp = shuffled[0]; shuffled[0] = shuffled[shuffled.length - 1]; shuffled[shuffled.length - 1] = tmp;
     }
-    grOrderState = { drillId: d.id, targetStr: d.chunks.join(''), chunks: shuffled, picked: [], checked: false, correct: false };
+    grOrderState = { drillId: d.id, targetStr: cleaned.join(''), chunks: shuffled, picked: [], checked: false, correct: false, showVi: false, showHint: false };
 }
 
 function renderGrammarOrderDrill(el, d, idx, total, showPy) {
@@ -6668,31 +7195,40 @@ function renderGrammarOrderDrill(el, d, idx, total, showPy) {
         <div class="card stack">
             <div class="row-between">
                 <div class="row" style="gap:6px;">
-                    <span class="badge b-mastered">🧱 Xếp trật tự câu ngữ pháp</span>
+                    <span class="badge b-mastered">🧱 Xếp câu B2 (${st.chunks.length} mảnh • Không dấu câu)</span>
                     <span class="xs" style="color:var(--muted);font-weight:700;">Câu ${idx + 1}/${total}</span>
                 </div>
-                <button onclick="speakText('${escapeHtml(st.targetStr)}')" class="btn btn-sm btn-soft-green">🔊 Nghe gợi ý</button>
+                <div class="row" style="gap:5px;">
+                    <button onclick="grOrderState.showVi=!grOrderState.showVi; renderCurrentView();" class="btn btn-sm btn-outline">${st.showVi ? '🙈 Ẩn dịch' : '🇻🇳 Xem nghĩa'}</button>
+                    ${d.hint ? `<button onclick="grOrderState.showHint=!grOrderState.showHint; renderCurrentView();" class="btn btn-sm btn-soft-amber">${st.showHint ? 'Ẩn gợi ý' : '💡 Gợi ý'}</button>` : ''}
+                </div>
             </div>
 
-            <div class="box-soft stack-sm xs">
-                <div style="font-size:14.5px;color:#0f172a;"><strong>🇻🇳 Ghép câu:</strong> ${escapeHtml(d.promptVi)}</div>
-                ${d.hint ? `<div style="color:var(--amber);"><strong>💡 Gợi ý khung:</strong> ${escapeHtml(d.hint)}</div>` : ''}
+            ${(st.showVi || st.showHint) ? `
+                <div class="box-soft stack-sm xs">
+                    ${st.showVi ? `<div style="font-size:14.5px;color:#0f172a;"><strong>🇻🇳 Nghĩa câu:</strong> ${escapeHtml(d.promptVi)}</div>` : ''}
+                    ${st.showHint && d.hint ? `<div style="color:var(--amber);"><strong>💡 Gợi ý khung:</strong> ${escapeHtml(d.hint)}</div>` : ''}
+                </div>
+            ` : `<div class="xxs" style="color:var(--muted);">🔥 <strong>Chế độ khó B2:</strong> Đã ẩn nghĩa tiếng Việt, gợi ý & dấu câu — tự suy luận hoàn toàn bằng cấu trúc ngữ pháp tiếng Trung!</div>`}
+
+            <div style="min-height:70px;padding:10px;border-radius:12px;border:2px dashed ${st.checked ? (st.correct ? '#15803d' : '#be123c') : '#cbd5e1'};background:#fafaf9;display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+                ${st.picked.length ? st.picked.map((c, i) => `<button ${st.checked ? 'disabled' : ''} onclick="unpickGrOrderChunk(${i})" class="btn-3d btn-3d-primary zh" style="padding:7px 10px;font-size:15px;">${escapeHtml(c.text)}</button>`).join('') : '<span class="xs" style="color:var(--muted);">Chạm từng mảnh bên dưới để tự lắp khung câu chuẩn B2...</span>'}
             </div>
 
-            <div style="min-height:66px;padding:10px;border-radius:12px;border:2px dashed ${st.checked ? (st.correct ? '#15803d' : '#be123c') : '#cbd5e1'};background:#fafaf9;display:flex;flex-wrap:wrap;gap:7px;align-items:center;">
-                ${st.picked.length ? st.picked.map((c, i) => `<button ${st.checked ? 'disabled' : ''} onclick="unpickGrOrderChunk(${i})" class="btn-3d btn-3d-primary zh" style="padding:7px 11px;font-size:15.5px;">${escapeHtml(c.text)}</button>`).join('') : '<span class="xs" style="color:var(--muted);">Chạm lần lượt các mảnh bên dưới theo đúng trật tự tiếng Trung...</span>'}
-            </div>
-
-            <div class="row" style="gap:8px;">
-                ${st.chunks.map(c => `<button ${c.used || st.checked ? 'disabled' : ''} onclick="pickGrOrderChunk(${c.id})" class="btn-3d btn-3d-white zh" style="padding:8px 12px;font-size:15.5px;${c.used ? 'opacity:0.25;' : ''}">${escapeHtml(c.text)}</button>`).join('')}
+            <div class="row" style="gap:7px;">
+                ${st.chunks.map(c => `<button ${c.used || st.checked ? 'disabled' : ''} onclick="pickGrOrderChunk(${c.id})" class="btn-3d btn-3d-white zh" style="padding:7px 11px;font-size:15px;${c.used ? 'opacity:0.22;' : ''}">${escapeHtml(c.text)}</button>`).join('')}
             </div>
 
             ${st.checked ? `
                 <div class="stack-sm">
                     <div class="${st.correct ? 'box-green' : 'box-rose'} stack-sm xs">
-                        <strong>${st.correct ? '✅ Chuẩn trật tự 100%!' : '❌ Chưa đúng trật tự tiếng Trung!'}</strong>
-                        <div class="zh" style="font-size:16.5px;font-weight:800;color:#0f172a;">${escapeHtml(st.targetStr)}</div>
+                        <div class="row-between">
+                            <strong>${st.correct ? '✅ Chuẩn trật tự B2!' : '❌ Chưa đúng trật tự tiếng Trung!'}</strong>
+                            <button onclick="speakText('${escapeHtml(d.fullSentence || st.targetStr)}')" class="btn btn-sm btn-primary">🔊 Nghe câu</button>
+                        </div>
+                        <div class="zh" style="font-size:16.5px;font-weight:800;color:#0f172a;">${escapeHtml(d.fullSentence || st.targetStr)}</div>
                         ${showPy && d.targetPinyin ? `<div style="color:var(--primary);font-weight:600;">${escapeHtml(d.targetPinyin)}</div>` : ''}
+                        <div style="color:#334155;"><strong>Dịch:</strong> ${escapeHtml(d.promptVi)}</div>
                     </div>
                     <div class="box-amber xs"><strong>💡 Giải thích trật tự:</strong> ${escapeHtml(d.explanation)}</div>
                 </div>
@@ -6700,11 +7236,11 @@ function renderGrammarOrderDrill(el, d, idx, total, showPy) {
 
             <div class="row-between">
                 <div class="row">
-                    <button onclick="grOrderState=null; playTapFeedback('tap'); renderCurrentView();" class="btn btn-sm btn-soft">↺ Xếp lại</button>
+                    <button onclick="grOrderState=null; renderCurrentView();" class="btn btn-sm btn-soft">↺ Xếp lại</button>
                     ${gp && st.checked ? `<button onclick="grMode='study'; grExpanded.add('${gp.id}'); grCategory='${gp.cat}'; renderCurrentView();" class="btn btn-sm btn-outline">📖 Xem lý thuyết</button>` : ''}
                 </div>
                 ${!st.checked
-                    ? `<button onclick="checkGrOrderAnswer()" ${st.picked.length === 0 ? 'disabled' : ''} class="btn-3d btn-3d-primary" style="padding:9px 18px;">Kiểm tra ✓</button>`
+                    ? `<button onclick="checkGrOrderAnswer()" ${st.picked.length < st.chunks.length ? 'disabled' : ''} class="btn-3d btn-3d-primary" style="padding:9px 18px;">Kiểm tra ✓ (${st.picked.length}/${st.chunks.length})</button>`
                     : `<button onclick="nextGrammarDrill(${total})" class="btn-3d btn-3d-primary" style="padding:9px 18px;">Câu tiếp theo →</button>`
                 }
             </div>
@@ -6759,9 +7295,11 @@ async function generateAIGrammarDrill() {
     try {
         let prompt = '';
         if (dtype === 'core') {
-            prompt = `Tạo 1 bài tập TOCFL B2 Phồn thể Đài Loan dạng "Bắt cốt lõi câu dài" thuộc chủ đề "${catName}" (câu dài 25-40 chữ có định ngữ dày đặc trước 的 hoặc khung mở đầu B2). JSON: {"sentence":"câu Phồn thể dài","sentencePinyin":"Pinyin đầy đủ","translation":"dịch tiếng Việt","question":"Câu hỏi tiếng Việt hỏi chủ ngữ/ý cốt lõi","options":["A","B","C","D"],"answer":0,"anatomy":[{"text":"cụm 1","role":"Bổ nghĩa dài","cls":"mod"},{"text":"的","role":"Trụ cột","cls":"de"},{"text":"cụm chính","role":"Danh từ chính","cls":"core"},{"text":"vị ngữ","role":"Động từ chính","cls":"verb"}],"explanation":"mẹo cắt câu ngắn gọn"}`;
+            prompt = `Tạo 1 bài tập TOCFL B2 Phồn thể Đài Loan dạng "Bắt cốt lõi câu dài" thuộc chủ đề "${catName}" (câu dài 28-45 chữ có định ngữ dày đặc trước 的 hoặc khung mở đầu B2). JSON: {"sentence":"câu Phồn thể dài","sentencePinyin":"Pinyin đầy đủ","translation":"dịch tiếng Việt","question":"Câu hỏi tiếng Việt hỏi chủ ngữ/ý cốt lõi","options":["A","B","C","D"],"answer":0,"anatomy":[{"text":"cụm 1","role":"Bổ nghĩa dài","cls":"mod"},{"text":"的","role":"Trụ cột","cls":"de"},{"text":"cụm chính","role":"Danh từ chính","cls":"core"},{"text":"vị ngữ","role":"Động từ chính","cls":"verb"}],"explanation":"mẹo cắt câu ngắn gọn"}`;
+        } else if (dtype === 'error') {
+            prompt = `Tạo 1 bài tập "Soi lỗi sai ngữ pháp TOCFL B2" chủ đề "${catName}" (câu Phồn thể Đài Loan chia 4 đoạn, đúng 1 đoạn sai ngữ pháp tinh vi mà học viên B1-B2 hay mắc). JSON: {"segments":["đoạn A","đoạn B","đoạn C","đoạn D"],"errorIdx":1,"correction":"cách sửa ngắn gọn","correctedFull":"câu sửa hoàn chỉnh","correctedPinyin":"Pinyin đầy đủ","translation":"dịch tiếng Việt","explanation":"giải thích ngắn gọn vì sao sai"}`;
         } else if (dtype === 'order') {
-            prompt = `Tạo 1 bài tập xếp trật tự câu ngữ pháp TOCFL B2 Phồn thể Đài Loan chủ đề "${catName}" gồm đúng 4 mảnh ghép. JSON: {"promptVi":"Câu tiếng Việt cần ghép","hint":"Gợi ý khung ngữ pháp ngắn","chunks":["mảnh 1","mảnh 2","mảnh 3","mảnh 4"],"targetPinyin":"Pinyin đầy đủ","explanation":"giải thích ngắn trật tự câu"}`;
+            prompt = `Tạo 1 bài tập xếp trật tự câu ngữ pháp TOCFL B2 KHÓ chủ đề "${catName}" gồm 7 đến 8 mảnh nhỏ KHÔNG CÓ DẤU CÂU (tách riêng chữ 的, phó từ, động từ...). JSON: {"promptVi":"Câu tiếng Việt","hint":"Gợi ý khung ngữ pháp ngắn","chunks":["m1","m2","m3","m4","m5","m6","m7"],"fullSentence":"câu đầy đủ có dấu câu","targetPinyin":"Pinyin đầy đủ","explanation":"giải thích ngắn trật tự câu"}`;
         } else {
             prompt = `Tạo 1 bài tập trắc nghiệm điền ngữ pháp TOCFL B2 Phồn thể Đài Loan chủ đề "${catName}". JSON: {"sentence":"Câu Phồn thể có ___","sentencePinyin":"Pinyin có ___","translation":"dịch tiếng Việt","options":["w1","w2","w3","w4"],"optionDetails":[{"word":"w1","pinyin":"...","meaning":"nghĩa ngắn"},{"word":"w2","pinyin":"...","meaning":"..."},{"word":"w3","pinyin":"...","meaning":"..."},{"word":"w4","pinyin":"...","meaning":"..."}],"answer":0,"explanation":"giải thích ngắn gọn vì sao chọn đáp án đúng"}`;
         }
@@ -6949,17 +7487,19 @@ async function generateAIReading() {
 // ============================================================================
 // 12. MODULE 7: ACTIVE LISTENING
 // ============================================================================
-let lsIndex = 0, lsAnswered = false, lsPicked = null, lsStats = { right: 0, total: 0 };
+let lsIndex = 0, lsAnswered = false, lsPicked = null, lsBlindMode = true, lsQuestionRevealed = false, lsStats = { right: 0, total: 0 };
 function renderListening(container) {
     const item = appState.listenings[lsIndex % appState.listenings.length], voices = getChineseVoices();
     const showPy = appState.settings.lsShowPinyin !== false;
+    const hideQNow = lsBlindMode && !lsQuestionRevealed && !lsAnswered;
     container.innerHTML = `
         <div class="stack" style="max-width:680px;margin:0 auto;">
             <div class="row-between">
-                <div><h2 class="h2">Luyện Nghe Chủ Động</h2><p class="sub">Audio-First ẩn chữ, đổi giọng Đài Loan tự động & hiện Pinyin đáp án sau khi nộp.</p></div>
+                <div><h2 class="h2">🎧 Luyện Nghe Chủ Động B2</h2><p class="sub">Hội thoại B2 dài có bẫy suy luận, chế độ ẩn câu hỏi chuẩn phòng thi & Pinyin đối chiếu.</p></div>
                 <div class="row">
-                    <button onclick="appState.settings.lsShowPinyin=!(appState.settings.lsShowPinyin!==false); saveState(); renderCurrentView();" class="pill ${showPy ? 'active' : ''}">🔤 Pinyin đáp án: ${showPy ? 'BẬT' : 'TẮT'}</button>
-                    <button id="ai-ls-btn" onclick="generateAIListening()" class="btn btn-sm btn-primary">✨ AI tạo bài nghe</button>
+                    <button onclick="lsBlindMode=!lsBlindMode; if(!lsBlindMode) lsQuestionRevealed=true; renderCurrentView();" class="pill ${lsBlindMode ? 'active' : ''}">🙈 Ẩn câu hỏi lúc nghe: ${lsBlindMode ? 'BẬT' : 'TẮT'}</button>
+                    <button onclick="appState.settings.lsShowPinyin=!(appState.settings.lsShowPinyin!==false); saveState(); renderCurrentView();" class="pill ${showPy ? 'active' : ''}">🔤 Pinyin: ${showPy ? 'BẬT' : 'TẮT'}</button>
+                    <button id="ai-ls-btn" onclick="generateAIListening()" class="btn btn-sm btn-primary">✨ AI tạo bài khó</button>
                 </div>
             </div>
             <div class="card stack-sm">
@@ -6974,25 +7514,45 @@ function renderListening(container) {
                 </div>
                 ${appState.settings.voiceMode === 'manual' ? `<select onchange="appState.settings.selectedVoiceURI=this.value; saveState();">${voices.length ? voices.map(v => `<option value="${escapeHtml(v.voiceURI)}" ${appState.settings.selectedVoiceURI === v.voiceURI ? 'selected' : ''}>${escapeHtml(v.name)} (${v.lang})</option>`).join('') : '<option>Không có giọng tiếng Trung</option>'}</select>` : ''}
             </div>
-            <div class="scroll-x">${appState.listenings.map((l, i) => `<button onclick="lsIndex=${i}; lsAnswered=false; lsPicked=null; renderCurrentView();" class="pill ${i === lsIndex ? 'active' : ''}">Bài ${i + 1}</button>`).join('')}</div>
+            <div class="scroll-x">${appState.listenings.map((l, i) => `<button onclick="lsIndex=${i}; lsAnswered=false; lsPicked=null; lsQuestionRevealed=false; renderCurrentView();" class="pill ${i === lsIndex ? 'active' : ''}">${l.level ? '🔥 ' : ''}Bài ${i + 1}</button>`).join('')}</div>
             <div class="card stack">
                 <div class="row-between">
-                    <div><span class="xxs" style="color:var(--primary);font-weight:800;">${item.type === 'dialogue' ? 'HỘI THOẠI A-B' : 'ĐỘC THOẠI'}</span><h3 class="h3 zh">${escapeHtml(item.title)}</h3></div>
-                    <button onclick="speakDialogueLines(appState.listenings[lsIndex%appState.listenings.length].lines, appState.settings.playbackRate)" class="btn btn-primary">🔊 Phát Audio</button>
+                    <div>
+                        <div class="row" style="gap:6px;">
+                            <span class="xxs" style="color:var(--primary);font-weight:800;">${item.type === 'dialogue' ? 'HỘI THOẠI A-B' : 'ĐỘC THOẠI'}</span>
+                            ${item.level ? `<span class="badge b-confused">${escapeHtml(item.level)}</span>` : ''}
+                        </div>
+                        <h3 class="h3 zh">${escapeHtml(item.title)}</h3>
+                    </div>
+                    <div class="row" style="gap:6px;">
+                        <button onclick="speakDialogueLines(appState.listenings[lsIndex%appState.listenings.length].lines, appState.settings.playbackRate)" class="btn-3d btn-3d-primary" style="padding:8px 14px;">🔊 Phát Audio</button>
+                        <button onclick="window.speechSynthesis?.cancel();" class="btn btn-sm btn-soft">⏹</button>
+                    </div>
                 </div>
-                <div class="stack-sm">
-                    <div class="zh" style="font-weight:700;font-size:16px;">❓ ${escapeHtml(item.question)}</div>
-                    ${lsAnswered && showPy && item.questionPinyin ? `<div class="xxs" style="color:var(--primary);font-weight:600;">${escapeHtml(item.questionPinyin)}</div>` : ''}
-                    ${item.options.map((opt, idx) => {
-                        let cls = '';
-                        if (lsAnswered) { if (idx === item.answer) cls = 'correct'; else if (idx === lsPicked) cls = 'wrong'; }
-                        const optPy = (lsAnswered && showPy && item.optionPinyins && item.optionPinyins[idx]) ? `<span class="opt-py-sub">${escapeHtml(item.optionPinyins[idx])}</span>` : '';
-                        return `<button ${lsAnswered ? 'disabled' : ''} onclick="answerListening(${idx})" class="opt-btn zh ${cls}">${String.fromCharCode(65 + idx)}. ${escapeHtml(opt)}${optPy}</button>`;
-                    }).join('')}
-                </div>
+
+                ${hideQNow ? `
+                    <div class="box-amber stack-sm" style="text-align:center;padding:20px;">
+                        <div style="font-weight:800;color:#78350f;">🎧 Chế độ phòng thi TOCFL B2</div>
+                        <div class="xs">Bấm <strong>🔊 Phát Audio</strong> để nghe trọn đoạn hội thoại bằng tai trước (không đọc trước câu hỏi). Nghe xong bấm nút dưới để mở câu hỏi & chọn đáp án.</div>
+                        <div><button onclick="lsQuestionRevealed=true; renderCurrentView();" class="btn-3d btn-3d-amber" style="padding:9px 18px;">👁 Mở câu hỏi & 4 đáp án</button></div>
+                    </div>
+                ` : `
+                    <div class="stack-sm">
+                        <div class="zh" style="font-weight:700;font-size:16px;">❓ ${escapeHtml(item.question)}</div>
+                        ${lsAnswered && showPy && item.questionPinyin ? `<div class="xxs" style="color:var(--primary);font-weight:600;">${escapeHtml(item.questionPinyin)}</div>` : ''}
+                        ${item.options.map((opt, idx) => {
+                            let cls = '';
+                            if (lsAnswered) { if (idx === item.answer) cls = 'correct'; else if (idx === lsPicked) cls = 'wrong'; }
+                            const optPy = (lsAnswered && showPy && item.optionPinyins && item.optionPinyins[idx]) ? `<span class="opt-py-sub">${escapeHtml(item.optionPinyins[idx])}</span>` : '';
+                            return `<button ${lsAnswered ? 'disabled' : ''} onclick="answerListening(${idx})" class="opt-btn zh ${cls}">${String.fromCharCode(65 + idx)}. ${escapeHtml(opt)}${optPy}</button>`;
+                        }).join('')}
+                    </div>
+                `}
+
                 ${lsAnswered ? `
                     <div class="box-soft stack-sm">
-                        <div class="row-between"><strong class="xs" style="color:var(--primary);">📜 Transcript đối chiếu</strong><button onclick="lsIndex=(lsIndex+1)%appState.listenings.length; lsAnswered=false; lsPicked=null; renderCurrentView();" class="btn btn-sm btn-primary">Bài tiếp →</button></div>
+                        <div class="row-between"><strong class="xs" style="color:var(--primary);">📜 Transcript đối chiếu</strong><button onclick="lsIndex=(lsIndex+1)%appState.listenings.length; lsAnswered=false; lsPicked=null; lsQuestionRevealed=false; renderCurrentView();" class="btn-3d btn-3d-primary" style="padding:7px 14px;font-size:12px;">Bài tiếp →</button></div>
+                        ${item.explanation ? `<div class="box-amber xs"><strong>💡 Phân tích bẫy đề:</strong> ${escapeHtml(item.explanation)}</div>` : ''}
                         ${item.lines.map(l => `<div style="background:#fff;padding:10px;border-radius:10px;border:1px solid var(--border);"><div class="zh" style="font-weight:600;"><strong style="color:var(--primary);">${l.speaker}:</strong> ${escapeHtml(l.zh)}</div>${showPy && l.pinyin ? `<div class="xxs" style="color:var(--primary);font-weight:600;margin-top:2px;">${escapeHtml(l.pinyin)}</div>` : ''}<div class="xxs" style="color:var(--muted);font-style:italic;margin-top:2px;">${escapeHtml(l.vi)}</div></div>`).join('')}
                     </div>
                 ` : '<p class="xs" style="text-align:center;color:var(--muted);">Transcript & Pinyin đáp án tự mở sau khi chọn đáp án.</p>'}
@@ -7004,7 +7564,7 @@ function answerListening(idx) {
     if (lsAnswered) return;
     lsAnswered = true; lsPicked = idx;
     const item = appState.listenings[lsIndex % appState.listenings.length];
-    lsStats.total++; if (idx === item.answer) lsStats.right++;
+    lsStats.total++; if (idx === item.answer) { lsStats.right++; playTapFeedback('good', true); } else { playTapFeedback('warn', true); }
     appState.history.listening.push({ date: getTodayISO(), acc: Math.round((lsStats.right / lsStats.total) * 100) });
     saveState(); renderCurrentView();
 }
@@ -7012,7 +7572,7 @@ async function generateAIListening() {
     const btn = document.getElementById('ai-ls-btn'); if (btn) { btn.disabled = true; btn.textContent = '⏳ Đang tạo...'; }
     try {
         const weak = appState.vocab.filter(v => v.mastery === 'unlearned' || v.mastery === 'confused').slice(0, 4).map(v => v.word);
-        const data = await callGeminiJSON(`Tạo 1 bài nghe hội thoại A-B TOCFL B2 Phồn thể dùng: ${weak.join(', ')}. JSON: {"title":"...","type":"dialogue","lines":[{"speaker":"A","zh":"...","pinyin":"...","vi":"..."}],"question":"...","questionPinyin":"...","options":["A","B","C","D"],"optionPinyins":["pA","pB","pC","pD"],"answer":0}`, 'Chuyên gia nghe TOCFL B2.');
+        const data = await callGeminiJSON(`Tạo 1 bài nghe hội thoại A-B KHÓ chuẩn TOCFL B2 Đài Loan (4 lượt thoại dài, có định ngữ dài trước 的 và bẫy phủ định/đổi ý như 並非…而是… hoặc 與其…不如…) dùng các từ: ${weak.join(', ')}. JSON: {"level":"🔥 B2 (AI)","title":"...","type":"dialogue","lines":[{"speaker":"A","zh":"...","pinyin":"...","vi":"..."}],"question":"...","questionPinyin":"...","options":["A","B","C","D"],"optionPinyins":["pA","pB","pC","pD"],"answer":0,"explanation":"giải thích ngắn bẫy đề"}`, 'Chuyên gia nghe TOCFL B2.');
         if (data?.lines?.length) { appState.listenings.unshift({ id: 'l_ai_' + Date.now(), ...data }); lsIndex = 0; lsAnswered = false; lsPicked = null; saveState(); showToast('Đã tạo bài nghe mới!', 'success'); renderCurrentView(); }
     } catch (e) { showToast('Lỗi AI: ' + e.message, 'error'); if (btn) { btn.disabled = false; btn.textContent = '✨ AI tạo bài nghe'; } }
 }
@@ -7481,12 +8041,21 @@ function renderSettings(container) {
         <div class="stack">
             <div><h2 class="h2">Kho Chờ Học & Cài Đặt</h2><p class="sub">Nạp file từ vựng TOCFL B2, cấu hình Gemini API Key & chế độ học toàn màn hình.</p></div>
 
-            <div class="card row-between" style="padding:14px 16px;">
-                <div>
-                    <div class="h3" style="font-size:15px;">⛶ Tự động Full màn hình khi học</div>
-                    <div class="xxs" style="color:var(--muted);">Ẩn hẳn thanh tiêu đề & menu đáy khi vào các tab học. Chạm nút <strong>☰ Menu</strong> góc dưới phải để chuyển mục.</div>
+            <div class="grid-resp-2">
+                <div class="card row-between" style="padding:14px 16px;">
+                    <div style="flex:1;min-width:0;">
+                        <div class="h3" style="font-size:14.5px;">⛶ Tự động Full màn hình</div>
+                        <div class="xxs" style="color:var(--muted);">Ẩn thanh tiêu đề & menu đáy khi vào học. Chạm <strong>☰ Menu</strong> để chuyển mục.</div>
+                    </div>
+                    <button onclick="toggleAutoFocusSetting()" class="pill ${appState.settings.autoFocusOnStudy !== false ? 'active' : ''}">${appState.settings.autoFocusOnStudy !== false ? 'BẬT' : 'TẮT'}</button>
                 </div>
-                <button onclick="toggleAutoFocusSetting()" class="pill ${appState.settings.autoFocusOnStudy !== false ? 'active' : ''}">${appState.settings.autoFocusOnStudy !== false ? 'ĐANG BẬT' : 'ĐANG TẮT'}</button>
+                <div class="card row-between" style="padding:14px 16px;">
+                    <div style="flex:1;min-width:0;">
+                        <div class="h3" style="font-size:14.5px;">🔔 Âm thanh nút bấm toàn app</div>
+                        <div class="xxs" style="color:var(--muted);">Phát tiếng bấm nhẹ & âm phản hồi đúng/sai trên mọi nút bấm.</div>
+                    </div>
+                    <button onclick="appState.settings.fcTapSound=!(appState.settings.fcTapSound!==false); saveState(); if(appState.settings.fcTapSound) playTapFeedback('good',true); renderCurrentView();" class="pill ${appState.settings.fcTapSound !== false ? 'active' : ''}">${appState.settings.fcTapSound !== false ? 'BẬT' : 'TẮT'}</button>
+                </div>
             </div>
 
             ${!isStandalone ? `
