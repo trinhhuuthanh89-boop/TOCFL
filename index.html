@@ -420,6 +420,35 @@
         .opt-py-sub { display: block; font-size: 11px; font-weight: 600; opacity: 0.88; margin-top: 2px; font-family: var(--font-sans); }
         .opt-btn.correct .opt-py-sub, .opt-btn.wrong .opt-py-sub, .opt-btn.selected .opt-py-sub { color: #fef3c7; opacity: 0.95; }
 
+
+        /* Grammar Module Styles */
+        .gr-formula {
+            display: inline-block; padding: 4px 10px; border-radius: 8px;
+            background: var(--primary-soft); color: var(--primary);
+            border: 1px solid var(--primary-border);
+            font-weight: 800; font-size: 13px;
+        }
+        .gr-compare { display: grid; grid-template-columns: 1fr; gap: 8px; }
+        @media (min-width: 600px) { .gr-compare { grid-template-columns: 1fr 1.35fr; } }
+        .gr-anatomy-wrap {
+            display: flex; flex-wrap: wrap; gap: 6px; align-items: stretch;
+            background: #fafaf9; border: 1.5px solid var(--border);
+            border-radius: 12px; padding: 10px;
+        }
+        .gr-chunk {
+            display: inline-flex; flex-direction: column; gap: 2px;
+            padding: 5px 8px; border-radius: 9px; border: 1.5px solid transparent;
+        }
+        .gr-chunk-txt { font-size: 16px; font-weight: 700; line-height: 1.35; }
+        .gr-chunk-role { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.2px; opacity: 0.9; }
+        .gr-c-mod { background: #fffbeb; border-color: #fcd34d; color: #92400e; }
+        .gr-c-de { background: #14532d; border-color: #0f3f22; color: #fef3c7; }
+        .gr-c-core { background: #dcfce7; border-color: #22c55e; color: #14532d; }
+        .gr-c-verb { background: #e0f2fe; border-color: #38bdf8; color: #075985; }
+        .gr-c-frame { background: #f3e8ff; border-color: #c084fc; color: #6b21a8; }
+        .gr-legend { display: flex; flex-wrap: wrap; gap: 6px; font-size: 10.5px; font-weight: 700; }
+        .gr-leg-dot { display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px; border-radius: 999px; }
+
     </style>
 </head>
 <body>
@@ -508,6 +537,7 @@ const TABS = [
     { id: 'flashcard', label: 'Flashcard', icon: '🗂️' },
     { id: 'minigame', label: 'Mini-Game', icon: '🎮' },
     { id: 'context', label: 'Ngữ cảnh', icon: '🧩' },
+    { id: 'grammar', label: 'Ngữ pháp', icon: '📐' },
     { id: 'lookalike', label: 'Cặp từ', icon: '🔍' },
     { id: 'reading', label: 'Đọc 2 vòng', icon: '📖' },
     { id: 'listening', label: 'Luyện nghe', icon: '🎧' },
@@ -1702,6 +1732,1864 @@ const STARTER_LOOKALIKES = [
         "translation": "Anh ấy vốn muốn tiết kiệm thời gian nên đi đường tắt, ai ngờ không thuộc đường, trái lại tốn nhiều thời gian hơn.",
         "diff": "Chọn 反而 vì kết quả thực tế (tốn thêm thời gian) hoàn toàn ngược với mong muốn ban đầu (tiết kiệm thời gian); 否則/不然 nghĩa là 'nếu không thì'.",
         "errors": 0
+    }
+];
+
+const STARTER_GRAMMAR_POINTS = [
+    {
+        "id": "gr_de1",
+        "cat": "de",
+        "level": "B1→B2",
+        "title": "Định ngữ dài trước 的 (Cắt ngược từ 的)",
+        "formula": "[Mệnh đề bổ nghĩa dài] + 的 + Danh từ chính (N)",
+        "tip": "Tiếng Việt nói 'Danh từ + mà...' (cái áo mà mẹ mua hôm qua), còn tiếng Trung ĐẢO NGƯỢC toàn bộ mệnh đề mô tả ra trước chữ 的 rồi mới nói danh từ chính. Khi đi thi nghe/đọc gặp cụm dài: đừng cố dịch từng chữ trước 的, hãy CHỜ chữ 的 để chộp ngay Danh từ chính phía sau trước!",
+        "simple": {
+            "zh": "我的東西 / 媽媽買的衣服",
+            "py": "Wǒ de dōngxi / Māma mǎi de yīfu",
+            "vi": "Đồ của tôi / Quần áo mẹ mua (ngắn, chỉ 1-2 từ trước 的)"
+        },
+        "exam": {
+            "zh": "每天花三個小時通勤去市中心上班的年輕上班族，常常感到身心俱疲。",
+            "py": "Měitiān huā sān gè xiǎoshí tōngqín qù shìzhōngxīn shàngbān de niánqīng shàngbānzú, chángcháng gǎndào shēnxīn jùpí.",
+            "vi": "Những nhân viên văn phòng trẻ [mà mỗi ngày tốn 3 tiếng đi làm ở trung tâm] thường cảm thấy kiệt sức cả thể chất lẫn tinh thần."
+        },
+        "anatomy": [
+            {
+                "text": "每天花三個小時通勤去市中心上班",
+                "role": "Bổ nghĩa dài (tạm gác lại)",
+                "cls": "mod"
+            },
+            {
+                "text": "的",
+                "role": "Trụ cột",
+                "cls": "de"
+            },
+            {
+                "text": "年輕上班族",
+                "role": "Danh từ chính (CHỘP NGAY)",
+                "cls": "core"
+            },
+            {
+                "text": "常常感到身心俱疲",
+                "role": "Vị ngữ chính",
+                "cls": "verb"
+            }
+        ]
+    },
+    {
+        "id": "gr_de2",
+        "cat": "de",
+        "level": "B2",
+        "title": "Định ngữ lồng nhau & Khung 所 + V + 的 + N",
+        "formula": "(Chủ thể) + 所 + Động từ + 的 + Danh từ chính",
+        "tip": "Trong đề thi TOCFL B2, chữ 所 đứng trước động từ để báo hiệu: 'nguyên khúc phía sau là định ngữ mô tả cho danh từ sau 的'. Khi nghe thấy chữ 所 (hoặc nhiều chữ 的 liên tiếp), não bật radar chờ danh từ sau chữ 的 cuối cùng!",
+        "simple": {
+            "zh": "他拍的照片",
+            "py": "Tā pāi de zhàopiàn",
+            "vi": "Bức ảnh anh ấy chụp"
+        },
+        "exam": {
+            "zh": "這些上傳的照片所透露出的個人資訊，可能會對孩子造成意想不到的影響。",
+            "py": "Zhèxiē shàngchuán de zhàopiàn suǒ tòulù chū de gèrén zīxùn, kěnéng huì duì háizi zàochéng yìxiǎngbùdào de yǐngxiǎng.",
+            "vi": "Thông tin cá nhân [được tiết lộ từ những bức ảnh đăng tải này] có thể gây ảnh hưởng không ngờ tới trẻ nhỏ."
+        },
+        "anatomy": [
+            {
+                "text": "這些上傳的照片",
+                "role": "Nguồn gây ra",
+                "cls": "mod"
+            },
+            {
+                "text": "所透露出",
+                "role": "所 + Động từ",
+                "cls": "frame"
+            },
+            {
+                "text": "的",
+                "role": "Trụ cột",
+                "cls": "de"
+            },
+            {
+                "text": "個人資訊",
+                "role": "Danh từ chính (CHỘP NGAY)",
+                "cls": "core"
+            },
+            {
+                "text": "可能會造成影響",
+                "role": "Động từ + Tân ngữ chính",
+                "cls": "verb"
+            }
+        ]
+    },
+    {
+        "id": "gr_de3",
+        "cat": "de",
+        "level": "B1→B2",
+        "title": "Phân biệt 3 chữ De: 的 / 地 / 得",
+        "formula": "Định ngữ + 的 + N  |  Trạng ngữ + 地 + V  |  V/Adj + 得 + Bổ ngữ",
+        "tip": "Nhìn ngay từ ĐỨNG SAU nó: sau 的 là Danh từ (trắng - bạch); sau 地 là Động từ hành động (đất - thổ, chỉ cách thức hành động); sau 得 là Mức độ/Kết quả/Khả năng (đắc - đạt được mức nào).",
+        "simple": {
+            "zh": "開心的臉 / 開心地笑 / 笑得很開心",
+            "py": "Kāixīn de liǎn / Kāixīn de xiào / Xiào de hěn kāixīn",
+            "vi": "Khuôn mặt vui vẻ / Cười một cách vui vẻ / Cười rất vui"
+        },
+        "exam": {
+            "zh": "她耐心地向焦慮的客戶說明細節，讓對方安心得說不出話來。",
+            "py": "Tā nàixīn de xiàng jiāolǜ de kèhù shuōmíng xìjié, ràng duìfāng ānxīn de shuōbuchū huà lái.",
+            "vi": "Cô ấy kiên nhẫn (地+V) giải thích chi tiết cho vị khách lo lắng (的+N), khiến đối phương yên tâm đến mức không nói nên lời (得+mức độ)."
+        },
+        "anatomy": [
+            {
+                "text": "耐心地",
+                "role": "Cách thức + 地",
+                "cls": "frame"
+            },
+            {
+                "text": "向焦慮的客戶",
+                "role": "Tính từ + 的 + N",
+                "cls": "mod"
+            },
+            {
+                "text": "說明細節",
+                "role": "Động từ chính",
+                "cls": "verb"
+            },
+            {
+                "text": "安心得說不出話來",
+                "role": "Adj + 得 + Mức độ",
+                "cls": "core"
+            }
+        ]
+    },
+    {
+        "id": "gr_de4",
+        "cat": "de",
+        "level": "B1→B2",
+        "title": "Cấu trúc nhấn mạnh 是…的",
+        "formula": "S + 是 + [Thời gian / Địa điểm / Cách thức / Người] + V + 的",
+        "tip": "Dùng cho việc ĐÃ XẢY RA rồi, nhằm nhấn mạnh CHI TIẾT nằm ngay sau chữ 是 (khi nào, ở đâu, bằng cách nào, ai làm). Đề nghe B2 rất hay hỏi đúng chi tiết nằm giữa 是 và 的!",
+        "simple": {
+            "zh": "我是搭高鐵來的。",
+            "py": "Wǒ shì dā gāotiě lái de.",
+            "vi": "Tôi đi tàu cao tốc tới đấy (nhấn mạnh phương tiện)."
+        },
+        "exam": {
+            "zh": "法定年齡是從出生那天的年月日開始算的，這跟虛歲的算法完全不同。",
+            "py": "Fǎdìng niánlíng shì cóng chūshēng nàtiān de nián yuè rì kāishǐ suàn de, zhè gēn xūsuì de suànfǎ wánquán bùtóng.",
+            "vi": "Tuổi pháp định được tính [từ đúng ngày tháng năm sinh], điều này hoàn toàn khác cách tính tuổi mụ."
+        },
+        "anatomy": [
+            {
+                "text": "法定年齡",
+                "role": "Chủ ngữ",
+                "cls": "core"
+            },
+            {
+                "text": "是",
+                "role": "Mở nhấn mạnh",
+                "cls": "frame"
+            },
+            {
+                "text": "從出生那天的年月日",
+                "role": "Điểm nhấn (Cách tính)",
+                "cls": "mod"
+            },
+            {
+                "text": "開始算",
+                "role": "Động từ",
+                "cls": "verb"
+            },
+            {
+                "text": "的",
+                "role": "Chốt khung",
+                "cls": "de"
+            }
+        ]
+    },
+    {
+        "id": "gr_vb1",
+        "cat": "verb",
+        "level": "B1→B2",
+        "title": "Câu chữ 把 (và văn viết 將) nâng cao",
+        "formula": "S + 把 / 將 + [Đối tượng A] + Động từ + 成 / 到 / 在 / Bổ ngữ",
+        "tip": "把 (nói) và 將 (văn viết B2) lôi đối tượng bị tác động lên TRƯỚC động từ để nhấn mạnh 'làm cho A biến thành / chuyển sang / đặt vào trạng thái nào'. Sau động từ BẮT BUỘC phải có thành phần kết quả đi kèm.",
+        "simple": {
+            "zh": "請把門關上。",
+            "py": "Qǐng bǎ mén guān shàng.",
+            "vi": "Hãy đóng cửa lại."
+        },
+        "exam": {
+            "zh": "學校嘗試將雙重文化特色從困擾轉換成為多元化的生活態度。",
+            "py": "Xuéxiào chángshì jiāng shuāngchóng wénhuà tèsè cóng kùnrǎo zhuǎnhuàn chéngwéi duōyuánhuà de shēnghuó tàidù.",
+            "vi": "Nhà trường thử chuyển hóa [nét đặc sắc song văn hóa] từ rắc rối thành thái độ sống đa nguyên."
+        },
+        "anatomy": [
+            {
+                "text": "學校嘗試",
+                "role": "Chủ ngữ",
+                "cls": "core"
+            },
+            {
+                "text": "將",
+                "role": "把 văn viết",
+                "cls": "frame"
+            },
+            {
+                "text": "雙重文化特色",
+                "role": "Đối tượng bị xử lý",
+                "cls": "mod"
+            },
+            {
+                "text": "從困擾轉換成為",
+                "role": "V + Kết quả (thành)",
+                "cls": "verb"
+            },
+            {
+                "text": "多元化的生活態度",
+                "role": "Trạng thái mới",
+                "cls": "core"
+            }
+        ]
+    },
+    {
+        "id": "gr_vb2",
+        "cat": "verb",
+        "level": "B2",
+        "title": "Câu bị động trang trọng: 被 / 遭 / 受 / 由…所…",
+        "formula": "S + 被 / 遭 / 受到 + (Tác nhân) + Động từ",
+        "tip": "Lên B2 rất ít chỉ dùng mỗi 被: việc XẤU dùng 遭 (bị hại, bị lợi dụng); việc trung tính/tốt dùng 受 / 受到 (nhận được sự ủng hộ/ảnh hưởng); chỉ định người phụ trách dùng 由 (do ai đảm nhận).",
+        "simple": {
+            "zh": "我的手機被偷了。",
+            "py": "Wǒ de shǒujī bèi tōu le.",
+            "vi": "Điện thoại tôi bị trộm rồi."
+        },
+        "exam": {
+            "zh": "網路上隨意公開的照片，極有可能遭有心人士惡意利用。",
+            "py": "Wǎnglù shàng suíyì gōngkāi de zhàopiàn, jí yǒu kěnéng zāo yǒuxīn rénshì èyì lìyòng.",
+            "vi": "Những bức ảnh công khai tùy tiện trên mạng rất có khả năng bị kẻ có ý đồ xấu lợi dụng."
+        },
+        "anatomy": [
+            {
+                "text": "網路上隨意公開的照片",
+                "role": "Đối tượng bị tác động",
+                "cls": "core"
+            },
+            {
+                "text": "極有可能",
+                "role": "Phó từ khả năng",
+                "cls": "mod"
+            },
+            {
+                "text": "遭",
+                "role": "Bị (việc xấu)",
+                "cls": "frame"
+            },
+            {
+                "text": "有心人士",
+                "role": "Kẻ gây ra",
+                "cls": "mod"
+            },
+            {
+                "text": "惡意利用",
+                "role": "Hành động",
+                "cls": "verb"
+            }
+        ]
+    },
+    {
+        "id": "gr_vb3",
+        "cat": "verb",
+        "level": "B1→B2",
+        "title": "Bổ ngữ khả năng: V得/不 + 起/動/了/出來/下去",
+        "formula": "Động từ + 得 (có thể) / 不 (không thể) + Kết quả/Xu hướng",
+        "tip": "Người Việt hay dịch 'không thể V' thành 不能 V, nhưng đề B2 cực hay dùng bổ ngữ khả năng kẹp 得/不 ở giữa: 負擔不起 (không gánh nổi tiền), 分辨不出來 (không phân biệt nổi), 看不下去 (không nỡ nhìn tiếp).",
+        "simple": {
+            "zh": "太貴了，我買不起。",
+            "py": "Tài guì le, wǒ mǎibuqǐ.",
+            "vi": "Đắt quá, tôi mua không nổi."
+        },
+        "exam": {
+            "zh": "這幅畫模仿得維妙維肖，連經驗豐富的專家也分辨不出來真偽。",
+            "py": "Zhè fú huà mófǎng de wéimiàowéixiào, lián jīngyàn fēngfù de zhuānjiā yě fēnbiàn buchūlái zhēnwěi.",
+            "vi": "Bức tranh này nhái giống như đúc, ngay cả chuyên gia dày dạn kinh nghiệm cũng không phân biệt ra nổi thật giả."
+        },
+        "anatomy": [
+            {
+                "text": "連經驗豐富的專家也",
+                "role": "Ngay cả chuyên gia",
+                "cls": "mod"
+            },
+            {
+                "text": "分辨",
+                "role": "Động từ",
+                "cls": "verb"
+            },
+            {
+                "text": "不出來",
+                "role": "Không nổi / không ra",
+                "cls": "frame"
+            },
+            {
+                "text": "真偽",
+                "role": "Tân ngữ (thật giả)",
+                "cls": "core"
+            }
+        ]
+    },
+    {
+        "id": "gr_vb4",
+        "cat": "verb",
+        "level": "B2",
+        "title": "Bổ ngữ xu hướng nghĩa bóng: 起來 / 出來 / 下去 / 下來",
+        "formula": "V + 起來 (bắt đầu/có vẻ) | 出來 (lộ ra) | 下去 (tiếp tục) | 下來 (lưu lại/từ từ)",
+        "tip": "Ở B2 các từ này KHÔNG chỉ hướng lên xuống nữa: 起來 = bắt đầu hoặc đánh giá (聽起來 nghe có vẻ); 出來 = phát hiện/tạo ra (想出來 nghĩ ra); 下去 = kéo dài tiếp (堅持下去); 下來 = đúc kết/giữ lại (傳承下來, 長期下來).",
+        "simple": {
+            "zh": "這個計畫聽起來很不錯。",
+            "py": "Zhège jìhuà tīng qǐlái hěn bùcuò.",
+            "vi": "Kế hoạch này nghe có vẻ rất ổn."
+        },
+        "exam": {
+            "zh": "雖然初期投入成本較高，但長期下來反而能幫公司省下可觀的費用。",
+            "py": "Suīrán chūqī tóurù chéngběn jiào gāo, dàn chángqī xiàlái fǎn'ér néng bāng gōngsī shěng xià kěguān de fèiyòng.",
+            "vi": "Tuy chi phí đầu tư ban đầu hơi cao, nhưng về lâu dài (長期下來) trái lại giúp công ty tiết kiệm được (省下) khoản phí đáng kể."
+        },
+        "anatomy": [
+            {
+                "text": "雖然初期投入成本較高",
+                "role": "Vế nhượng bộ",
+                "cls": "mod"
+            },
+            {
+                "text": "長期下來",
+                "role": "Trải qua thời gian dài",
+                "cls": "frame"
+            },
+            {
+                "text": "反而能幫公司",
+                "role": "Trái lại giúp cty",
+                "cls": "verb"
+            },
+            {
+                "text": "省下",
+                "role": "Tiết kiệm giữ lại được",
+                "cls": "frame"
+            },
+            {
+                "text": "可觀的費用",
+                "role": "Chi phí đáng kể",
+                "cls": "core"
+            }
+        ]
+    },
+    {
+        "id": "gr_cl1",
+        "cat": "clause",
+        "level": "B1→B2",
+        "title": "Nhượng bộ & Đối lập: 儘管 / 不管 / 即使 / 卻",
+        "formula": "儘管 + Sự thật, 依然/卻…  |  不管 + Từ hỏi, 都…  |  即使 + Giả thiết, 也…",
+        "tip": "Bộ 3 cực hay ra đề B2: 儘管 = sự thật đã xảy ra; 不管 = bất kể tình huống nào (đi với 怎麼/多/什麼 + 都); 即使 = giả thiết chưa xảy ra (đi với 也). Nhớ 卻 luôn đứng SAU chủ ngữ!",
+        "simple": {
+            "zh": "雖然下雨，他卻還是去跑步。",
+            "py": "Suīrán xiàyǔ, tā què háishì qù pǎobù.",
+            "vi": "Tuy trời mưa, anh ấy vẫn đi chạy bộ."
+        },
+        "exam": {
+            "zh": "不管工作再怎麼繁忙，他每週依然抽出時間陪伴家人，從未忽略他們的感受。",
+            "py": "Bùguǎn gōngzuò zài zěnme fánmáng, tā měizhōu yīrán chōuchū shíjiān péibàn jiārén, cóngwèi hūlüè tāmen de gǎnshòu.",
+            "vi": "Bất kể công việc bận rộn đến đâu, mỗi tuần anh ấy vẫn dành thời gian bên gia đình, chưa từng lơ là cảm xúc của họ."
+        },
+        "anatomy": [
+            {
+                "text": "不管",
+                "role": "Bất kể",
+                "cls": "frame"
+            },
+            {
+                "text": "工作再怎麼繁忙",
+                "role": "Mọi mức độ (có 怎麼)",
+                "cls": "mod"
+            },
+            {
+                "text": "他每週依然",
+                "role": "Chủ ngữ + Vẫn",
+                "cls": "frame"
+            },
+            {
+                "text": "抽出時間陪伴家人",
+                "role": "Hành động chính",
+                "cls": "verb"
+            }
+        ]
+    },
+    {
+        "id": "gr_cl2",
+        "cat": "clause",
+        "level": "B2",
+        "title": "Điều kiện chặt vs lỏng: 只要…就 / 只有…才 / 除非…否則 / 一旦…就",
+        "formula": "只要(chỉ cần)…就  |  只有(chỉ có)…才  |  除非(trừ phi)…否則/才  |  一旦(một khi)…就",
+        "tip": "Nhìn chữ chốt ở vế sau để chọn vế đầu trong 1 giây: thấy 就 → chọn 只要 hoặc 一旦; thấy 才 → chọn 只有 hoặc 除非; thấy 否則 → 99% chọn 除非!",
+        "simple": {
+            "zh": "只要努力，就會成功。",
+            "py": "Zhǐyào nǔlì, jiù huì chénggōng.",
+            "vi": "Chỉ cần nỗ lực thì sẽ thành công."
+        },
+        "exam": {
+            "zh": "一旦讀者缺乏查證消息來源的習慣，就很容易在不知情的情況下成為謠言的傳播者。",
+            "py": "Yīdàn dúzhě quēfá cházhèng xiāoxī láiyuán de xíguàn, jiù hěn róngyì zài bùzhīqíng de qíngkuàng xià chéngwéi yáoyán de chuánbōzhě.",
+            "vi": "Một khi người đọc thiếu thói quen kiểm chứng nguồn tin, thì rất dễ vô tình trở thành người phát tán tin đồn."
+        },
+        "anatomy": [
+            {
+                "text": "一旦",
+                "role": "Một khi xảy ra",
+                "cls": "frame"
+            },
+            {
+                "text": "讀者缺乏查證消息來源的習慣",
+                "role": "Điều kiện kích hoạt",
+                "cls": "mod"
+            },
+            {
+                "text": "就很容易",
+                "role": "Thì rất dễ",
+                "cls": "frame"
+            },
+            {
+                "text": "成為謠言的傳播者",
+                "role": "Hậu quả tất yếu",
+                "cls": "core"
+            }
+        ]
+    },
+    {
+        "id": "gr_cl3",
+        "cat": "clause",
+        "level": "B2",
+        "title": "Nguyên nhân, Mục đích & Hệ quả: 由於…因此 / 既然…就 / 以免 / 以便",
+        "formula": "由於(do)…因此(do đó)  |  既然(đã)…就  |  以免(tránh điều xấu)  |  以便(tiện điều tốt)",
+        "tip": "Phân biệt nhanh: 由於 đi với nguyên nhân trang trọng (vế sau là 因此, KHÔNG dùng 所以); 以免 theo sau luôn là hậu quả XẤU (trộm cắp, hiểu lầm, quá sức), 以便 theo sau là mục đích TỐT (thông báo, tra cứu).",
+        "simple": {
+            "zh": "提早出門，以免遲到。",
+            "py": "Tízǎo chūmén, yǐmiǎn chídào.",
+            "vi": "Ra khỏi nhà sớm để tránh bị trễ."
+        },
+        "exam": {
+            "zh": "由於遠距辦公使工作與生活的界線變得模糊，因此專家建議制定溝通規範，以免員工長期過勞。",
+            "py": "Yóuyú yuǎnjù bàngōng shǐ gōngzuò yǔ shēnghuó de jièxiàn biànde móhú, yīncǐ zhuānjiā jiànyì zhìdìng gōutōng guīfàn, yǐmiǎn yuángōng chángqī guòláo.",
+            "vi": "Do làm việc từ xa khiến ranh giới công việc–cuộc sống mờ nhạt, vì vậy chuyên gia khuyên đặt quy chuẩn giao tiếp, để tránh nhân viên quá sức kéo dài."
+        },
+        "anatomy": [
+            {
+                "text": "由於…界線變得模糊",
+                "role": "Nguyên nhân",
+                "cls": "mod"
+            },
+            {
+                "text": "因此",
+                "role": "Do đó",
+                "cls": "frame"
+            },
+            {
+                "text": "專家建議制定溝通規範",
+                "role": "Đề xuất chính",
+                "cls": "core"
+            },
+            {
+                "text": "以免",
+                "role": "Để tránh",
+                "cls": "frame"
+            },
+            {
+                "text": "員工長期過勞",
+                "role": "Hậu quả xấu",
+                "cls": "verb"
+            }
+        ]
+    },
+    {
+        "id": "gr_cl4",
+        "cat": "clause",
+        "level": "B2",
+        "title": "Tăng tiến & Lựa chọn: 不僅…甚至 / 與其…不如 / 寧可…也不",
+        "formula": "不僅 A，而且/甚至 B  |  與其 A，不如 B  |  寧可 A，也不 B",
+        "tip": "Ba khung cực thích xuất hiện ở câu hỏi thái độ tác giả trong đề nghe/đọc B2: 與其…不如 khuyên chọn vế B; 寧可…也不 nhấn mạnh quyết tâm chọn vế A (dù thiệt) chứ nhất quyết không chịu vế B!",
+        "simple": {
+            "zh": "與其在家發呆，不如出去散步。",
+            "py": "Yǔqí zài jiā fādāi, bùrú chūqù sànbù.",
+            "vi": "Thay vì ở nhà ngẩn ngơ, chi bằng ra ngoài đi dạo."
+        },
+        "exam": {
+            "zh": "與其熬夜硬背大量孤立的單字，不如維持規律作息，讓大腦在熟睡中自然鞏固記憶。",
+            "py": "Yǔqí áoyè yìngbèi dàliàng gūlì de dānzì, bùrú wéichí guīlǜ zuòxī, ràng dànǎo zài shúshuì zhōng zìrán gǒnggù jìyì.",
+            "vi": "Thay vì thức khuya cố nhồi nhét hàng loạt từ vựng rời rạc, chi bằng duy trì giờ giấc điều độ để não tự củng cố ký ức lúc ngủ sâu."
+        },
+        "anatomy": [
+            {
+                "text": "與其",
+                "role": "Thay vì (bỏ)",
+                "cls": "frame"
+            },
+            {
+                "text": "熬夜硬背大量孤立的單字",
+                "role": "Cách kém hơn",
+                "cls": "mod"
+            },
+            {
+                "text": "不如",
+                "role": "Chi bằng (CHỌN)",
+                "cls": "frame"
+            },
+            {
+                "text": "維持規律作息",
+                "role": "Cách tác giả khuyên",
+                "cls": "core"
+            }
+        ]
+    },
+    {
+        "id": "gr_fm1",
+        "cat": "formal",
+        "level": "B2",
+        "title": "Cụm giới từ mở đầu câu dài B2: 隨著 / 經由 / 針對 / 根據 / 在…下",
+        "formula": "[隨著 / 經由 / 針對 / 根據 + Danh từ dài]，Chủ ngữ chính + Động từ chính",
+        "tip": "Đề nghe/đọc B2 rất hay mở đầu bằng 1 câu nền dài lê thê kiểu '隨著…的發展', '針對…的困擾', '在…的情況下'. Đừng hoảng! Nguyên cụm đó chỉ là BỐI CẢNH — ý chính của câu nằm SAU dấu phẩy!",
+        "simple": {
+            "zh": "根據報告，今年經濟會成長。",
+            "py": "Gēnjù bàogào, jīnnián jīngjì huì chéngzhǎng.",
+            "vi": "Theo báo cáo, kinh tế năm nay sẽ tăng trưởng."
+        },
+        "exam": {
+            "zh": "隨著人工智慧技術的日益成熟，遠距辦公與自動化已逐漸成為全球職場的新趨勢。",
+            "py": "Suízhe réngōng zhìhuì jìshù de rìyì chéngshú, yuǎnjù bàngōng yǔ zìdònghuà yǐ zhújiàn chéngwéi quánqiú zhíchǎng de xīn qūshì.",
+            "vi": "[Cùng với sự hoàn thiện từng ngày của công nghệ AI], làm việc từ xa và tự động hóa đã dần trở thành xu hướng mới của công sở toàn cầu."
+        },
+        "anatomy": [
+            {
+                "text": "隨著",
+                "role": "Cùng với (Mở bối cảnh)",
+                "cls": "frame"
+            },
+            {
+                "text": "人工智慧技術的日益成熟，",
+                "role": "Cụm nền (lướt nhanh)",
+                "cls": "mod"
+            },
+            {
+                "text": "遠距辦公與自動化",
+                "role": "Chủ ngữ chính",
+                "cls": "core"
+            },
+            {
+                "text": "已逐漸成為…新趨勢",
+                "role": "Ý chính của câu",
+                "cls": "verb"
+            }
+        ]
+    },
+    {
+        "id": "gr_fm2",
+        "cat": "formal",
+        "level": "B2",
+        "title": "Cấu trúc văn viết 以…為… & 對…而言",
+        "formula": "以 A 為 B (lấy A làm B)  |  對 + Người/Đối tượng + 而言 (đối với… mà nói)",
+        "tip": "以 A 為 B dùng cực nhiều trong báo chí và đề B2 (以虛歲來算, 以顧客為中心, 以環保為優先). Còn 對…而言 = 'đối với ai đó mà nói', báo hiệu câu sau là quan điểm/góc nhìn của nhân vật đó!",
+        "simple": {
+            "zh": "對我而言，健康最重要。",
+            "py": "Duì wǒ éryán, jiànkāng zuì zhòngyào.",
+            "vi": "Đối với tôi mà nói, sức khỏe quan trọng nhất."
+        },
+        "exam": {
+            "zh": "對有心利用的人而言，光憑照片背景就能拼湊出當事人的生活軌跡。",
+            "py": "Duì yǒuxīn lìyòng de rén éryán, guāng píng zhàopiàn bèijǐng jiù néng pīncòu chū dāngshìrén de shēnghuó guǐjì.",
+            "vi": "Đối với những kẻ có ý đồ xấu mà nói, chỉ dựa vào phông nền ảnh là đã có thể ghép ra lịch trình sống của đương sự."
+        },
+        "anatomy": [
+            {
+                "text": "對…而言",
+                "role": "Đối với… mà nói",
+                "cls": "frame"
+            },
+            {
+                "text": "有心利用的人",
+                "role": "Đối tượng nêu góc nhìn",
+                "cls": "mod"
+            },
+            {
+                "text": "光憑照片背景就能拼湊出",
+                "role": "Động từ chính",
+                "cls": "verb"
+            },
+            {
+                "text": "當事人的生活軌跡",
+                "role": "Kết quả chính",
+                "cls": "core"
+            }
+        ]
+    },
+    {
+        "id": "gr_fm3",
+        "cat": "formal",
+        "level": "B2",
+        "title": "Nhấn mạnh & Phủ định kép: 並非…而是… / 不得不 / 非…不可",
+        "formula": "並非 A，而是 B (không phải A mà là B)  |  不得不 V (buộc phải)  |  非 V 不可 (nhất định phải)",
+        "tip": "Bẫy cực mạnh trong đề nghe B2: nghe thấy 並非 (không phải là) thì ĐỪNG chọn vế A — đáp án thật nằm ngay sau 而是 (mà là B)! Còn 不得不 = hoàn cảnh ép buộc phải làm.",
+        "simple": {
+            "zh": "這並非你的錯，而是系統出問題。",
+            "py": "Zhè bìngfēi nǐ de cuò, érshì xìtǒng chū wèntí.",
+            "vi": "Đây không phải lỗi của bạn, mà là hệ thống trục trặc."
+        },
+        "exam": {
+            "zh": "閱讀時容易忘記單字，並非記憶力天生不好，而是因為太習慣孤立地背誦。",
+            "py": "Yuèdú shí róngyì wàngjì dānzì, bìngfēi jìyìlì tiānshēng bù hǎo, érshì yīnwèi tài xíguàn gūlì de bèisòng.",
+            "vi": "Khi đọc hay quên từ vựng không phải vì trí nhớ bẩm sinh kém, mà là vì quá quen học thuộc rời rạc."
+        },
+        "anatomy": [
+            {
+                "text": "並非",
+                "role": "Không phải (LOẠI)",
+                "cls": "frame"
+            },
+            {
+                "text": "記憶力天生不好",
+                "role": "Bẫy gây nhiễu",
+                "cls": "mod"
+            },
+            {
+                "text": "而是因為",
+                "role": "Mà là vì (ĐÁP ÁN)",
+                "cls": "frame"
+            },
+            {
+                "text": "太習慣孤立地背誦",
+                "role": "Nguyên nhân thật",
+                "cls": "core"
+            }
+        ]
+    },
+    {
+        "id": "gr_fm4",
+        "cat": "formal",
+        "level": "B1→B2",
+        "title": "Phạm vi & Chuyển chủ đề: 關於 / 對於 / 至於 / 除了…以外",
+        "formula": "關於 (về đề tài)  |  對於 (thái độ đối với)  |  至於 (còn về phần…)  |  除了…以外，還/都…",
+        "tip": "Chú ý 除了 A 以外 có 2 nghĩa trái ngược nhau: nếu vế sau có 還/也 = 'ngoài A ra CÒN có thêm B' (cộng thêm); nếu vế sau có 都/只 = 'trừ A ra thì tất cả đều...' (loại trừ A).",
+        "simple": {
+            "zh": "除了英文以外，他還會說日文。",
+            "py": "Chúle Yīngwén yǐwài, tā hái huì shuō Rìwén.",
+            "vi": "Ngoài tiếng Anh ra, anh ấy còn biết nói tiếng Nhật."
+        },
+        "exam": {
+            "zh": "機票與交通都已經安排妥當了，至於住宿地點與行程細節，明天開會時再一併確認。",
+            "py": "Jīpiào yǔ jiāotōng dōu yǐjīng ānpái tuǒdàng le, zhìyú zhùsù dìdiǎn yǔ xíngchéng xìjié, míngtiān kāihuì shí zài yībìng quèrèn.",
+            "vi": "Vé máy bay và đi lại đều đã xếp ổn thỏa rồi; còn về phần chỗ ở và chi tiết lịch trình thì mai họp xác nhận chung."
+        },
+        "anatomy": [
+            {
+                "text": "機票與交通都安排妥當了",
+                "role": "Chủ đề 1 (đã xong)",
+                "cls": "mod"
+            },
+            {
+                "text": "至於",
+                "role": "Còn về phần (Rẽ sang chủ đề 2)",
+                "cls": "frame"
+            },
+            {
+                "text": "住宿地點與行程細節",
+                "role": "Chủ đề 2",
+                "cls": "core"
+            },
+            {
+                "text": "明天開會時再確認",
+                "role": "Cách xử lý",
+                "cls": "verb"
+            }
+        ]
+    },
+    {
+        "id": "gr_or1",
+        "cat": "order",
+        "level": "B1→B2",
+        "title": "Trật tự câu vàng tiếng Trung (Ngược với tiếng Việt!)",
+        "formula": "Chủ ngữ + Thời gian + Địa điểm (在…) + Đối tượng (跟/對…) + Cách thức + Động từ + Tân ngữ",
+        "tip": "Tiếng Việt hay đặt nơi chốn và thời gian ở cuối câu ('Tôi học bài ở thư viện lúc 8 giờ'). Tiếng Trung BẮT BUỘC đẩy Thời gian & Địa điểm lên TRƯỚC Động từ! Nắm quy tắc này là nghe không bao giờ bị rối mạch.",
+        "simple": {
+            "zh": "我昨晚在圖書館跟朋友複習中文。",
+            "py": "Wǒ zuówǎn zài túshūguǎn gēn péngyou fùxí Zhōngwén.",
+            "vi": "Tối qua tôi ôn tiếng Trung với bạn ở thư viện."
+        },
+        "exam": {
+            "zh": "衛生單位在疫情爆發初期立即針對高風險場所採取了嚴格的防疫措施。",
+            "py": "Wèishēng dānwèi zài yìqíng bàofā chūqī lìjí zhēnduì gāofēngxiǎn chǎngsuǒ cǎiqǔ le yángé de fángyì cuòshī.",
+            "vi": "Cơ quan y tế [vào giai đoạn đầu dịch bùng phát] lập tức [nhắm vào các nơi rủi ro cao] áp dụng biện pháp phòng dịch nghiêm ngặt."
+        },
+        "anatomy": [
+            {
+                "text": "衛生單位",
+                "role": "1. Chủ ngữ",
+                "cls": "core"
+            },
+            {
+                "text": "在疫情爆發初期",
+                "role": "2. Thời gian",
+                "cls": "mod"
+            },
+            {
+                "text": "立即針對高風險場所",
+                "role": "3. Cách thức + Đối tượng",
+                "cls": "frame"
+            },
+            {
+                "text": "採取了嚴格的防疫措施",
+                "role": "4. Động từ + Tân ngữ",
+                "cls": "verb"
+            }
+        ]
+    },
+    {
+        "id": "gr_or2",
+        "cat": "order",
+        "level": "B1→B2",
+        "title": "Khung thời gian B2: 自從…以來 / 直到…才 / 一…就…",
+        "formula": "自從 A 以來 (từ khi A đến nay)  |  直到 A 才 B (mãi đến A mới B)  |  一 A 就 B (hễ A là B ngay)",
+        "tip": "直到…才 nhấn mạnh sự việc xảy ra MUỘN (mãi đến gần đây mới nhận ra), còn 一…就 nhấn mạnh xảy ra NGAY LẬP TỨC (vừa mở máy là chạy ngay).",
+        "simple": {
+            "zh": "他直到半夜才回家。",
+            "py": "Tā zhídào bànyè cái huíjiā.",
+            "vi": "Anh ấy mãi đến nửa đêm mới về nhà."
+        },
+        "exam": {
+            "zh": "自從公司引進新的管理系統以來，團隊的溝通效率明顯提升了不少。",
+            "py": "Zìcóng gōngsī yǐnjìn xīn de guǎnlǐ xìtǒng yǐlái, tuánduì de gōutōng xiàolǜ míngxiǎn tíshēng le bùshǎo.",
+            "vi": "Kể từ khi công ty đưa hệ thống quản lý mới vào đến nay, hiệu suất giao tiếp của nhóm tăng rõ rệt."
+        },
+        "anatomy": [
+            {
+                "text": "自從…以來",
+                "role": "Kể từ khi… đến nay",
+                "cls": "frame"
+            },
+            {
+                "text": "公司引進新的管理系統",
+                "role": "Mốc thời gian bắt đầu",
+                "cls": "mod"
+            },
+            {
+                "text": "團隊的溝通效率",
+                "role": "Chủ ngữ chính",
+                "cls": "core"
+            },
+            {
+                "text": "明顯提升了不少",
+                "role": "Sự thay đổi",
+                "cls": "verb"
+            }
+        ]
+    },
+    {
+        "id": "gr_or3",
+        "cat": "order",
+        "level": "B2",
+        "title": "So sánh nâng cao: 遠不如 / 與…相比 / 越…越…",
+        "formula": "A 遠不如 B (A kém xa B)  |  與 A 相比，B… (so với A thì B…)  |  越 A 越 B (càng A càng B)",
+        "tip": "Không dùng 很 trong câu chữ 比! Muốn nói 'hơn nhiều' dùng 多了 / 得多 / 不少 ở cuối câu; muốn nói 'kém xa' dùng 遠不如.",
+        "simple": {
+            "zh": "越練習，中文就越流利。",
+            "py": "Yuè liànxí, Zhōngwén jiù yuè liúlì.",
+            "vi": "Càng luyện tập, tiếng Trung càng lưu loát."
+        },
+        "exam": {
+            "zh": "與傳統的跟團旅遊相比，現代年輕人更傾向於彈性較高的自由行。",
+            "py": "Yǔ chuántǒng de gēntuán lǚyóu xiāngbǐ, xiàndài niánqīngrén gèng qīngxiàng yú tánxìng jiào gāo de zìyóuxíng.",
+            "vi": "So với du lịch theo tour truyền thống, giới trẻ hiện đại thiên về du lịch tự túc có độ linh hoạt cao hơn."
+        },
+        "anatomy": [
+            {
+                "text": "與…相比",
+                "role": "So với…",
+                "cls": "frame"
+            },
+            {
+                "text": "傳統的跟團旅遊",
+                "role": "Đối tượng so sánh",
+                "cls": "mod"
+            },
+            {
+                "text": "現代年輕人",
+                "role": "Chủ ngữ chính",
+                "cls": "core"
+            },
+            {
+                "text": "更傾向於…自由行",
+                "role": "Xu hướng nổi bật",
+                "cls": "verb"
+            }
+        ]
+    },
+    {
+        "id": "gr_or4",
+        "cat": "order",
+        "level": "B2",
+        "title": "Câu tồn hiện & Miêu tả bối cảnh (Nơi chốn + V著 + Danh từ)",
+        "formula": "[Nơi chốn / Phạm vi] + Động từ + 著 + [Người / Vật đang hiện diện]",
+        "tip": "Tiếng Trung dùng cấu trúc đảo chủ ngữ này để miêu tả trạng thái tồn tại ở đâu đó: 牆上掛著一幅畫 (Trên tường treo 1 bức tranh), 網路上充斥著假新聞 (Trên mạng tràn ngập tin giả).",
+        "simple": {
+            "zh": "桌上放著一杯熱茶。",
+            "py": "Zhuō shàng fàng zhe yī bēi rèchá.",
+            "vi": "Trên bàn đặt một tách trà nóng."
+        },
+        "exam": {
+            "zh": "現今的社群媒體上充斥著大量未經查證的誇張標題與假新聞。",
+            "py": "Xiànjīn de shèqún méitǐ shàng chōngchì zhe dàliàng wèijīng cházhèng de kuāzhāng biāotí yǔ jiǎ xīnwén.",
+            "vi": "Trên mạng xã hội hiện nay tràn ngập hàng loạt tiêu đề giật gân và tin giả chưa qua kiểm chứng."
+        },
+        "anatomy": [
+            {
+                "text": "現今的社群媒體上",
+                "role": "Nơi chốn / Phạm vi",
+                "cls": "mod"
+            },
+            {
+                "text": "充斥著",
+                "role": "V + 著 (tràn ngập)",
+                "cls": "verb"
+            },
+            {
+                "text": "大量未經查證的",
+                "role": "Bổ nghĩa trước 的",
+                "cls": "mod"
+            },
+            {
+                "text": "誇張標題與假新聞",
+                "role": "Đối tượng chính",
+                "cls": "core"
+            }
+        ]
+    }
+];
+
+const STARTER_GRAMMAR_DRILLS = [
+    {
+        "id": "gd_c1",
+        "type": "core",
+        "cat": "de",
+        "grammarId": "gr_de1",
+        "sentence": "為了減輕年輕人買房負擔而由政府最新推出的低利貸款方案，下個月即將開放申請。",
+        "sentencePinyin": "Wèile jiǎnqīng niánqīngrén mǎifáng fùdān ér yóu zhèngfǔ zuìxīn tuīchū de dīlì dàikuǎn fāng'àn, xià gè yuè jíjiāng kāifàng shēnqǐng.",
+        "translation": "Gói vay lãi suất thấp [mới nhất do chính phủ tung ra nhằm giảm gánh nặng mua nhà cho người trẻ] tháng sau sắp mở đăng ký.",
+        "question": "Chủ ngữ CỐT LÕI (cái gì sắp mở đăng ký tháng sau)?",
+        "options": [
+            "Người trẻ (年輕人)",
+            "Gánh nặng mua nhà (買房負擔)",
+            "Gói vay lãi suất thấp (低利貸款方案)",
+            "Chính phủ (政府)"
+        ],
+        "answer": 2,
+        "anatomy": [
+            {
+                "text": "為了減輕年輕人買房負擔而由政府最新推出",
+                "role": "Bổ nghĩa dài (tạm bỏ qua)",
+                "cls": "mod"
+            },
+            {
+                "text": "的",
+                "role": "Trụ cột",
+                "cls": "de"
+            },
+            {
+                "text": "低利貸款方案",
+                "role": "Danh từ CHÍNH (Đáp án)",
+                "cls": "core"
+            },
+            {
+                "text": "下個月即將開放申請",
+                "role": "Vị ngữ chính",
+                "cls": "verb"
+            }
+        ],
+        "explanation": "Áp dụng mẹo cắt ngược từ 的: bỏ cả cụm 18 chữ trước 的, chộp ngay danh từ phía sau là 低利貸款方案 (gói vay lãi suất thấp) + sắp mở đăng ký!"
+    },
+    {
+        "id": "gd_c2",
+        "type": "core",
+        "cat": "de",
+        "grammarId": "gr_de2",
+        "sentence": "那些在社群網站上隨意上傳孩子生活照的父母，往往忽略了照片背景所透露出的隱私風險。",
+        "sentencePinyin": "Nàxiē zài shèqún wǎngzhàn shàng suíyì shàngchuán háizi shēnghuózhào de fùmǔ, wǎngwǎng hūlüè le zhàopiàn bèijǐng suǒ tòulù chū de yǐnsī fēngxiǎn.",
+        "translation": "Những bậc phụ huynh [tùy tiện đăng ảnh đời thường của con lên mạng xã hội] thường bỏ qua rủi ro quyền riêng tư [bị lộ ra từ phông nền ảnh].",
+        "question": "Rút gọn câu siêu dài trên thành khung S - V - O ngắn nhất là gì?",
+        "options": [
+            "Trẻ em → đăng tải → mạng xã hội",
+            "Phụ huynh (父母) → bỏ qua (忽略了) → rủi ro quyền riêng tư (隱私風險)",
+            "Phông nền ảnh → bảo vệ → trẻ em",
+            "Mạng xã hội → xóa bỏ → ảnh đời thường"
+        ],
+        "answer": 1,
+        "anatomy": [
+            {
+                "text": "那些在社群網站上隨意上傳孩子生活照",
+                "role": "Bổ nghĩa 1",
+                "cls": "mod"
+            },
+            {
+                "text": "的",
+                "role": "Trụ 1",
+                "cls": "de"
+            },
+            {
+                "text": "父母",
+                "role": "Chủ ngữ chính",
+                "cls": "core"
+            },
+            {
+                "text": "往往忽略了",
+                "role": "Động từ chính",
+                "cls": "verb"
+            },
+            {
+                "text": "照片背景所透露出",
+                "role": "Bổ nghĩa 2 (所+V)",
+                "cls": "mod"
+            },
+            {
+                "text": "的",
+                "role": "Trụ 2",
+                "cls": "de"
+            },
+            {
+                "text": "隱私風險",
+                "role": "Tân ngữ chính",
+                "cls": "core"
+            }
+        ],
+        "explanation": "Câu dài 38 chữ nhưng cắt ở 2 chữ 的 chỉ còn đúng bộ xương 7 chữ: 父母 忽略了 隱私風險 (Phụ huynh bỏ qua rủi ro riêng tư)!"
+    },
+    {
+        "id": "gd_c3",
+        "type": "core",
+        "cat": "de",
+        "grammarId": "gr_de1",
+        "sentence": "昨天下午在會議室裡被主管當場稱讚創意十足的新進員工，其實上週才剛報到。",
+        "sentencePinyin": "Zuótiān xiàwǔ zài huìyìshì lǐ bèi zhǔguǎn dāngchǎng chēngzàn chuàngyì shízú de xīnjìn yuángōng, qíshí shàngzhōu cái gāng bàodào.",
+        "translation": "Nhân viên mới [được cấp trên khen ngay tại phòng họp chiều qua là đầy sáng tạo] thực ra tuần trước mới vừa nhận việc.",
+        "question": "Ai là người 'tuần trước mới vừa nhận việc'?",
+        "options": [
+            "Cấp trên (主管)",
+            "Nhân viên mới (新進員工)",
+            "Cả phòng họp (會議室)",
+            "Khách hàng hôm qua"
+        ],
+        "answer": 1,
+        "anatomy": [
+            {
+                "text": "昨天下午在會議室裡被主管當場稱讚創意十足",
+                "role": "Cụm mô tả dài",
+                "cls": "mod"
+            },
+            {
+                "text": "的",
+                "role": "Trụ cột",
+                "cls": "de"
+            },
+            {
+                "text": "新進員工",
+                "role": "Chủ ngữ CHÍNH",
+                "cls": "core"
+            },
+            {
+                "text": "其實上週才剛報到",
+                "role": "Thông tin chính",
+                "cls": "verb"
+            }
+        ],
+        "explanation": "Cụm '被主管稱讚' nằm TRƯỚC chữ 的 nên chỉ dùng để mô tả cho danh từ chính đứng sau 的 là 新進員工 (nhân viên mới)."
+    },
+    {
+        "id": "gd_c4",
+        "type": "core",
+        "cat": "de",
+        "grammarId": "gr_de2",
+        "sentence": "衛生單位針對這次食物中毒事件所展開的全面稽查行動，目前已經告一段落。",
+        "sentencePinyin": "Wèishēng dānwèi zhēnduì zhè cì shíwù zhòngdú shìjiàn suǒ zhǎnkāi de quánmiàn jīchá xíngdòng, mùqián yǐjīng gàoyīduànluò.",
+        "translation": "Chiến dịch thanh tra toàn diện [mà cơ quan y tế triển khai nhắm vào vụ ngộ độc thực phẩm lần này] hiện đã tạm khép lại.",
+        "question": "Cái gì 'hiện đã tạm khép lại (告一段落)'?",
+        "options": [
+            "Vụ ngộ độc thực phẩm",
+            "Cơ quan y tế",
+            "Chiến dịch thanh tra toàn diện (全面稽查行動)",
+            "Thực phẩm tại nhà hàng"
+        ],
+        "answer": 2,
+        "anatomy": [
+            {
+                "text": "衛生單位針對這次食物中毒事件",
+                "role": "Ai + Nhắm vào vụ gì",
+                "cls": "mod"
+            },
+            {
+                "text": "所展開",
+                "role": "所 + V",
+                "cls": "frame"
+            },
+            {
+                "text": "的",
+                "role": "Trụ cột",
+                "cls": "de"
+            },
+            {
+                "text": "全面稽查行動",
+                "role": "Danh từ CHÍNH",
+                "cls": "core"
+            },
+            {
+                "text": "目前已經告一段落",
+                "role": "Vị ngữ chính",
+                "cls": "verb"
+            }
+        ],
+        "explanation": "Thấy 所展開的 → chộp ngay danh từ chính phía sau là 全面稽查行動 (chiến dịch thanh tra toàn diện)."
+    },
+    {
+        "id": "gd_c5",
+        "type": "core",
+        "cat": "de",
+        "grammarId": "gr_de4",
+        "sentence": "這家百年老店最吸引外地遊客的，並不是華麗的裝潢，而是世代相傳的道地手藝。",
+        "sentencePinyin": "Zhè jiā bǎinián lǎodiàn zuì xīyǐn wàidì yóukè de, bìng bùshì huálì de zhuānghuáng, érshì shìdài xiāngchuán de dàodì shǒuyì.",
+        "translation": "Điều thu hút du khách phương xa nhất của tiệm trăm năm này không phải trang trí lộng lẫy, mà là tay nghề chính gốc truyền qua nhiều đời.",
+        "question": "Điểm thu hút du khách nhất của tiệm này là gì?",
+        "options": [
+            "Trang trí lộng lẫy (華麗的裝潢)",
+            "Tay nghề chính gốc truyền nhiều đời (道地手藝)",
+            "Vị trí gần ga tàu",
+            "Giá cả cực rẻ"
+        ],
+        "answer": 1,
+        "anatomy": [
+            {
+                "text": "這家百年老店最吸引外地遊客的",
+                "role": "Chủ ngữ (Cái thu hút nhất)",
+                "cls": "mod"
+            },
+            {
+                "text": "並不是華麗的裝潢",
+                "role": "Phủ định (LOẠI)",
+                "cls": "frame"
+            },
+            {
+                "text": "而是",
+                "role": "Mà là (CHỌN)",
+                "cls": "de"
+            },
+            {
+                "text": "世代相傳的道地手藝",
+                "role": "Cốt lõi ĐÁP ÁN",
+                "cls": "core"
+            }
+        ],
+        "explanation": "Khung 並不是 A，而是 B: loại ngay A (裝潢 trang trí), đáp án nằm ở B (道地手藝 tay nghề chính gốc)."
+    },
+    {
+        "id": "gd_c6",
+        "type": "core",
+        "cat": "formal",
+        "grammarId": "gr_fm1",
+        "sentence": "隨著全球氣候變遷加劇與極端天氣頻傳，各國政府不得不加快發展再生能源的腳步。",
+        "sentencePinyin": "Suízhe quánqiú qìhòu biànqiān jiājù yǔ jíduān tiānqì pínchuán, gèguó zhèngfǔ bùdébù jiākuài fāzhǎn zàishēng néngyuán de jiǎobù.",
+        "translation": "Cùng với biến đổi khí hậu toàn cầu gia tăng và thời tiết cực đoan xảy ra liên miên, chính phủ các nước buộc phải đẩy nhanh tiến độ phát triển năng lượng tái tạo.",
+        "question": "Hành động CHÍNH mà chính phủ các nước buộc phải làm là gì?",
+        "options": [
+            "Dự báo thời tiết cực đoan",
+            "Đẩy nhanh phát triển năng lượng tái tạo",
+            "Ngừng sử dụng điện",
+            "Tổ chức hội nghị du lịch"
+        ],
+        "answer": 1,
+        "anatomy": [
+            {
+                "text": "隨著全球氣候變遷加劇與極端天氣頻傳，",
+                "role": "Bối cảnh mở đầu (lướt)",
+                "cls": "mod"
+            },
+            {
+                "text": "各國政府",
+                "role": "Chủ ngữ chính",
+                "cls": "core"
+            },
+            {
+                "text": "不得不",
+                "role": "Buộc phải",
+                "cls": "frame"
+            },
+            {
+                "text": "加快發展再生能源的腳步",
+                "role": "Hành động CHÍNH",
+                "cls": "verb"
+            }
+        ],
+        "explanation": "Cả vế 隨著… trước dấu phẩy chỉ là bối cảnh khí hậu. Ý cốt lõi nằm sau dấu phẩy: 各國政府 不得不 加快發展再生能源."
+    },
+    {
+        "id": "gd_c7",
+        "type": "core",
+        "cat": "verb",
+        "grammarId": "gr_vb1",
+        "sentence": "有經驗的老師善於將艱澀難懂的專業理論，轉化為貼近日常生活的有趣故事。",
+        "sentencePinyin": "Yǒu jīngyàn de lǎoshī shànyú jiāng jiānsè nándǒng de zhuānyè lǐlùn, zhuǎnhuà wéi tiējìn rìcháng shēnghuó de yǒuqù gùshì.",
+        "translation": "Giáo viên có kinh nghiệm giỏi biến những lý thuyết chuyên môn khô khan khó hiểu thành các câu chuyện thú vị gần gũi đời sống.",
+        "question": "Giáo viên có kinh nghiệm làm gì với 'lý thuyết chuyên môn'?",
+        "options": [
+            "Bỏ qua không dạy nữa",
+            "Biến nó thành câu chuyện thú vị gần gũi đời sống",
+            "Bắt học sinh chép phạt",
+            "Dịch sang tiếng nước ngoài"
+        ],
+        "answer": 1,
+        "anatomy": [
+            {
+                "text": "有經驗的老師",
+                "role": "Chủ ngữ",
+                "cls": "core"
+            },
+            {
+                "text": "善於將",
+                "role": "Giỏi đem (把 văn viết)",
+                "cls": "frame"
+            },
+            {
+                "text": "艱澀難懂的專業理論",
+                "role": "Đối tượng A",
+                "cls": "mod"
+            },
+            {
+                "text": "轉化為",
+                "role": "Chuyển hóa thành",
+                "cls": "verb"
+            },
+            {
+                "text": "貼近日常生活的有趣故事",
+                "role": "Kết quả B",
+                "cls": "core"
+            }
+        ],
+        "explanation": "Cấu trúc 將 A 轉化為 B = biến A (lý thuyết khó hiểu) thành B (câu chuyện đời thường thú vị)."
+    },
+    {
+        "id": "gd_c8",
+        "type": "core",
+        "cat": "verb",
+        "grammarId": "gr_vb2",
+        "sentence": "受強烈颱風外圍環流影響，今天傍晚起高架路段列車將視風速彈性調整班距。",
+        "sentencePinyin": "Shòu qiángliè táifēng wàiwéi huánliú yǐngxiǎng, jīntiān bàngwǎn qǐ gāojià lùduàn lièchē jiāng shì fēngsù tánxìng tiáozhěng bānjù.",
+        "translation": "Do chịu ảnh hưởng hoàn lưu bão mạnh, từ chiều tối nay tàu đoạn trên cao sẽ tùy tốc độ gió mà điều chỉnh linh hoạt giãn cách chuyến.",
+        "question": "Thông báo này cho biết tàu đoạn trên cao sẽ ra sao từ chiều tối nay?",
+        "options": [
+            "Ngừng chạy toàn tuyến ngay lập tức",
+            "Điều chỉnh linh hoạt giãn cách chuyến theo sức gió",
+            "Tăng giá vé vì trời bão",
+            "Chạy nhanh hơn bình thường"
+        ],
+        "answer": 1,
+        "anatomy": [
+            {
+                "text": "受強烈颱風外圍環流影響，",
+                "role": "Bị ảnh hưởng bởi… (nguyên nhân)",
+                "cls": "frame"
+            },
+            {
+                "text": "今天傍晚起",
+                "role": "Thời gian",
+                "cls": "mod"
+            },
+            {
+                "text": "高架路段列車",
+                "role": "Chủ ngữ chính",
+                "cls": "core"
+            },
+            {
+                "text": "將視風速彈性調整班距",
+                "role": "Hành động CHÍNH",
+                "cls": "verb"
+            }
+        ],
+        "explanation": "Vế đầu 受…影響 chỉ nêu lý do (bão). Ý chính sau dấu phẩy là tàu đoạn trên cao sẽ 調整班距 (điều chỉnh giãn cách chuyến)."
+    },
+    {
+        "id": "gd_c9",
+        "type": "core",
+        "cat": "clause",
+        "grammarId": "gr_cl4",
+        "sentence": "許多重視生活品質的年輕人，寧可選擇薪水稍微低一點但準時下班的工作，也不願為了高薪而犧牲健康。",
+        "sentencePinyin": "Xǔduō zhòngshì shēnghuó pǐnzhí de niánqīngrén, nìngkě xuǎnzé xīnshuǐ shāowēi dī yīdiǎn dàn zhǔnshí xiàbān de gōngzuò, yě bù yuàn wèile gāoxīn ér xīshēng jiànkāng.",
+        "translation": "Nhiều người trẻ coi trọng chất lượng sống thà chọn việc lương thấp hơn chút nhưng tan làm đúng giờ, chứ không muốn vì lương cao mà hy sinh sức khỏe.",
+        "question": "Nhóm người trẻ này CHỌN phương án nào?",
+        "options": [
+            "Việc lương thật cao dù phải tăng ca",
+            "Việc lương hơi thấp hơn chút nhưng tan làm đúng giờ",
+            "Không đi làm mà nghỉ ở nhà",
+            "Làm 2 công việc cùng lúc"
+        ],
+        "answer": 1,
+        "anatomy": [
+            {
+                "text": "許多重視生活品質的年輕人",
+                "role": "Chủ ngữ",
+                "cls": "core"
+            },
+            {
+                "text": "寧可選擇",
+                "role": "Thà chọn (CHỌN A)",
+                "cls": "frame"
+            },
+            {
+                "text": "薪水稍微低一點但準時下班的工作",
+                "role": "Phương án được chọn",
+                "cls": "core"
+            },
+            {
+                "text": "也不願…犧牲健康",
+                "role": "Chứ không chịu B",
+                "cls": "mod"
+            }
+        ],
+        "explanation": "Khung 寧可 A，也不 B = thà chọn A (lương hơi thấp nhưng tan làm đúng giờ) chứ nhất quyết không chọn B (hy sinh sức khỏe)."
+    },
+    {
+        "id": "gd_c10",
+        "type": "core",
+        "cat": "order",
+        "grammarId": "gr_or3",
+        "sentence": "與過去依賴紙本報紙獲取新聞的方式相比，現代人更習慣直接透過手機即時追蹤全球動態。",
+        "sentencePinyin": "Yǔ guòqù yīlài zhǐběn bàozhǐ huòqǔ xīnwén de fāngshì xiāngbǐ, xiàndàirén gèng xíguàn zhíjiē tòuguò shǒujī jíshí zhuīzōng quánqiú dòngtài.",
+        "translation": "So với cách dựa vào báo giấy lấy tin trước đây, người hiện đại quen dùng thẳng điện thoại theo dõi tin tức toàn cầu theo thời gian thực hơn.",
+        "question": "Thói quen nổi bật của 'người hiện đại' trong câu là gì?",
+        "options": [
+            "Đọc báo giấy mỗi sáng",
+            "Dùng thẳng điện thoại theo dõi tin tức toàn cầu tức thời",
+            "Không còn quan tâm tin tức",
+            "Tự viết báo trên mạng"
+        ],
+        "answer": 1,
+        "anatomy": [
+            {
+                "text": "與過去依賴紙本報紙獲取新聞的方式相比，",
+                "role": "So với cách cũ (lướt)",
+                "cls": "mod"
+            },
+            {
+                "text": "現代人",
+                "role": "Chủ ngữ chính",
+                "cls": "core"
+            },
+            {
+                "text": "更習慣直接透過手機",
+                "role": "Thói quen mới",
+                "cls": "frame"
+            },
+            {
+                "text": "即時追蹤全球動態",
+                "role": "Hành động CHÍNH",
+                "cls": "verb"
+            }
+        ],
+        "explanation": "Cụm 與…相比 đứng đầu chỉ để làm nền so sánh; cốt lõi nằm sau dấu phẩy: 現代人 更習慣 透過手機即時追蹤動態."
+    },
+    {
+        "id": "gd_q1",
+        "type": "choice",
+        "cat": "de",
+        "grammarId": "gr_de3",
+        "sentence": "她總是很有耐心___聽完每位學生的疑問，再逐一詳細解答。",
+        "sentencePinyin": "Tā zǒngshì hěn yǒu nàixīn ___ tīngwán měi wèi xuéshēng de yíwèn, zài zhúyī xiángxì jiědá.",
+        "translation": "Cô ấy luôn rất kiên nhẫn lắng nghe hết thắc mắc của từng học viên rồi mới giải đáp chi tiết từng câu.",
+        "options": [
+            "的",
+            "地",
+            "得",
+            "所"
+        ],
+        "optionDetails": [
+            {
+                "word": "的",
+                "pinyin": "de",
+                "meaning": "đứng trước Danh từ (định ngữ)"
+            },
+            {
+                "word": "地",
+                "pinyin": "de",
+                "meaning": "đứng trước Động từ (chỉ cách thức hành động)"
+            },
+            {
+                "word": "得",
+                "pinyin": "de",
+                "meaning": "đứng sau Động/Tính từ (chỉ mức độ, khả năng)"
+            },
+            {
+                "word": "所",
+                "pinyin": "suǒ",
+                "meaning": "trợ từ văn viết đứng trước V (所+V+的)"
+            }
+        ],
+        "answer": 1,
+        "explanation": "Từ đứng ngay sau chỗ trống là động từ hành động 聽完 (nghe xong), phía trước là cách thức 很有耐心 (kiên nhẫn) -> chọn 地."
+    },
+    {
+        "id": "gd_q2",
+        "type": "choice",
+        "cat": "de",
+        "grammarId": "gr_de2",
+        "sentence": "這份報告整理了專家團隊三年來___收集到的最新氣候數據。",
+        "sentencePinyin": "Zhè fèn bàogào zhěnglǐ le zhuānjiā tuánduì sānnián lái ___ shōují dào de zuìxīn qìhòu shùjù.",
+        "translation": "Bản báo cáo này tổng hợp số liệu khí hậu mới nhất mà đội ngũ chuyên gia đã thu thập suốt 3 năm qua.",
+        "options": [
+            "所",
+            "被",
+            "把",
+            "得"
+        ],
+        "optionDetails": [
+            {
+                "word": "所",
+                "pinyin": "suǒ",
+                "meaning": "khung văn viết 所 + V + 的 + N"
+            },
+            {
+                "word": "被",
+                "pinyin": "bèi",
+                "meaning": "bị, được (bị động)"
+            },
+            {
+                "word": "把",
+                "pinyin": "bǎ",
+                "meaning": "đem, lấy (đứng trước danh từ)"
+            },
+            {
+                "word": "得",
+                "pinyin": "de",
+                "meaning": "trợ từ sau V/Adj chỉ mức độ"
+            }
+        ],
+        "answer": 0,
+        "explanation": "Có khung định ngữ văn viết [Chủ thể + 所 + Động từ 收集到 + 的 + Danh từ 氣候數據] -> chọn 所."
+    },
+    {
+        "id": "gd_q3",
+        "type": "choice",
+        "cat": "de",
+        "grammarId": "gr_de4",
+        "sentence": "你誤會了，我們___上個月在研討會上才認識___，並不是老同學。",
+        "sentencePinyin": "Nǐ wùhuì le, wǒmen ___ shàng gè yuè zài yántǎohuì shàng cái rènshì ___, bìng bùshì lǎo tóngxué.",
+        "translation": "Bạn hiểu lầm rồi, chúng tôi mới quen nhau ở buổi hội thảo tháng trước thôi, không phải bạn học cũ.",
+        "options": [
+            "是…的",
+            "把…了",
+            "連…都",
+            "從…起"
+        ],
+        "optionDetails": [
+            {
+                "word": "是…的",
+                "pinyin": "shì…de",
+                "meaning": "nhấn mạnh thời gian/nơi chốn việc đã xảy ra"
+            },
+            {
+                "word": "把…了",
+                "pinyin": "bǎ…le",
+                "meaning": "đem đối tượng xử lý xong"
+            },
+            {
+                "word": "連…都",
+                "pinyin": "lián…dōu",
+                "meaning": "ngay cả… cũng"
+            },
+            {
+                "word": "從…起",
+                "pinyin": "cóng…qǐ",
+                "meaning": "bắt đầu từ mốc thời gian nào"
+            }
+        ],
+        "answer": 0,
+        "explanation": "Việc quen nhau đã xảy ra rồi, câu nhấn mạnh thời gian & địa điểm (tháng trước ở hội thảo) -> dùng khung 是…的."
+    },
+    {
+        "id": "gd_q4",
+        "type": "choice",
+        "cat": "verb",
+        "grammarId": "gr_vb1",
+        "sentence": "這家新創公司成功___傳統的紙本流程數位化，大幅節省了人力成本。",
+        "sentencePinyin": "Zhè jiā xīnchuàng gōngsī chénggōng ___ chuántǒng de zhǐběn liúchéng shùwèihuà, dàfú jiéshěng le rénlì chéngběn.",
+        "translation": "Công ty startup này đã số hóa thành công quy trình giấy tờ truyền thống, tiết kiệm đáng kể chi phí nhân lực.",
+        "options": [
+            "將",
+            "被",
+            "向",
+            "從"
+        ],
+        "optionDetails": [
+            {
+                "word": "將",
+                "pinyin": "jiāng",
+                "meaning": "đem, lấy (văn viết của 把)"
+            },
+            {
+                "word": "被",
+                "pinyin": "bèi",
+                "meaning": "bị, được (bị động)"
+            },
+            {
+                "word": "向",
+                "pinyin": "xiàng",
+                "meaning": "hướng về, đối với"
+            },
+            {
+                "word": "從",
+                "pinyin": "cóng",
+                "meaning": "từ (thời gian/nơi chốn)"
+            }
+        ],
+        "answer": 0,
+        "explanation": "Chủ ngữ (công ty) chủ động biến đối tượng (quy trình giấy tờ) thành 數位化 (số hóa) -> dùng 將 (= 把 dạng văn viết)."
+    },
+    {
+        "id": "gd_q5",
+        "type": "choice",
+        "cat": "verb",
+        "grammarId": "gr_vb2",
+        "sentence": "這項計畫因缺乏具體數據支持，在會議上___多數委員反對。",
+        "sentencePinyin": "Zhè xiàng jìhuà yīn quēfá jùtǐ shùjù zhīchí, zài huìyì shàng ___ duōshù wěiyuán fǎnduì.",
+        "translation": "Kế hoạch này do thiếu số liệu cụ thể chứng minh nên trong cuộc họp bị đa số ủy viên phản đối.",
+        "options": [
+            "遭",
+            "把",
+            "使",
+            "讓"
+        ],
+        "optionDetails": [
+            {
+                "word": "遭",
+                "pinyin": "zāo",
+                "meaning": "bị, vấp phải (bị động văn viết cho việc bất lợi)"
+            },
+            {
+                "word": "把",
+                "pinyin": "bǎ",
+                "meaning": "đem (chủ động xử lý)"
+            },
+            {
+                "word": "使",
+                "pinyin": "shǐ",
+                "meaning": "khiến cho (sai khiến)"
+            },
+            {
+                "word": "讓",
+                "pinyin": "ràng",
+                "meaning": "khiến, để cho (khẩu ngữ)"
+            }
+        ],
+        "answer": 0,
+        "explanation": "Kế hoạch bị đa số ủy viên phản đối (kết quả bất lợi, giọng văn trang trọng) -> dùng 遭 (hoặc 遭到)."
+    },
+    {
+        "id": "gd_q6",
+        "type": "choice",
+        "cat": "verb",
+        "grammarId": "gr_vb3",
+        "sentence": "市中心的房價不斷飆漲，許多年輕上班族根本___。",
+        "sentencePinyin": "Shìzhōngxīn de fángjià bùduàn biāozhǎng, xǔduō niánqīng shàngbānzú gēnběn ___.",
+        "translation": "Giá nhà trung tâm thành phố tăng vọt liên tục, nhiều nhân viên văn phòng trẻ căn bản mua không nổi.",
+        "options": [
+            "買不起",
+            "買不到",
+            "買不下",
+            "買不動"
+        ],
+        "optionDetails": [
+            {
+                "word": "買不起",
+                "pinyin": "mǎibuqǐ",
+                "meaning": "không đủ tiền mua nổi"
+            },
+            {
+                "word": "買不到",
+                "pinyin": "mǎibudào",
+                "meaning": "mua không được (vì hết hàng)"
+            },
+            {
+                "word": "買不下",
+                "pinyin": "mǎibuxià",
+                "meaning": "không đúng cách ghép"
+            },
+            {
+                "word": "買不動",
+                "pinyin": "mǎibudòng",
+                "meaning": "không dùng cho mua nhà (動 dùng cho sức lực)"
+            }
+        ],
+        "answer": 0,
+        "explanation": "Nói về khả năng tài chính (đắt quá không đủ tiền mua) dùng bổ ngữ khả năng V + 不起 -> 買不起."
+    },
+    {
+        "id": "gd_q7",
+        "type": "choice",
+        "cat": "verb",
+        "grammarId": "gr_vb4",
+        "sentence": "雖然學中文的過程很辛苦，但只要撐___，半年後一定會看到明顯進步。",
+        "sentencePinyin": "Suīrán xué Zhōngwén de guòchéng hěn xīnkǔ, dàn zhǐyào chēng ___, bànnián hòu yīdìng huì kàndào míngxiǎn jìnbù.",
+        "translation": "Tuy quá trình học tiếng Trung rất vất vả, nhưng chỉ cần cố trụ tiếp được thì nửa năm sau nhất định thấy tiến bộ rõ rệt.",
+        "options": [
+            "下去",
+            "起來",
+            "出來",
+            "上去"
+        ],
+        "optionDetails": [
+            {
+                "word": "下去",
+                "pinyin": "xiàqù",
+                "meaning": "tiếp tục duy trì hành động từ hiện tại về sau"
+            },
+            {
+                "word": "起來",
+                "pinyin": "qǐlái",
+                "meaning": "bắt đầu hoặc đánh giá (trông có vẻ)"
+            },
+            {
+                "word": "出來",
+                "pinyin": "chūlái",
+                "meaning": "lộ ra, nhận ra, tạo ra"
+            },
+            {
+                "word": "上去",
+                "pinyin": "shàngqù",
+                "meaning": "đi lên (hướng vật lý)"
+            }
+        ],
+        "answer": 0,
+        "explanation": "Bổ ngữ xu hướng nghĩa bóng V + 下去 diễn tả 'tiếp tục duy trì hành động đang làm (cố trụ tiếp)' -> 撐下去."
+    },
+    {
+        "id": "gd_q8",
+        "type": "choice",
+        "cat": "clause",
+        "grammarId": "gr_cl2",
+        "sentence": "___你親自向大家把誤會解釋清楚，否則這件事恐怕沒完沒了。",
+        "sentencePinyin": "___ nǐ qīnzì xiàng dàjiā bǎ wùhuì jiěshì qīngchǔ, fǒuzé zhè jiàn shì kǒngpà méiwánméiliǎo.",
+        "translation": "Trừ phi bạn đích thân giải thích rõ hiểu lầm với mọi người, nếu không chuyện này e là không dứt được.",
+        "options": [
+            "除非",
+            "只要",
+            "既然",
+            "儘管"
+        ],
+        "optionDetails": [
+            {
+                "word": "除非",
+                "pinyin": "chúfēi",
+                "meaning": "trừ phi (đi cặp 除非…否則/才…)"
+            },
+            {
+                "word": "只要",
+                "pinyin": "zhǐyào",
+                "meaning": "chỉ cần (đi cặp 只要…就…)"
+            },
+            {
+                "word": "既然",
+                "pinyin": "jìrán",
+                "meaning": "một khi đã (đi cặp 既然…就…)"
+            },
+            {
+                "word": "儘管",
+                "pinyin": "jǐnguǎn",
+                "meaning": "mặc dù (đi cặp 儘管…還是/依然…)"
+            }
+        ],
+        "answer": 0,
+        "explanation": "Vế sau có chữ chốt 否則 (nếu không thì) -> cấu trúc cố định 除非…否則…."
+    },
+    {
+        "id": "gd_q9",
+        "type": "choice",
+        "cat": "clause",
+        "grammarId": "gr_cl3",
+        "sentence": "出門前務必再次確認瓦斯與門窗是否都已關閉，___發生意外。",
+        "sentencePinyin": "Chūmén qián wùbì zàicì quèrèn wǎsī yǔ ménchuāng shìfǒu dōu yǐ guānbì, ___ fāshēng yìwài.",
+        "translation": "Trước khi ra ngoài nhất thiết kiểm tra lại gas và cửa nẻo đã đóng hết chưa, để tránh xảy ra sự cố.",
+        "options": [
+            "以免",
+            "以便",
+            "因此",
+            "否則"
+        ],
+        "optionDetails": [
+            {
+                "word": "以免",
+                "pinyin": "yǐmiǎn",
+                "meaning": "để tránh (theo sau là điều xấu)"
+            },
+            {
+                "word": "以便",
+                "pinyin": "yǐbiàn",
+                "meaning": "để tiện cho (theo sau là mục đích tốt)"
+            },
+            {
+                "word": "因此",
+                "pinyin": "yīncǐ",
+                "meaning": "do đó, vì vậy (chỉ kết quả)"
+            },
+            {
+                "word": "否則",
+                "pinyin": "fǒuzé",
+                "meaning": "nếu không thì (nêu hậu quả trực tiếp)"
+            }
+        ],
+        "answer": 0,
+        "explanation": "Vế sau là hậu quả xấu 發生意外 (xảy ra sự cố) -> chọn 以免 (để tránh)."
+    },
+    {
+        "id": "gd_q10",
+        "type": "choice",
+        "cat": "formal",
+        "grammarId": "gr_fm1",
+        "sentence": "___社群媒體的普及，人們獲取資訊的速度比過去快了許多。",
+        "sentencePinyin": "___ shèqún méitǐ de pǔjí, rénmen huòqǔ zīxùn de sùdù bǐ guòqù kuài le xǔduō.",
+        "translation": "Cùng với sự phổ biến của mạng xã hội, tốc độ tiếp nhận thông tin của con người nhanh hơn trước rất nhiều.",
+        "options": [
+            "隨著",
+            "針對",
+            "關於",
+            "至於"
+        ],
+        "optionDetails": [
+            {
+                "word": "隨著",
+                "pinyin": "suízhe",
+                "meaning": "cùng với (đi với sự biến đổi/phát triển)"
+            },
+            {
+                "word": "針對",
+                "pinyin": "zhēnduì",
+                "meaning": "nhắm vào, đối với (1 vấn đề cụ thể)"
+            },
+            {
+                "word": "關於",
+                "pinyin": "guānyú",
+                "meaning": "về, liên quan đến (nêu chủ đề)"
+            },
+            {
+                "word": "至於",
+                "pinyin": "zhìyú",
+                "meaning": "còn về phần (chuyển chủ đề ở vế sau)"
+            }
+        ],
+        "answer": 0,
+        "explanation": "Phía sau là quá trình biến đổi 普及 (ngày càng phổ biến) kéo theo kết quả thay đổi ở vế sau -> chọn 隨著."
+    },
+    {
+        "id": "gd_q11",
+        "type": "choice",
+        "cat": "formal",
+        "grammarId": "gr_fm3",
+        "sentence": "他遲遲不肯換工作，___害怕挑戰，而是捨不得離開相處多年的團隊。",
+        "sentencePinyin": "Tā chíchí bùkěn huàn gōngzuò, ___ hàipà tiǎozhàn, érshì shěbudé líkāi xiāngchǔ duōnián de tuánduì.",
+        "translation": "Anh ấy chần chừ mãi không chịu đổi việc, không phải vì sợ thử thách, mà là không nỡ rời nhóm đã gắn bó nhiều năm.",
+        "options": [
+            "並非",
+            "既然",
+            "除非",
+            "無非"
+        ],
+        "optionDetails": [
+            {
+                "word": "並非",
+                "pinyin": "bìngfēi",
+                "meaning": "không phải là (đi cặp 並非…而是…)"
+            },
+            {
+                "word": "既然",
+                "pinyin": "jìrán",
+                "meaning": "một khi đã (đi với 就)"
+            },
+            {
+                "word": "除非",
+                "pinyin": "chúfēi",
+                "meaning": "trừ phi (đi với 才/否則)"
+            },
+            {
+                "word": "無非",
+                "pinyin": "wúfēi",
+                "meaning": "chẳng qua chỉ là (không cặp với 而是)"
+            }
+        ],
+        "answer": 0,
+        "explanation": "Vế sau có chữ chốt 而是 (mà là) -> khung văn viết kinh điển 並非 A，而是 B."
+    },
+    {
+        "id": "gd_q12",
+        "type": "choice",
+        "cat": "order",
+        "grammarId": "gr_or2",
+        "sentence": "他一直忙於工作，___最近身體亮起紅燈，___意識到健康的重要。",
+        "sentencePinyin": "Tā yīzhí mángyú gōngzuò, ___ zuìjìn shēntǐ liàngqǐ hóngdēng, ___ yìshí dào jiànkāng de zhòngyào.",
+        "translation": "Anh ấy cứ mãi bận rộn công việc, mãi đến gần đây sức khỏe báo động đỏ mới nhận ra tầm quan trọng của sức khỏe.",
+        "options": [
+            "直到…才",
+            "自從…就",
+            "一…就",
+            "只要…才"
+        ],
+        "optionDetails": [
+            {
+                "word": "直到…才",
+                "pinyin": "zhídào…cái",
+                "meaning": "mãi đến khi… mới… (nhấn mạnh sự muộn màng)"
+            },
+            {
+                "word": "自從…就",
+                "pinyin": "zìcóng…jiù",
+                "meaning": "từ khi… đã… (không hợp nghĩa muộn màng)"
+            },
+            {
+                "word": "一…就",
+                "pinyin": "yī…jiù",
+                "meaning": "vừa… liền… (ngay lập tức)"
+            },
+            {
+                "word": "只要…才",
+                "pinyin": "zhǐyào…cái",
+                "meaning": "sai cặp (只要 đi với 就, 只有 mới đi với 才)"
+            }
+        ],
+        "answer": 0,
+        "explanation": "Nhấn mạnh mãi tới khi sức khỏe báo động mới chịu nhận ra (muộn) -> dùng cặp chuẩn 直到…才."
+    },
+    {
+        "id": "gd_o1",
+        "type": "order",
+        "cat": "de",
+        "grammarId": "gr_de1",
+        "promptVi": "Những tài liệu chuyên môn mà anh ấy chuẩn bị cả đêm qua đều rất đầy đủ.",
+        "hint": "Đẩy nguyên mệnh đề 'anh ấy chuẩn bị cả đêm qua' ra TRƯỚC 的, rồi mới tới 'tài liệu chuyên môn'!",
+        "chunks": [
+            "他昨天熬夜準備",
+            "的",
+            "專業資料",
+            "都非常齊全。"
+        ],
+        "targetPinyin": "Tā zuótiān áoyè zhǔnbèi de zhuānyè zīliào dōu fēicháng qíquán.",
+        "explanation": "Tiếng Trung đặt toàn bộ định ngữ (他昨天熬夜準備) trước 的, sau 的 là danh từ chính (專業資料), cuối cùng mới tới vị ngữ (都非常齊全)."
+    },
+    {
+        "id": "gd_o2",
+        "type": "order",
+        "cat": "de",
+        "grammarId": "gr_de2",
+        "promptVi": "Các biện pháp hạn chế nhựa do chính phủ thúc đẩy gần đây đã có hiệu quả rõ rệt.",
+        "hint": "Khung văn viết: [Chủ thể + Thời gian] + 所推動 + 的 + [Danh từ chính] + Vị ngữ.",
+        "chunks": [
+            "政府近年來",
+            "所推動的",
+            "限塑措施",
+            "已經有了顯著成效。"
+        ],
+        "targetPinyin": "Zhèngfǔ jìnnián lái suǒ tuīdòng de xiànsù cuòshī yǐjīng yǒu le xiǎnzhù chéngxiào.",
+        "explanation": "Cụm 所推動的 đứng ngay trước danh từ chính 限塑措施 (biện pháp hạn chế nhựa), sau đó mới nối vị ngữ 已經有了顯著成效."
+    },
+    {
+        "id": "gd_o3",
+        "type": "order",
+        "cat": "verb",
+        "grammarId": "gr_vb1",
+        "promptVi": "Hãy đem những từ dễ nhầm ghi chép vào trong sổ tay để tiện ôn tập.",
+        "hint": "Cấu trúc câu chữ 把: 請把 + [Đối tượng] + V vào đâu + 以便 + mục đích.",
+        "chunks": [
+            "請把",
+            "容易混淆的詞語",
+            "記錄在筆記本裡，",
+            "以便日後複習。"
+        ],
+        "targetPinyin": "Qǐng bǎ róngyì hùnxiáo de cíyǔ jìlù zài bǐjìběn lǐ, yǐbiàn rìhòu fùxí.",
+        "explanation": "Câu chữ 把 đặt đối tượng (容易混淆的詞語) trước động từ + kết quả (記錄在筆記本裡), cuối cùng nối mục đích tốt bằng 以便."
+    },
+    {
+        "id": "gd_o4",
+        "type": "order",
+        "cat": "verb",
+        "grammarId": "gr_vb2",
+        "promptVi": "Thông tin cá nhân trên bức ảnh này có thể bị kẻ xấu lợi dụng.",
+        "hint": "Chủ ngữ (Thông tin cá nhân trên ảnh) + có thể + 遭 + kẻ xấu + lợi dụng.",
+        "chunks": [
+            "照片上的個人資料",
+            "有可能",
+            "遭有心人士",
+            "惡意利用。"
+        ],
+        "targetPinyin": "Zhàopiàn shàng de gèrén zīliào yǒu kěnéng zāo yǒuxīn rénshì èyì lìyòng.",
+        "explanation": "Trật tự câu bị động văn viết: Chủ ngữ (照片上的個人資料) + Phó từ (有可能) + 遭 + Tác nhân (有心人士) + Động từ (惡意利用)."
+    },
+    {
+        "id": "gd_o5",
+        "type": "order",
+        "cat": "clause",
+        "grammarId": "gr_cl1",
+        "promptVi": "Cho dù ngày mai không có ai đi cùng, tôi cũng sẽ tự hoàn thành chuyến đi này.",
+        "hint": "Khung giả thiết: 即使 + [Giả thiết], Chủ ngữ + 也 + [Hành động].",
+        "chunks": [
+            "即使",
+            "明天沒有人陪我去，",
+            "我也要",
+            "獨自完成這趟旅行。"
+        ],
+        "targetPinyin": "Jíshǐ míngtiān méiyǒu rén péi wǒ qù, wǒ yě yào dúzì wánchéng zhè tàng lǚxíng.",
+        "explanation": "即使 mở đầu giả thiết, vế sau bắt buộc dùng 也 đứng sau chủ ngữ 我 (我也要…)."
+    },
+    {
+        "id": "gd_o6",
+        "type": "order",
+        "cat": "formal",
+        "grammarId": "gr_fm1",
+        "promptVi": "Cùng với sự phát triển của công nghệ, làm việc từ xa đã trở thành xu hướng mới.",
+        "hint": "Bối cảnh mở đầu 隨著… đứng trước dấu phẩy, rồi mới tới Chủ ngữ + Động từ chính.",
+        "chunks": [
+            "隨著",
+            "網路科技的發展，",
+            "遠距辦公",
+            "已成為職場新趨勢。"
+        ],
+        "targetPinyin": "Suízhe wǎnglù kējì de fāzhǎn, yuǎnjù bàngōng yǐ chéngwéi zhíchǎng xīn qūshì.",
+        "explanation": "Cụm giới từ bối cảnh 隨著網路科技的發展 đặt đầu câu trước dấu phẩy, sau đó là nòng cốt 遠距辦公 已成為職場新趨勢."
+    },
+    {
+        "id": "gd_o7",
+        "type": "order",
+        "cat": "order",
+        "grammarId": "gr_or1",
+        "promptVi": "Chiều hôm qua tôi đã thảo luận chi tiết kế hoạch với khách hàng tại công ty.",
+        "hint": "Trật tự vàng: Chủ ngữ + Thời gian + Địa điểm (在…) + Đối tượng (跟…) + Động từ + Tân ngữ.",
+        "chunks": [
+            "我",
+            "昨天下午",
+            "在公司",
+            "跟客戶",
+            "討論企劃細節。"
+        ],
+        "targetPinyin": "Wǒ zuótiān xiàwǔ zài gōngsī gēn kèhù tǎolùn qìhuà xìjié.",
+        "explanation": "Đúng chuẩn trật tự tiếng Trung: 我 (S) → 昨天下午 (Thời gian) → 在公司 (Địa điểm) → 跟客戶 (Cùng ai) → 討論企劃細節 (V+O)."
+    },
+    {
+        "id": "gd_o8",
+        "type": "order",
+        "cat": "order",
+        "grammarId": "gr_or3",
+        "promptVi": "So với cách học thuộc rời rạc, đặt từ vào ngữ cảnh để luyện hiệu quả hơn nhiều.",
+        "hint": "Khung so sánh: 與…相比，[Chủ ngữ B] + 有效率得多。",
+        "chunks": [
+            "與孤立背誦相比，",
+            "把單字放回語境中練習",
+            "顯然",
+            "有效率得多。"
+        ],
+        "targetPinyin": "Yǔ gūlì bèisòng xiāngbǐ, bǎ dānzì fànghuí yǔjìng zhōng liànxí xiǎnrán yǒu xiàolǜ de duō.",
+        "explanation": "Mở bằng khung so sánh 與…相比, sau đó nêu chủ ngữ chính (把單字放回語境中練習) + phó từ 顯然 + kết quả 有效率得多 (hiệu quả hơn nhiều)."
     }
 ];
 
@@ -2971,6 +4859,8 @@ function createDefaultState() {
         backlog: [],
         backlogPulledCount: 0,
         bestMatchTime: null,
+        grammarStudied: [],
+        customGrammarDrills: [],
         history: {
             reading: [{ date: today, cpm: 145, acc: 80 }],
             listening: [{ date: today, acc: 75 }],
@@ -2990,6 +4880,7 @@ function createDefaultState() {
             fcTapSound: true,
             lkShowPinyin: true,
             lsShowPinyin: true,
+            grShowPinyin: true,
             autoFocusOnStudy: true
         }
     };
@@ -3050,6 +4941,8 @@ function loadState() {
             backlog: Array.isArray(parsed.backlog) ? parsed.backlog : [],
             backlogPulledCount: parsed.backlogPulledCount || 0,
             bestMatchTime: parsed.bestMatchTime || null,
+            grammarStudied: Array.isArray(parsed.grammarStudied) ? parsed.grammarStudied : [],
+            customGrammarDrills: Array.isArray(parsed.customGrammarDrills) ? parsed.customGrammarDrills : [],
             history: {
                 reading: Array.isArray(parsed.history?.reading) ? parsed.history.reading : def.history.reading,
                 listening: Array.isArray(parsed.history?.listening) ? parsed.history.listening : def.history.listening,
@@ -3372,7 +5265,7 @@ async function callGeminiJSON(promptText, systemInstruction) {
 // ============================================================================
 // 5. ROUTER & NAVIGATION
 // ============================================================================
-const STUDY_TABS = ['flashcard', 'minigame', 'context', 'lookalike', 'reading', 'listening', 'bookexam'];
+const STUDY_TABS = ['flashcard', 'minigame', 'context', 'grammar', 'lookalike', 'reading', 'listening', 'bookexam'];
 let currentTab = 'dashboard';
 let isFocusMode = false;
 let activeIntervals = [];
@@ -3462,6 +5355,7 @@ function renderCurrentView() {
         case 'flashcard': renderFlashcard(main); break;
         case 'minigame': renderMiniGame(main); break;
         case 'context': renderContextDrill(main); break;
+        case 'grammar': renderGrammar(main); break;
         case 'lookalike': renderLookalike(main); break;
         case 'reading': renderReading(main); break;
         case 'listening': renderListening(main); break;
@@ -4362,6 +6256,530 @@ async function generateAILookalike() {
     } catch (e) { showToast('Lỗi AI: ' + e.message, 'error'); if (btn) { btn.disabled = false; btn.textContent = '✨ AI tạo bộ mới'; } }
 }
 
+
+// ============================================================================
+// 10B. MODULE: NGỮ PHÁP TOÀN DIỆN & GIẢI PHẪU CÂU DÀI B2
+// ============================================================================
+const GR_CATS = [
+    { id: 'all', label: 'Tất cả', icon: '📚' },
+    { id: 'de', label: 'Trụ cột 的 & Câu dài', icon: '🔥' },
+    { id: 'verb', label: 'Động từ • 把/被 • Bổ ngữ', icon: '⚙️' },
+    { id: 'clause', label: 'Câu phức & Liên từ', icon: '🔗' },
+    { id: 'formal', label: 'Văn viết & Mở đầu B2', icon: '🏛️' },
+    { id: 'order', label: 'Trật tự • Thời gian • So sánh', icon: '🧭' }
+];
+const GR_DRILL_TYPES = [
+    { id: 'all', label: 'Tất cả dạng', icon: '🎲' },
+    { id: 'core', label: 'Bắt cốt lõi câu dài', icon: '✂️' },
+    { id: 'choice', label: 'Điền cấu trúc (1/4)', icon: '🧩' },
+    { id: 'order', label: 'Xếp trật tự câu', icon: '🧱' }
+];
+
+let grMode = 'study'; // 'study' | 'practice'
+let grCategory = 'all';
+let grSearch = '';
+let grExpanded = new Set(['gr_de1']);
+let grPracticeFilterGrammarId = null;
+let grDrillType = 'all';
+let grDrillIdx = 0;
+let grAnswered = false;
+let grPicked = null;
+let grOrderState = null;
+
+function getAllGrammarDrills() {
+    return [...(appState.customGrammarDrills || []), ...STARTER_GRAMMAR_DRILLS];
+}
+
+function getFilteredGrammarPoints() {
+    let list = STARTER_GRAMMAR_POINTS;
+    if (grCategory !== 'all') list = list.filter(g => g.cat === grCategory);
+    if (grSearch.trim()) {
+        const q = grSearch.trim().toLowerCase();
+        list = list.filter(g =>
+            g.title.toLowerCase().includes(q) ||
+            g.formula.toLowerCase().includes(q) ||
+            g.tip.toLowerCase().includes(q) ||
+            g.exam.zh.toLowerCase().includes(q) ||
+            g.simple.zh.toLowerCase().includes(q)
+        );
+    }
+    return list;
+}
+
+function getFilteredGrammarDrills() {
+    let list = getAllGrammarDrills();
+    if (grPracticeFilterGrammarId) {
+        const specific = list.filter(d => d.grammarId === grPracticeFilterGrammarId);
+        if (specific.length) list = specific;
+    } else if (grCategory !== 'all') {
+        list = list.filter(d => d.cat === grCategory);
+    }
+    if (grDrillType !== 'all') list = list.filter(d => d.type === grDrillType);
+    return list;
+}
+
+function renderGrammarAnatomyHTML(anatomy) {
+    if (!Array.isArray(anatomy) || !anatomy.length) return '';
+    return `
+        <div class="stack-sm">
+            <div class="gr-anatomy-wrap">
+                ${anatomy.map(ch => `
+                    <div class="gr-chunk gr-c-${ch.cls || 'mod'}">
+                        <span class="gr-chunk-txt zh">${escapeHtml(ch.text)}</span>
+                        <span class="gr-chunk-role">${escapeHtml(ch.role)}</span>
+                    </div>
+                `).join('')}
+            </div>
+            <div class="gr-legend">
+                <span class="gr-leg-dot gr-c-mod">■ Bổ nghĩa / Nền</span>
+                <span class="gr-leg-dot gr-c-de">■ Trụ cột 的</span>
+                <span class="gr-leg-dot gr-c-core">■ Cốt lõi / Danh từ chính</span>
+                <span class="gr-leg-dot gr-c-verb">■ Động từ chính</span>
+                <span class="gr-leg-dot gr-c-frame">■ Khung ngữ pháp</span>
+            </div>
+        </div>
+    `;
+}
+
+function toggleGrammarStudied(gid) {
+    if (!Array.isArray(appState.grammarStudied)) appState.grammarStudied = [];
+    const idx = appState.grammarStudied.indexOf(gid);
+    if (idx >= 0) { appState.grammarStudied.splice(idx, 1); playTapFeedback('tap'); }
+    else { appState.grammarStudied.push(gid); playTapFeedback('good'); showToast('Đã đánh dấu nắm vững cấu trúc này!', 'success'); }
+    saveState();
+    renderCurrentView();
+}
+
+function toggleGrammarCardExpand(gid) {
+    if (grExpanded.has(gid)) grExpanded.delete(gid);
+    else grExpanded.add(gid);
+    playTapFeedback('tap');
+    renderCurrentView();
+}
+
+function jumpToGrammarPractice(gid, cat) {
+    grMode = 'practice';
+    grPracticeFilterGrammarId = gid || null;
+    if (cat) grCategory = cat;
+    grDrillType = 'all';
+    grDrillIdx = 0;
+    grAnswered = false; grPicked = null; grOrderState = null;
+    playTapFeedback('tap');
+    renderCurrentView();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderGrammar(container) {
+    clearAllTimers();
+    const showPy = appState.settings.grShowPinyin !== false;
+    const studiedSet = new Set(appState.grammarStudied || []);
+    const totalPoints = STARTER_GRAMMAR_POINTS.length;
+    const totalDrills = getAllGrammarDrills().length;
+    const catCount = (cid) => cid === 'all' ? totalPoints : STARTER_GRAMMAR_POINTS.filter(x => x.cat === cid).length;
+
+    container.innerHTML = `
+        <div class="stack" style="max-width:780px;margin:0 auto;">
+            <div class="row-between">
+                <div>
+                    <h2 class="h2">📐 Ngữ Pháp Toàn Diện B1 → B2</h2>
+                    <p class="sub">Chuyên trị câu dài dày đặc chữ 的, giải phẫu cấu trúc & làm bài tập thực chiến kế bên.</p>
+                </div>
+                <div class="row">
+                    <button onclick="appState.settings.grShowPinyin=!(appState.settings.grShowPinyin!==false); playTapFeedback('tap'); saveState(); renderCurrentView();" class="pill ${showPy ? 'active' : ''}">🔤 Pinyin: ${showPy ? 'BẬT' : 'TẮT'}</button>
+                    <button id="ai-gr-btn" onclick="generateAIGrammarDrill()" class="btn btn-sm btn-amber">✨ AI tạo bài tập</button>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <button onclick="grMode='study'; playTapFeedback('tap'); renderCurrentView();" class="btn-3d ${grMode === 'study' ? 'btn-3d-primary' : 'btn-3d-white'}">📖 Học Ngữ Pháp (${studiedSet.size}/${totalPoints})</button>
+                <button onclick="grMode='practice'; grAnswered=false; grPicked=null; grOrderState=null; playTapFeedback('tap'); renderCurrentView();" class="btn-3d ${grMode === 'practice' ? 'btn-3d-primary' : 'btn-3d-white'}">🎯 Làm Bài Tập (${totalDrills})</button>
+            </div>
+
+            <div class="scroll-x">
+                ${GR_CATS.map(c => `<button onclick="grCategory='${c.id}'; grPracticeFilterGrammarId=null; grDrillIdx=0; grAnswered=false; grPicked=null; grOrderState=null; playTapFeedback('tap'); renderCurrentView();" class="pill ${grCategory === c.id ? 'active' : ''}">${c.icon} ${c.label} (${catCount(c.id)})</button>`).join('')}
+            </div>
+
+            <div id="gr-stage"></div>
+        </div>
+    `;
+
+    const stage = document.getElementById('gr-stage');
+    if (grMode === 'study') renderGrammarStudyView(stage, showPy, studiedSet);
+    else renderGrammarPracticeView(stage, showPy);
+}
+
+function renderGrammarStudyView(stage, showPy, studiedSet) {
+    const list = getFilteredGrammarPoints();
+    const showDeHack = (grCategory === 'all' || grCategory === 'de') && !grSearch.trim();
+    const autoExpandAll = grCategory !== 'all' || grSearch.trim().length > 0;
+
+    stage.innerHTML = `
+        <div class="stack">
+            ${showDeHack ? `
+                <div class="box-green stack-sm xs" style="border-width:1.5px;">
+                    <div class="row-between">
+                        <strong style="font-size:13.5px;">🔥 Mẹo "Cắt ngược từ 的" trị bệnh nghe/đọc câu dài quên đằng trước</strong>
+                        <button onclick="grMode='practice'; grCategory='de'; grDrillType='core'; grPracticeFilterGrammarId=null; grDrillIdx=0; grAnswered=false; grPicked=null; playTapFeedback('tap'); renderCurrentView();" class="btn btn-sm btn-primary">✂️ Luyện bắt cốt lõi ngay →</button>
+                    </div>
+                    <div style="color:#0f172a;line-height:1.55;">
+                        <strong>1.</strong> Đề B2 hay nhét nguyên 1 mệnh đề 10–20 chữ ra TRƯỚC chữ <strong>的</strong> (đảo ngược hẳn tiếng Việt).<br>
+                        <strong>2.</strong> Khi nghe/đọc thấy cụm mở đầu dài lê thê, <strong>đừng cố dịch từng chữ</strong> — cứ lướt và <strong>chờ chữ 的 nổ ra</strong>.<br>
+                        <strong>3.</strong> Chộp ngay <strong>Danh từ đứng sau 的</strong> + <strong>Động từ chính</strong> để lấy 80% ý câu, rồi mới ghép phần phụ phía trước lại!
+                    </div>
+                </div>
+            ` : ''}
+
+            <div class="card row-between" style="padding:11px 14px;">
+                <input id="gr-search-input" value="${escapeHtml(grSearch)}" oninput="grSearch=this.value; renderGrammarStudyListOnly();" placeholder="🔎 Tìm cấu trúc ngữ pháp (VD: 的, 所, 把, 被, 隨著, 並非, 除非...)" style="flex:1;min-width:180px;">
+                <button onclick="jumpToGrammarPractice(null, grCategory)" class="btn-3d btn-3d-amber" style="padding:9px 13px;">🎯 Làm bài nhóm này</button>
+            </div>
+
+            <div id="gr-study-list" class="stack">
+                ${buildGrammarCardsHTML(list, showPy, studiedSet, autoExpandAll)}
+            </div>
+        </div>
+    `;
+}
+
+function renderGrammarStudyListOnly() {
+    const box = document.getElementById('gr-study-list'); if (!box) return;
+    const showPy = appState.settings.grShowPinyin !== false;
+    const studiedSet = new Set(appState.grammarStudied || []);
+    const autoExpandAll = grCategory !== 'all' || grSearch.trim().length > 0;
+    box.innerHTML = buildGrammarCardsHTML(getFilteredGrammarPoints(), showPy, studiedSet, autoExpandAll);
+}
+
+function buildGrammarCardsHTML(list, showPy, studiedSet, autoExpandAll) {
+    if (!list.length) return `<div class="card sub" style="text-align:center;padding:28px;">Không tìm thấy cấu trúc ngữ pháp phù hợp.</div>`;
+    const catMetaMap = new Map(GR_CATS.map(c => [c.id, c]));
+    return list.map(g => {
+        const isDone = studiedSet.has(g.id);
+        const isOpen = autoExpandAll || grExpanded.has(g.id);
+        const cm = catMetaMap.get(g.cat) || { icon: '📐', label: 'Ngữ pháp' };
+        const drillCnt = getAllGrammarDrills().filter(d => d.grammarId === g.id).length;
+        return `
+            <div class="card stack-sm" style="padding:15px;border-color:${isDone ? 'var(--primary-border)' : 'var(--border)'};">
+                <div onclick="toggleGrammarCardExpand('${g.id}')" style="cursor:pointer;" class="stack-sm">
+                    <div class="row-between" style="align-items:flex-start;">
+                        <div class="row" style="gap:6px;">
+                            <span class="badge ${isDone ? 'b-mastered' : 'b-fuzzy'}">${cm.icon} ${g.level}</span>
+                            <h3 class="h3" style="font-size:15.5px;">${escapeHtml(g.title)}</h3>
+                        </div>
+                        <span class="xs" style="font-weight:800;color:var(--primary);white-space:nowrap;">${isOpen ? 'Thu gọn ▴' : 'Xem giải phẫu ▾'}</span>
+                    </div>
+                    <div><span class="gr-formula zh">${escapeHtml(g.formula)}</span></div>
+                </div>
+
+                ${isOpen ? `
+                    <div class="stack-sm" style="margin-top:4px;border-top:1px solid #f1f5f9;padding-top:10px;">
+                        <div class="box-amber xs" style="line-height:1.55;"><strong>💡 Hiểu nhanh:</strong> ${escapeHtml(g.tip)}</div>
+
+                        <div class="gr-compare">
+                            <div class="box-soft stack-sm" style="padding:10px;">
+                                <div class="row-between">
+                                    <span class="xxs" style="font-weight:800;color:var(--primary);">🟢 ĐỜI THƯỜNG (DỄ)</span>
+                                    <button onclick="speakText('${escapeHtml(g.simple.zh.split(' / ')[0])}')" class="btn btn-sm btn-soft" style="padding:2px 7px;">🔊</button>
+                                </div>
+                                <div class="zh" style="font-size:16px;font-weight:700;color:#0f172a;">${escapeHtml(g.simple.zh)}</div>
+                                ${showPy ? `<div class="xxs" style="color:var(--primary);font-weight:600;">${escapeHtml(g.simple.py)}</div>` : ''}
+                                <div class="xxs" style="color:var(--muted);">${escapeHtml(g.simple.vi)}</div>
+                            </div>
+
+                            <div class="box-green stack-sm" style="padding:10px;">
+                                <div class="row-between">
+                                    <span class="xxs" style="font-weight:800;color:var(--danger);">🔥 ĐỀ THI B2 (DÀY ĐẶC)</span>
+                                    <div class="row" style="gap:4px;">
+                                        <button onclick="speakText('${escapeHtml(g.exam.zh)}',{rate:0.85})" class="btn btn-sm btn-outline" style="padding:2px 7px;font-size:11px;">🐢 0.85x</button>
+                                        <button onclick="speakText('${escapeHtml(g.exam.zh)}')" class="btn btn-sm btn-primary" style="padding:2px 8px;font-size:11px;">🔊 Nghe</button>
+                                    </div>
+                                </div>
+                                <div class="zh" style="font-size:16px;font-weight:700;color:#0f172a;line-height:1.6;">${escapeHtml(g.exam.zh)}</div>
+                                ${showPy ? `<div class="xxs" style="color:var(--primary);font-weight:600;">${escapeHtml(g.exam.py)}</div>` : ''}
+                                <div class="xxs" style="color:#334155;">${escapeHtml(g.exam.vi)}</div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="xxs" style="font-weight:800;color:var(--muted);margin-bottom:5px;">✂️ GIẢI PHẪU KHUNG CÂU B2:</div>
+                            ${renderGrammarAnatomyHTML(g.anatomy)}
+                        </div>
+
+                        <div class="row-between" style="padding-top:4px;">
+                            <button onclick="toggleGrammarStudied('${g.id}')" class="btn btn-sm ${isDone ? 'btn-soft-green' : 'btn-outline'}">${isDone ? '✅ Đã hiểu' : '○ Đánh dấu đã hiểu'}</button>
+                            <button onclick="jumpToGrammarPractice('${g.id}','${g.cat}')" class="btn-3d btn-3d-primary" style="padding:7px 13px;font-size:12px;">🎯 Luyện bài tập mẫu này${drillCnt ? ' (' + drillCnt + ')' : ''} →</button>
+                        </div>
+                    </div>
+                ` : `
+                    <div class="row-between xs" style="color:var(--muted);">
+                        <span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(g.exam.zh)}</span>
+                        <button onclick="event.stopPropagation(); jumpToGrammarPractice('${g.id}','${g.cat}')" class="btn btn-sm btn-soft-green" style="flex-shrink:0;">🎯 Luyện →</button>
+                    </div>
+                `}
+            </div>
+        `;
+    }).join('');
+}
+
+function renderGrammarPracticeView(stage, showPy) {
+    const drills = getFilteredGrammarDrills();
+    const activePoint = grPracticeFilterGrammarId ? STARTER_GRAMMAR_POINTS.find(x => x.id === grPracticeFilterGrammarId) : null;
+
+    stage.innerHTML = `
+        <div class="stack">
+            <div class="scroll-x">
+                ${GR_DRILL_TYPES.map(t => `<button onclick="grDrillType='${t.id}'; grDrillIdx=0; grAnswered=false; grPicked=null; grOrderState=null; playTapFeedback('tap'); renderCurrentView();" class="pill ${grDrillType === t.id ? 'active' : ''}">${t.icon} ${t.label}</button>`).join('')}
+            </div>
+
+            ${activePoint ? `
+                <div class="box-green row-between xs" style="padding:8px 12px;">
+                    <span>🎯 Đang luyện riêng: <strong>${escapeHtml(activePoint.title)}</strong></span>
+                    <button onclick="grPracticeFilterGrammarId=null; grDrillIdx=0; grAnswered=false; grPicked=null; grOrderState=null; renderCurrentView();" class="btn btn-sm btn-outline">Xem tất cả ✕</button>
+                </div>
+            ` : ''}
+
+            <div id="gr-drill-card"></div>
+        </div>
+    `;
+
+    const cardEl = document.getElementById('gr-drill-card');
+    if (!drills.length) {
+        cardEl.innerHTML = `
+            <div class="card stack-sm" style="text-align:center;padding:30px;">
+                <p class="sub">Chưa có bài tập thuộc bộ lọc dạng này.</p>
+                <div class="row" style="justify-content:center;">
+                    <button onclick="grDrillType='all'; grPracticeFilterGrammarId=null; renderCurrentView();" class="btn btn-sm btn-outline">Xem tất cả dạng</button>
+                    <button onclick="generateAIGrammarDrill()" class="btn btn-sm btn-amber">✨ Nhờ AI tạo câu mới</button>
+                </div>
+            </div>
+        `;
+        return;
+    }
+
+    const safeIdx = grDrillIdx % drills.length;
+    const d = drills[safeIdx];
+    if (d.type === 'core') renderGrammarCoreDrill(cardEl, d, safeIdx, drills.length, showPy);
+    else if (d.type === 'choice') renderGrammarChoiceDrill(cardEl, d, safeIdx, drills.length, showPy);
+    else renderGrammarOrderDrill(cardEl, d, safeIdx, drills.length, showPy);
+}
+
+function renderGrammarCoreDrill(el, d, idx, total, showPy) {
+    const gp = STARTER_GRAMMAR_POINTS.find(x => x.id === d.grammarId);
+    el.innerHTML = `
+        <div class="card stack">
+            <div class="row-between">
+                <div class="row" style="gap:6px;">
+                    <span class="badge b-confused">✂️ Bắt cốt lõi câu dài</span>
+                    <span class="xs" style="color:var(--muted);font-weight:700;">Câu ${idx + 1}/${total}</span>
+                </div>
+                <div class="row" style="gap:5px;">
+                    <button onclick="speakText('${escapeHtml(d.sentence)}',{rate:0.85})" class="btn btn-sm btn-outline">🐢 0.85x</button>
+                    <button onclick="speakText('${escapeHtml(d.sentence)}')" class="btn btn-sm btn-primary">🔊 Nghe câu</button>
+                </div>
+            </div>
+
+            <div class="box-soft stack-sm">
+                <div class="zh" style="font-size:20px;font-weight:700;line-height:1.75;color:#0f172a;">${escapeHtml(d.sentence)}</div>
+                ${showPy && d.sentencePinyin ? `<div class="xs" style="color:var(--primary);font-weight:600;">${escapeHtml(d.sentencePinyin)}</div>` : ''}
+            </div>
+
+            <div style="font-size:15px;font-weight:800;color:#0f172a;">❓ ${escapeHtml(d.question)}</div>
+
+            <div class="stack-sm">
+                ${(d.options || []).map((opt, i) => {
+                    let cls = '';
+                    if (grAnswered) { if (i === d.answer) cls = 'correct'; else if (i === grPicked) cls = 'wrong'; }
+                    return `<button ${grAnswered ? 'disabled' : ''} onclick="answerGrammarCoreOrChoice(${i},${d.answer})" class="opt-btn ${cls}" style="font-size:14.5px;">${String.fromCharCode(65 + i)}. ${escapeHtml(opt)}</button>`;
+                }).join('')}
+            </div>
+
+            ${grAnswered ? `
+                <div class="stack-sm">
+                    <div class="box-green xs">
+                        <strong>${grPicked === d.answer ? '✅ Bắt chuẩn cốt lõi!' : '❌ Bị phần bổ nghĩa đánh lạc hướng rồi!'}</strong>
+                        <div style="color:#0f172a;margin-top:4px;"><strong>Dịch sát:</strong> ${escapeHtml(d.translation)}</div>
+                    </div>
+                    ${d.anatomy ? `<div><div class="xxs" style="font-weight:800;color:var(--muted);margin-bottom:5px;">✂️ TÁCH KHUNG CÂU (Nhìn vào ô Xanh lá để bắt ý chính):</div>${renderGrammarAnatomyHTML(d.anatomy)}</div>` : ''}
+                    <div class="box-amber xs"><strong>💡 Mẹo giải nhanh:</strong> ${escapeHtml(d.explanation)}</div>
+                    <div class="row-between">
+                        ${gp ? `<button onclick="grMode='study'; grExpanded.add('${gp.id}'); grCategory='${gp.cat}'; renderCurrentView();" class="btn btn-sm btn-outline">📖 Ôn lại: ${escapeHtml(gp.title.split('(')[0].trim())}</button>` : '<span></span>'}
+                        <button onclick="nextGrammarDrill(${total})" class="btn-3d btn-3d-primary" style="padding:9px 16px;">Câu tiếp theo →</button>
+                    </div>
+                </div>
+            ` : ''}
+        </div>
+    `;
+}
+
+function renderGrammarChoiceDrill(el, d, idx, total, showPy) {
+    const gp = STARTER_GRAMMAR_POINTS.find(x => x.id === d.grammarId);
+    const ansWord = (d.options || [])[d.answer] || '';
+    const fullSentence = d.sentence.replace(/___/g, ansWord.split('…')[0]);
+    el.innerHTML = `
+        <div class="card stack">
+            <div class="row-between">
+                <div class="row" style="gap:6px;">
+                    <span class="badge b-fuzzy">🧩 Điền cấu trúc (1/4)</span>
+                    <span class="xs" style="color:var(--muted);font-weight:700;">Câu ${idx + 1}/${total}</span>
+                </div>
+                ${grAnswered ? `<button onclick="speakText('${escapeHtml(fullSentence)}')" class="btn btn-sm btn-primary">🔊 Nghe câu</button>` : ''}
+            </div>
+
+            <div class="stack-sm">
+                <div class="zh" style="font-size:20px;font-weight:700;line-height:1.7;color:#0f172a;">${escapeHtml(d.sentence)}</div>
+                ${showPy && d.sentencePinyin ? `<div class="xs" style="color:var(--primary);background:var(--primary-soft);padding:6px 10px;border-radius:8px;border:1px solid var(--primary-border);font-weight:600;">${escapeHtml(d.sentencePinyin)}</div>` : ''}
+            </div>
+
+            <div class="grid-2">
+                ${(d.options || []).map((opt, i) => {
+                    let cls = '';
+                    if (grAnswered) { if (i === d.answer) cls = 'correct'; else if (i === grPicked) cls = 'wrong'; }
+                    const py = (grAnswered && d.optionDetails && d.optionDetails[i]?.pinyin) ? `<span class="opt-py-sub">${escapeHtml(d.optionDetails[i].pinyin)}</span>` : '';
+                    return `<button ${grAnswered ? 'disabled' : ''} onclick="answerGrammarCoreOrChoice(${i},${d.answer})" class="opt-btn zh ${cls}" style="text-align:center;font-size:18px;">${String.fromCharCode(65 + i)}. ${escapeHtml(opt)}${py}</button>`;
+                }).join('')}
+            </div>
+
+            ${grAnswered ? `
+                <div class="stack-sm">
+                    <div class="box-green xs"><strong>Dịch nghĩa:</strong> ${escapeHtml(d.translation)}</div>
+                    ${renderOptionBreakdownHTML(d.options, d.answer, d.optionDetails, d.explanation)}
+                    <div class="row-between">
+                        ${gp ? `<button onclick="grMode='study'; grExpanded.add('${gp.id}'); grCategory='${gp.cat}'; renderCurrentView();" class="btn btn-sm btn-outline">📖 Xem lý thuyết</button>` : '<span></span>'}
+                        <button onclick="nextGrammarDrill(${total})" class="btn-3d btn-3d-primary" style="padding:9px 16px;">Câu tiếp theo →</button>
+                    </div>
+                </div>
+            ` : ''}
+        </div>
+    `;
+}
+
+function initGrammarOrderState(d) {
+    const shuffled = d.chunks.map((text, i) => ({ id: i, text, used: false })).sort(() => Math.random() - 0.5);
+    if (shuffled.map(x => x.text).join('') === d.chunks.join('') && shuffled.length > 1) {
+        const tmp = shuffled[0]; shuffled[0] = shuffled[shuffled.length - 1]; shuffled[shuffled.length - 1] = tmp;
+    }
+    grOrderState = { drillId: d.id, targetStr: d.chunks.join(''), chunks: shuffled, picked: [], checked: false, correct: false };
+}
+
+function renderGrammarOrderDrill(el, d, idx, total, showPy) {
+    if (!grOrderState || grOrderState.drillId !== d.id) initGrammarOrderState(d);
+    const st = grOrderState;
+    const gp = STARTER_GRAMMAR_POINTS.find(x => x.id === d.grammarId);
+    el.innerHTML = `
+        <div class="card stack">
+            <div class="row-between">
+                <div class="row" style="gap:6px;">
+                    <span class="badge b-mastered">🧱 Xếp trật tự câu ngữ pháp</span>
+                    <span class="xs" style="color:var(--muted);font-weight:700;">Câu ${idx + 1}/${total}</span>
+                </div>
+                <button onclick="speakText('${escapeHtml(st.targetStr)}')" class="btn btn-sm btn-soft-green">🔊 Nghe gợi ý</button>
+            </div>
+
+            <div class="box-soft stack-sm xs">
+                <div style="font-size:14.5px;color:#0f172a;"><strong>🇻🇳 Ghép câu:</strong> ${escapeHtml(d.promptVi)}</div>
+                ${d.hint ? `<div style="color:var(--amber);"><strong>💡 Gợi ý khung:</strong> ${escapeHtml(d.hint)}</div>` : ''}
+            </div>
+
+            <div style="min-height:66px;padding:10px;border-radius:12px;border:2px dashed ${st.checked ? (st.correct ? '#15803d' : '#be123c') : '#cbd5e1'};background:#fafaf9;display:flex;flex-wrap:wrap;gap:7px;align-items:center;">
+                ${st.picked.length ? st.picked.map((c, i) => `<button ${st.checked ? 'disabled' : ''} onclick="unpickGrOrderChunk(${i})" class="btn-3d btn-3d-primary zh" style="padding:7px 11px;font-size:15.5px;">${escapeHtml(c.text)}</button>`).join('') : '<span class="xs" style="color:var(--muted);">Chạm lần lượt các mảnh bên dưới theo đúng trật tự tiếng Trung...</span>'}
+            </div>
+
+            <div class="row" style="gap:8px;">
+                ${st.chunks.map(c => `<button ${c.used || st.checked ? 'disabled' : ''} onclick="pickGrOrderChunk(${c.id})" class="btn-3d btn-3d-white zh" style="padding:8px 12px;font-size:15.5px;${c.used ? 'opacity:0.25;' : ''}">${escapeHtml(c.text)}</button>`).join('')}
+            </div>
+
+            ${st.checked ? `
+                <div class="stack-sm">
+                    <div class="${st.correct ? 'box-green' : 'box-rose'} stack-sm xs">
+                        <strong>${st.correct ? '✅ Chuẩn trật tự 100%!' : '❌ Chưa đúng trật tự tiếng Trung!'}</strong>
+                        <div class="zh" style="font-size:16.5px;font-weight:800;color:#0f172a;">${escapeHtml(st.targetStr)}</div>
+                        ${showPy && d.targetPinyin ? `<div style="color:var(--primary);font-weight:600;">${escapeHtml(d.targetPinyin)}</div>` : ''}
+                    </div>
+                    <div class="box-amber xs"><strong>💡 Giải thích trật tự:</strong> ${escapeHtml(d.explanation)}</div>
+                </div>
+            ` : ''}
+
+            <div class="row-between">
+                <div class="row">
+                    <button onclick="grOrderState=null; playTapFeedback('tap'); renderCurrentView();" class="btn btn-sm btn-soft">↺ Xếp lại</button>
+                    ${gp && st.checked ? `<button onclick="grMode='study'; grExpanded.add('${gp.id}'); grCategory='${gp.cat}'; renderCurrentView();" class="btn btn-sm btn-outline">📖 Xem lý thuyết</button>` : ''}
+                </div>
+                ${!st.checked
+                    ? `<button onclick="checkGrOrderAnswer()" ${st.picked.length === 0 ? 'disabled' : ''} class="btn-3d btn-3d-primary" style="padding:9px 18px;">Kiểm tra ✓</button>`
+                    : `<button onclick="nextGrammarDrill(${total})" class="btn-3d btn-3d-primary" style="padding:9px 18px;">Câu tiếp theo →</button>`
+                }
+            </div>
+        </div>
+    `;
+}
+
+function pickGrOrderChunk(id) {
+    if (!grOrderState || grOrderState.checked) return;
+    const c = grOrderState.chunks.find(x => x.id === id);
+    if (!c || c.used) return;
+    c.used = true; grOrderState.picked.push(c);
+    playTapFeedback('tap'); renderCurrentView();
+}
+
+function unpickGrOrderChunk(i) {
+    if (!grOrderState || grOrderState.checked) return;
+    const [r] = grOrderState.picked.splice(i, 1);
+    if (r) r.used = false;
+    playTapFeedback('tap'); renderCurrentView();
+}
+
+function checkGrOrderAnswer() {
+    if (!grOrderState || grOrderState.checked) return;
+    grOrderState.checked = true;
+    grOrderState.correct = grOrderState.picked.map(c => c.text).join('') === grOrderState.targetStr;
+    playTapFeedback(grOrderState.correct ? 'good' : 'warn');
+    if (grOrderState.correct) speakText(grOrderState.targetStr);
+    renderCurrentView();
+}
+
+function answerGrammarCoreOrChoice(pickedIdx, ansIdx) {
+    if (grAnswered) return;
+    grAnswered = true; grPicked = pickedIdx;
+    playTapFeedback(pickedIdx === ansIdx ? 'good' : 'warn');
+    renderCurrentView();
+}
+
+function nextGrammarDrill(total) {
+    grDrillIdx = (grDrillIdx + 1) % Math.max(1, total);
+    grAnswered = false; grPicked = null; grOrderState = null;
+    playTapFeedback('tap');
+    renderCurrentView();
+}
+
+async function generateAIGrammarDrill() {
+    const btn = document.getElementById('ai-gr-btn');
+    if (btn) { btn.disabled = true; btn.textContent = '⏳ Đang tạo...'; }
+    const cat = grCategory === 'all' ? 'de' : grCategory;
+    const dtype = grDrillType === 'all' ? (cat === 'de' ? 'core' : 'choice') : grDrillType;
+    const catName = (GR_CATS.find(c => c.id === cat) || {}).label || 'Định ngữ dài với 的';
+    try {
+        let prompt = '';
+        if (dtype === 'core') {
+            prompt = `Tạo 1 bài tập TOCFL B2 Phồn thể Đài Loan dạng "Bắt cốt lõi câu dài" thuộc chủ đề "${catName}" (câu dài 25-40 chữ có định ngữ dày đặc trước 的 hoặc khung mở đầu B2). JSON: {"sentence":"câu Phồn thể dài","sentencePinyin":"Pinyin đầy đủ","translation":"dịch tiếng Việt","question":"Câu hỏi tiếng Việt hỏi chủ ngữ/ý cốt lõi","options":["A","B","C","D"],"answer":0,"anatomy":[{"text":"cụm 1","role":"Bổ nghĩa dài","cls":"mod"},{"text":"的","role":"Trụ cột","cls":"de"},{"text":"cụm chính","role":"Danh từ chính","cls":"core"},{"text":"vị ngữ","role":"Động từ chính","cls":"verb"}],"explanation":"mẹo cắt câu ngắn gọn"}`;
+        } else if (dtype === 'order') {
+            prompt = `Tạo 1 bài tập xếp trật tự câu ngữ pháp TOCFL B2 Phồn thể Đài Loan chủ đề "${catName}" gồm đúng 4 mảnh ghép. JSON: {"promptVi":"Câu tiếng Việt cần ghép","hint":"Gợi ý khung ngữ pháp ngắn","chunks":["mảnh 1","mảnh 2","mảnh 3","mảnh 4"],"targetPinyin":"Pinyin đầy đủ","explanation":"giải thích ngắn trật tự câu"}`;
+        } else {
+            prompt = `Tạo 1 bài tập trắc nghiệm điền ngữ pháp TOCFL B2 Phồn thể Đài Loan chủ đề "${catName}". JSON: {"sentence":"Câu Phồn thể có ___","sentencePinyin":"Pinyin có ___","translation":"dịch tiếng Việt","options":["w1","w2","w3","w4"],"optionDetails":[{"word":"w1","pinyin":"...","meaning":"nghĩa ngắn"},{"word":"w2","pinyin":"...","meaning":"..."},{"word":"w3","pinyin":"...","meaning":"..."},{"word":"w4","pinyin":"...","meaning":"..."}],"answer":0,"explanation":"giải thích ngắn gọn vì sao chọn đáp án đúng"}`;
+        }
+        const data = await callGeminiJSON(prompt, 'Giáo viên luyện thi TOCFL B2 chuyên ngữ pháp tiếng Trung Phồn thể Đài Loan.');
+        if (!data) throw new Error('AI không trả về dữ liệu hợp lệ.');
+        const newDrill = { id: 'gd_ai_' + Date.now(), type: dtype, cat, grammarId: grPracticeFilterGrammarId || null, ...data };
+        if (!Array.isArray(appState.customGrammarDrills)) appState.customGrammarDrills = [];
+        appState.customGrammarDrills.unshift(newDrill);
+        saveState();
+        grMode = 'practice'; grDrillIdx = 0; grAnswered = false; grPicked = null; grOrderState = null;
+        showToast('Đã tạo bài tập ngữ pháp mới!', 'success');
+        renderCurrentView();
+    } catch (e) {
+        showToast('Lỗi AI: ' + e.message, 'error');
+        if (btn) { btn.disabled = false; btn.textContent = '✨ AI tạo bài tập'; }
+    }
+}
+
 // ============================================================================
 // 11. MODULE 6: ĐỌC 2 VÒNG & HIGHLIGHT-TO-LOOKUP
 // ============================================================================
@@ -5216,6 +7634,8 @@ function importDataJSON(e) {
             if (Array.isArray(p.vocab)) { const ex = new Set(appState.vocab.map(v => v.word)); p.vocab.forEach(v => { if (!ex.has(v.word)) appState.vocab.push(v); }); }
             if (Array.isArray(p.backlog)) { const ex = new Set(appState.backlog); p.backlog.forEach(w => { if (!ex.has(w)) appState.backlog.push(w); }); }
             if (Array.isArray(p.bookUnits)) { const ex = new Set(appState.bookUnits.map(u => u.unitId)); p.bookUnits.forEach(u => { if (u.unitId && !ex.has(u.unitId)) appState.bookUnits.push(u); }); }
+            if (Array.isArray(p.grammarStudied)) { const ex = new Set(appState.grammarStudied || []); p.grammarStudied.forEach(id => ex.add(id)); appState.grammarStudied = Array.from(ex); }
+            if (Array.isArray(p.customGrammarDrills)) { const ex = new Set((appState.customGrammarDrills || []).map(d => d.id)); p.customGrammarDrills.forEach(d => { if (d.id && !ex.has(d.id)) appState.customGrammarDrills.push(d); }); }
             saveState(); showToast('Đã nhập dữ liệu JSON!', 'success'); renderCurrentView();
         } catch (_) { showToast('File JSON lỗi!', 'error'); }
     };
